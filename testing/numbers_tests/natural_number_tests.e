@@ -13,9 +13,48 @@ inherit
 		rename
 			test_value as test_integer_value,
 			test_is_in as test_integer_is_in,
+			test_is_not_in as test_integer_is_not_in,
+			test_zero as test_integer_zero,
+			test_one as test_integer_one,
+			test_equals as test_integer_equals,
+			test_unequals as test_integer_unequals,
+			test_is_less as test_integer_is_less,
+			test_is_less_equal as test_integer_is_less_equal,
+			test_is_greater as test_integer_is_greater,
+			test_is_greater_equal as test_integer_is_greater_equal,
+			test_min as test_integer_min,
+			test_max as test_integer_max,
+			test_divisible as test_integer_divisible,
+			test_divides as test_integer_divides,
+			test_plus as test_integer_plus,
+			test_identity as test_integer_identity,
+			test_minus as test_integer_minus,
+			test_product as test_integer_product,
+			is_not_in_ok as integer_is_not_in_ok,
+			equals_ok as integer_equals_ok,
+			unequals_ok as integer_unequals_ok,
+			is_less_ok as integer_is_less_ok,
+			is_less_equal_ok as integer_is_less_equal_ok,
+			is_greater_ok as integer_is_greater_ok,
+			is_greater_equal_ok as integer_is_greater_equal_ok,
+			min_ok as integer_min_ok,
+			max_ok as integer_max_ok,
+			divides_ok as integer_divides_ok,
+			plus_ok as integer_plus_ok,
+			identity_ok as integer_identity_ok,
+			minus_ok as integer_minus_ok,
+			product_ok as integer_product_ok,
 			integer_number_to_be_tested as natural_number_to_be_tested
 		redefine
-			test_all
+			test_all,
+			test_integer_is_less,
+			test_integer_is_less_equal,
+			test_integer_is_greater,
+			test_integer_is_greater_equal,
+			test_integer_min,
+			test_integer_max,
+			test_integer_divides,
+			test_integer_minus
 		end
 
 feature -- Access
@@ -23,14 +62,14 @@ feature -- Access
 	zero: like natural_number_to_be_tested
 			-- The natural number 0
 		deferred
-		ensure
+		ensure then
 			zero: Result.value = 0
 		end
 
 	one: like natural_number_to_be_tested
 			-- The natural number 1
 		deferred
-		ensure
+		ensure then
 			one: Result.value = 1
 		end
 
@@ -131,6 +170,189 @@ feature -- Test routines (Access)
 		end
 
 feature -- Test routines (Comparison)
+
+	test_integer_is_less
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.integer_is_less.
+		note
+			testing: "covers/{INTEGER_NUMBER}.is_less"
+			testing: "covers/{NATURAL_NUMBER}.integer_is_less"
+		local
+			n: like natural_number_to_be_tested
+			i: INTEGER_NUMBER
+		do
+			n := natural_number_to_be_tested
+			i := n + one
+			if i ≤ n then -- Because of an overflow
+				n := n - one
+				i := n + one
+			end
+			assert ("n < i", n.integer_is_less (i))
+			assert ("n < i ok", integer_is_less_ok (n, i, integer_number_from_native (3)))
+
+			i := integer_number_from_native (n.value.as_integer_32)
+			assert ("not (n < i)", not n.integer_is_less (i))
+			assert ("not (n < i) ok", integer_is_less_ok (n, i, integer_number_from_native (3)))
+			i := n - one
+			if i > n then -- Because of an overflow
+				n := n + one
+				i := n - one
+			end
+			assert ("again: not (n < i)", not n.integer_is_less (i))
+			assert ("again: not (n < i) ok", integer_is_less_ok (n, i, integer_number_from_native (3)))
+		end
+
+	test_integer_is_less_equal
+			-- <Precursor>
+			-- Test {INTEGER_NUMBER}.integer_is_less_equal.
+		note
+			testing: "covers/{INTEGER_NUMBER}.is_less_equal"
+			testing: "covers/{INTEGER_NUMBER}.integer_is_less_equal"
+		local
+			n: like natural_number_to_be_tested
+			i: INTEGER_NUMBER
+		do
+			n := natural_number_to_be_tested
+			i := integer_number_from_native (n.value.as_integer_32)
+			assert ("equal: n ≤ i", n.integer_is_less_equal (i))
+			assert ("equal: n ≤ i ok", integer_is_less_equal_ok (n, i, integer_number_from_native (3)))
+
+			i := n + one
+			if i ≤ n then -- Because of an overflow
+				n := n - one
+				i := n + one
+			end
+			assert ("less: n ≤ i", n.integer_is_less_equal (i))
+			assert ("less: n ≤ i ok", integer_is_less_equal_ok (n, i, integer_number_from_native (3)))
+			i := n - one
+			if i ≥ n then -- Because of an overflow
+				n := n + one
+				i := n - one
+			end
+			assert ("not (n ≤ i)", not n.integer_is_less_equal (i))
+			assert ("not (n ≤ i) ok", integer_is_less_equal_ok (n, i, integer_number_from_native (3)))
+		end
+
+	test_integer_is_greater
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.integer_is_greater.
+		note
+			testing: "covers/{INTEGER_NUMBER}.is_greater"
+			testing: "covers/{NATURAL_NUMBER}.integer_is_greater"
+		local
+			n: like natural_number_to_be_tested
+			i: INTEGER_NUMBER
+		do
+			n := natural_number_to_be_tested
+			i := n - one
+			if i ≥ n then -- Because of an overflow
+				n := n + one
+				i := n - one
+			end
+			assert ("n > i", n.integer_is_greater (i))
+			assert ("n > i ok", integer_is_greater_ok (n, i, integer_number_from_native (3)))
+
+			i := integer_number_from_native (n.value.as_integer_32)
+			assert ("equal: not (n > i)", not n.integer_is_greater (i))
+			assert ("equal: not (n > i) ok", integer_is_greater_ok (n, i, integer_number_from_native (3)))
+			i := n + one
+			if i ≤ n then -- Because of an overflow
+				n := n - one
+				i := n + one
+			end
+			assert ("less: not (n > i)", not n.integer_is_greater (i))
+			assert ("again: not (n > i) ok", integer_is_greater_ok (n, i, integer_number_from_native (3)))
+		end
+
+	test_integer_is_greater_equal
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.integer_is_greater_equal.
+		note
+			testing: "covers/{INTEGER_NUMBER}.is_greater_equal"
+			testing: "covers/{NATURAL_NUMBER}.integer_is_greater_equal"
+		local
+			n: like natural_number_to_be_tested
+			i: INTEGER_NUMBER
+		do
+			n := natural_number_to_be_tested
+			i := integer_number_from_native (n.value.as_integer_32)
+			assert ("equal: n ≥ i", n.integer_is_greater_equal (i))
+			assert ("equal: n ≥ i ok", integer_is_greater_equal_ok (n, i, integer_number_from_native (3)))
+			i := n - one
+			if i ≥ n then -- Because of an overflow
+				n := n + one
+				i := n - one
+			end
+			assert ("greater: n ≥ i", n.integer_is_greater_equal (i))
+			assert ("greater: n ≥ i ok", integer_is_greater_equal_ok (n, i, integer_number_from_native (3)))
+			i := n + one
+			if i ≤ n then -- Because of an overflow
+				n := n - one
+				i := n + one
+			end
+			assert ("not (n ≥ i)", not n.integer_is_greater_equal (i))
+			assert ("not (n ≥ i) ok", integer_is_greater_equal_ok (n, i, integer_number_from_native (3)))
+		end
+
+	test_integer_min
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.integer_min.
+		note
+			testing: "covers/{INTEGER_NUMBER}.min"
+			testing: "covers/{NATURAL_NUMBER}.integer_min"
+		local
+			n: like natural_number_to_be_tested
+			i: INTEGER_NUMBER
+		do
+			n := natural_number_to_be_tested
+			i := integer_number_from_native (n.value.as_integer_32)
+			assert ("n ≍ i", n.integer_min (i) ≍ n)
+			assert ("n ≍ i ok", integer_min_ok (n, i, integer_number_from_native (3)))
+			i := n + one
+			if i ≤ n then -- Because of an overflow
+				n := n - one
+				i := n + one
+			end
+			assert ("n < i", n.integer_min (i) ≍ n)
+			assert ("n < i ok", integer_min_ok (n, i, integer_number_from_native (3)))
+			i := n - one
+			if i ≥ n then -- Because of an overflow
+				n := n + one
+				i := n - one
+			end
+			assert ("n > i", n.integer_min (i) ≍ i)
+			assert ("n > i) ok", integer_min_ok (n, i, integer_number_from_native (3)))
+		end
+
+	test_integer_max
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.integer_max.
+		note
+			testing: "covers/{INTEGER_NUMBER}.max"
+			testing: "covers/{NATURAL_NUMBER}.integer_max"
+		local
+			n: like natural_number_to_be_tested
+			i: INTEGER_NUMBER
+		do
+			n := natural_number_to_be_tested
+			i := integer_number_from_native (n.value.as_integer_32)
+			assert ("n ≍ i", n.integer_max (i) ≍ n)
+			assert ("n ≍ i ok", integer_max_ok (n, i, integer_number_from_native (3)))
+			i := n - one
+			if i ≥ n then -- Because of an overflow
+				n := n + one
+				i := n - one
+			end
+			assert ("n > i", n.integer_max (i) ≍ n)
+			assert ("n > i ok", integer_max_ok (n, i, integer_number_from_native (3)))
+			i := n + one
+			if i ≤ n then -- Because of an overflow
+				n := n - one
+				i := n + one
+			end
+			assert ("n < i", n.integer_max (i) ≍ i)
+			assert ("n < i) ok", integer_max_ok (n, i, integer_number_from_native (3)))
+		end
 
 	test_equals
 			-- Test {NATURAL_NUMBER}.equals.
@@ -356,6 +578,25 @@ feature -- Test routines (Comparison)
 
 feature -- Test routines (Relationship)
 
+	test_integer_divides
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.integer_divides.
+		note
+			testing: "covers/{INTEGER_NUMBER}.divides"
+			testing: "covers/{NATURAL_NUMBER}.integer_divides"
+		local
+			n: like natural_number_to_be_tested
+			i: INTEGER_NUMBER
+		do
+			i := integer_number_from_native (6)
+			n := natural_number_from_native (3)
+			assert ("n | i", n.integer_divides (i))
+			assert ("n | i ok", integer_divides_ok (n, i, integer_number_from_native (2)))
+			i := i + one
+			assert ("not (n | i)", not n.integer_divides (i))
+			assert ("not (n | i) ok", integer_divides_ok (n, i, integer_number_from_native (2)))
+		end
+
 	test_divisible
 			-- Test {NATURAL_NUMBER}.divisible.
 		note
@@ -391,6 +632,29 @@ feature -- Test routines (Relationship)
 		end
 
 feature -- Test routines (Operation)
+
+	test_integer_minus
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.integer_minus.
+		note
+			testing: "covers/{INTEGER_NUMBER}.minus"
+			testing: "covers/{NATURAL_NUMBER}.integer_minus"
+		local
+			n: like natural_number_to_be_tested
+			i: INTEGER_NUMBER
+		do
+			n := natural_number_to_be_tested
+			i := n - one
+			if i > n then -- Maybe because of an overflow.
+				n := n + one
+				i := n - one
+			end
+			check
+				small_enough: i ≤ n
+			end
+			assert ("minus", attached n.integer_minus (i))
+			assert ("minus ok", integer_minus_ok (n, i, integer_number_from_native (3)))
+		end
 
 	test_plus
 			-- Test {NATURAL_NUMBER}.plus.
@@ -715,7 +979,7 @@ feature -- Conversion
 feature -- Anchor
 
 	native_natural_anchor: NATURAL
-			-- Anchor for the native representation of the value of current natural number
+			-- Anchor for the native representation of the value of a natural number
 			--| TODO: Make it target dependant.
 		deferred
 		end

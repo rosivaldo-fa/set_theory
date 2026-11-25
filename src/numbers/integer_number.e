@@ -33,6 +33,179 @@ feature -- Membership
 			definition: Result = s ∋ Current
 		end
 
+	is_not_in alias "∉" (s: SET [INTEGER_NUMBER]): BOOLEAN
+			-- Is not current integer number in `s'?
+		do
+			Result := not (Current ∈ s)
+		ensure
+			definition: Result = not (Current ∈ s)
+		end
+
+feature -- Access
+
+	zero: like integer_anchor
+			-- The integer number 0
+		deferred
+		ensure
+			zero: Result.value = 0
+		end
+
+	one: like integer_anchor
+			-- The integer number 1
+		deferred
+		ensure
+			one: Result.value = 1
+		end
+
+feature -- Comparison
+
+	equals alias "≍" (i: INTEGER_NUMBER): BOOLEAN
+			-- Do current integer number and `i' have the same numeric value?
+		do
+			Result := value = i.value
+		ensure
+			definition: Result = (value = i.value)
+		end
+
+	unequals alias "≭" (i: INTEGER_NUMBER): BOOLEAN
+			-- Does not current integer number equal `i'?
+		do
+			Result := not (Current ≍ i)
+		ensure
+			definition: Result = not (Current ≍ i)
+		end
+
+	is_less alias "<" (i: INTEGER_NUMBER): BOOLEAN
+			-- Is current integer number less than `i'?
+		do
+			Result := value < i.value
+		ensure
+			definition: Result = (value < i.value)
+		end
+
+	is_less_equal alias "<=" alias "≤" alias "⩽" alias "≦" (i: INTEGER_NUMBER): BOOLEAN
+			-- Is current integer number less than or equal to `i'?
+		do
+			Result := Current < i or Current ≍ i
+		ensure
+			definition: Result = (Current < i or Current ≍ i)
+		end
+
+	is_greater alias ">" (i: INTEGER_NUMBER): BOOLEAN
+			-- Is current integer number greater than `i'?
+		do
+			Result := i < Current
+		ensure
+			definition: Result = (i < Current)
+		end
+
+	is_greater_equal alias ">=" alias "≥" alias "⩾" alias "≧" (i: INTEGER_NUMBER): BOOLEAN
+			-- Is current integer number greater than or equal to `i'?
+		do
+			Result := i ≤ Current
+		ensure
+			definition: Result = (i ≤ Current)
+		end
+
+	min alias "∧" (i: INTEGER_NUMBER): like integer_anchor
+			-- The smaller of current integer number and `i'
+		do
+			if Current ≤ i then
+				Result := Current
+			else
+				Result := i
+			end
+		ensure
+			current_if_not_greater: Current ≤ i ⇒ Result ≍ Current
+			other_if_greater: Current > i ⇒ Result ≍ i
+		end
+
+	max alias "∨" (i: INTEGER_NUMBER): like integer_anchor
+			-- The greater of current integer number and `i'
+		do
+			if Current ≥ i then
+				Result := Current
+			else
+				Result := i
+			end
+		ensure
+			current_if_not_smaller: Current ≥ i ⇒ Result ≍ Current
+			other_if_smaller: Current < i ⇒ Result ≍ i
+		end
+
+feature -- Relationship
+
+	divisible (i: INTEGER_NUMBER): BOOLEAN
+			-- May current integer number be divided by `i`?
+		do
+--			Result := value.divisible (i.value) -- TODO: Segmentation violation!
+			Result := i.value /= 0
+		ensure
+--			definition: Result = value.divisible (i.value) -- TODO: Segmentation violation!
+			definition: Result = (i.value /= 0)
+		end
+
+	divides alias "|" (i: INTEGER_NUMBER): BOOLEAN
+			-- Does current integer number divide `i', i.e. is there an integer number j such that `i' = j ⋅ `Current'?
+		do
+			Result := i.divisible (Current) and then (i \\ Current) ≍ zero
+		ensure
+			definition: Result = (i.divisible (Current) and then (i \\ Current) ≍ zero)
+		end
+
+feature -- Operation
+
+	plus alias "+" (i: INTEGER_NUMBER): like integer_anchor
+			-- Sum of current integer number with `i`
+		deferred
+		ensure
+			definition: Result.value = adjusted_value (value + i.value)
+		end
+
+	identity alias "+": like Current
+			-- Unary plus; current integer number itself.
+		do
+			Result := Current
+		ensure then
+			definition: Result ≍ Current
+		end
+
+	minus alias "-" alias "−" (i: INTEGER_NUMBER): like integer_anchor
+			-- Result of subtracting `i` from current integer number
+		deferred
+		ensure
+			definition: Result.value = adjusted_value (value - i.value)
+		end
+
+	product alias "*" alias "×" alias "⋅" (i: INTEGER_NUMBER): like integer_anchor
+			-- Current integer number multiplied by `i`
+		deferred
+		ensure
+			definition: Result.value = adjusted_value (value * i.value)
+		end
+
+	integer_quotient alias "//" (i: INTEGER_NUMBER): like integer_anchor
+			-- Division of current integer number by `i`
+		require
+			good_divisor: divisible (i)
+		deferred
+		ensure
+--			good_divisor: value.divisible (i.value) -- i.value /= 0 ⇐ divisible (i) -- TODO: Segmentation violation.
+			good_divisor: i.value /= 0
+			definition: Result.value = adjusted_value (value // i.value)
+		end
+
+	integer_remainder alias "\\" (i: INTEGER_NUMBER): like integer_anchor
+			-- Remainder of the integer division of `Current' by `i`
+		require
+			good_divisor: divisible (i)
+		deferred
+		ensure
+--			good_divisor: value.divisible (i.value) -- i.value /= 0 ⇐ divisible (i) -- TODO: Segmentation violation.
+			good_divisor: i.value /= 0
+			definition: Result.value = adjusted_value (value \\ i.value)
+		end
+
 feature -- Implementation
 
 	adjusted_value (v: like value): like value
@@ -43,6 +216,11 @@ feature -- Implementation
 		end
 
 feature -- Anchor
+
+	integer_anchor: INTEGER_NUMBER
+			-- Anchor for integer numbers
+		deferred
+		end
 
 	native_integer_anchor: INTEGER
 			-- Anchor for the native representation of the value of current integer number

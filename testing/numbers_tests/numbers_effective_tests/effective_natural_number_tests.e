@@ -355,6 +355,15 @@ feature -- Factory (element to be tested)
 			class
 		end
 
+	integer_number_from_native (v: like native_integer_anchor): EFFECTIVE_INTEGER_NUMBER
+			-- `v' converted to an {EFFECTIVE_INTEGER_NUMBER}
+		do
+			Result := v
+		ensure then
+			class
+			adjusted_value: Result.value = {EFFECTIVE_INTEGER_NUMBER}.adjusted_value (v)
+		end
+
 feature -- Conversion
 
 	natural_number_from_native (v: like native_natural_anchor): like natural_number_to_be_tested
@@ -376,6 +385,13 @@ feature -- Conversion
 		end
 
 feature -- Anchor
+
+	native_integer_anchor: INTEGER
+			-- <Precursor>
+		do
+		ensure then
+			class
+		end
 
 	native_natural_anchor: NATURAL
 			-- <Precursor>

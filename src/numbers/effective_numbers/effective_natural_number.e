@@ -12,6 +12,8 @@ inherit
 		redefine
 			default_create,
 			out,
+			integer_min,
+			integer_max,
 			min,
 			max
 		end
@@ -120,6 +122,18 @@ feature -- Status report
 
 feature -- Comparison
 
+	integer_min (i: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (stored_value ∧ i.value)
+		end
+
+	integer_max (i: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (stored_value ∨ i.value)
+		end
+
 	min alias "∧" (n: NATURAL_NUMBER): like natural_anchor
 			-- <Precursor>
 		do
@@ -133,6 +147,42 @@ feature -- Comparison
 		end
 
 feature -- Operation
+
+	integer_plus (i: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (stored_value + i.value)
+		end
+
+	integer_minus (i: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (stored_value - i.value)
+		end
+
+	integer_product (i: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (stored_value * i.value)
+		end
+
+	integer_quotient (i: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			check
+				good_divisor: i.value /= 0 -- good_divisor precondition
+			end
+			create Result.make (stored_value // i.value)
+		end
+
+	integer_remainder (i: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			check
+				good_divisor: i.value /= 0 -- good_divisor precondition
+			end
+			create Result.make (stored_value \\ i.value)
+		end
 
 	plus alias "+" (n: NATURAL_NUMBER): like natural_anchor
 			-- <Precursor>
@@ -194,6 +244,13 @@ feature -- Implementation
 
 feature -- Anchor
 
+	integer_anchor: EFFECTIVE_INTEGER_NUMBER
+			-- <Precursor>
+		do
+		ensure then
+			class
+		end
+
 	natural_anchor: EFFECTIVE_NATURAL_NUMBER
 			-- <Precursor>
 		do
@@ -201,14 +258,14 @@ feature -- Anchor
 			class
 		end
 
-	native_natural_anchor: NATURAL
+	native_integer_anchor: INTEGER
 			-- <Precursor>
 		do
 		ensure then
 			class
 		end
 
-	native_integer_anchor: INTEGER
+	native_natural_anchor: NATURAL
 			-- <Precursor>
 		do
 		ensure then

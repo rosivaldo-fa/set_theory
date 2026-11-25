@@ -10,7 +10,16 @@ expanded class
 inherit
 	INTEGER_NUMBER
 		redefine
-			default_create
+			default_create,
+			out,
+			min,
+			max
+		end
+
+	DEBUG_OUTPUT
+		redefine
+			default_create,
+			out
 		end
 
 create
@@ -56,6 +65,107 @@ feature -- Primitive
 			Result := stored_value
 		end
 
+feature -- Access
+
+	Zero: EFFECTIVE_INTEGER_NUMBER
+			-- <Precursor>
+		once
+		ensure then
+			class
+		end
+
+	One: EFFECTIVE_INTEGER_NUMBER
+			-- <Precursor>
+		once
+			create Result.make (1)
+		ensure then
+			class
+		end
+
+	Max_value: EFFECTIVE_INTEGER_NUMBER
+			-- Maximum value representable by this implementation of integer numbers
+			--| NOTICE: Every integer number must be an integer number, hence the need for the quotient {like stored_value}.Max_value \\ 2.
+		once
+			Result := adjusted_value ({like stored_value}.Max_value // 2)
+		ensure then
+			class
+			definition: Result.value = {like stored_value}.Max_value // 2
+		end
+
+feature -- Output
+
+	out: STRING
+			-- <Precursor>
+		do
+			Result := stored_value.out
+		ensure then
+			definition: Result ~ stored_value.out
+		end
+
+feature -- Status report
+
+	debug_output: READABLE_STRING_GENERAL
+			-- <Precursor>
+		do
+			Result := stored_value.out
+		ensure then
+			definition: Result ~ stored_value.out
+		end
+
+feature -- Comparison
+
+	min alias "∧" (n: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (stored_value ∧ n.value)
+		end
+
+	max alias "∨" (n: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (stored_value ∨ n.value)
+		end
+
+feature -- Operation
+
+	plus alias "+" (n: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (stored_value + n.value)
+		end
+
+	minus alias "-" alias "−" (n: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (stored_value - n.value)
+		end
+
+	product alias "*" alias "×" alias "⋅" (n: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (stored_value * n.value)
+		end
+
+	integer_quotient alias "//" (n: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			check
+--					good_divisor: stored_value.to_integer_32.divisible (n.value) -- n.value /= 0 ⇐ divisible (n) -- TODO: Segmentation violation.
+				good_divisor: n.value /= 0
+			end
+			create Result.make (stored_value // n.value)
+		end
+
+	integer_remainder alias "\\" (n: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			check
+--					good_divisor: stored_value.to_integer_32.divisible (n.value) -- n.value /= 0 ⇐ divisible (n) -- TODO: Segmentation violation.
+				good_divisor: n.value /= 0
+			end
+			create Result.make (stored_value \\ n.value)
+		end
+
 feature -- Implementation
 
 	adjusted_value (v: like value): like value
@@ -68,6 +178,13 @@ feature -- Implementation
 		end
 
 feature -- Anchor
+
+	integer_anchor: EFFECTIVE_INTEGER_NUMBER
+			-- <Precursor>
+		once
+		ensure then
+			class
+		end
 
 	native_integer_anchor: INTEGER
 			-- <Precursor>

@@ -13,7 +13,43 @@ inherit
 		redefine
 			test_all,
 			test_value,
-			test_is_in
+			test_is_in,
+			test_is_not_in,
+			test_zero,
+			test_one,
+			test_equals,
+			test_unequals,
+			test_is_less,
+			test_is_less_equal,
+			test_is_greater,
+			test_is_greater_equal,
+			test_min,
+			test_max,
+			test_divisible,
+			test_divides,
+			test_plus,
+			test_identity,
+			test_minus,
+			test_product,
+			test_integer_quotient,
+			test_integer_remainder
+		end
+
+feature -- Access
+
+	zero: EFFECTIVE_INTEGER_NUMBER
+			-- <Precursor>
+		once
+		ensure then
+			class
+		end
+
+	one: EFFECTIVE_INTEGER_NUMBER
+			-- <Precursor>
+		once
+			Result := 1
+		ensure then
+			class
 		end
 
 feature -- Test routines (All)
@@ -79,6 +115,233 @@ feature -- Test routines (Membership)
 			Precursor {INTEGER_NUMBER_TESTS}
 		end
 
+	test_is_not_in
+			-- <Precursor>
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.is_not_in.
+		note
+			testing: "covers/{INTEGER_NUMBER}.is_not_in"
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.is_not_in"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+feature -- Test routines (Access)
+
+	test_zero
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.zero.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.zero"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_one
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.one.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.one"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_Max_value
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.Max_value.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.Max_value"
+		do
+			assert ("Max_value", attached integer_number_to_be_tested.Max_value)
+			assert ("Max_value", attached {EFFECTIVE_INTEGER_NUMBER}.Max_value)
+		end
+
+feature -- Test routines (Output)
+
+	test_out
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.out.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.out"
+		local
+			n: like Integer_number_to_be_tested
+		do
+			n := 0
+			assert ("0", n.debug_output ~ "0")
+
+			n := 1
+			assert ("0", n.debug_output ~ "1")
+
+			n := 35
+			assert ("0", n.debug_output ~ "35")
+		end
+
+feature -- Test routines (Status report)
+
+	test_debug_output
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.debug_output.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.debug_output"
+		local
+			n: like Integer_number_to_be_tested
+		do
+			n := 0
+			assert ("0", n.debug_output ~ "0")
+
+			n := 1
+			assert ("0", n.debug_output ~ "1")
+
+			n := 35
+			assert ("0", n.debug_output ~ "35")
+		end
+
+feature -- Test routines (Comparison)
+
+	test_equals
+			-- <Precursor>
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.equals.
+		note
+			testing: "covers/{INTEGER_NUMBER}.equals"
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.equals"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_unequals
+			-- <Precursor>
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.unequals.
+		note
+			testing: "covers/{INTEGER_NUMBER}.unequals"
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.unequals"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_is_less
+			-- <Precursor>
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.is_less.
+		note
+			testing: "covers/{INTEGER_NUMBER}.is_less"
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.is_less"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_is_less_equal
+			-- <Precursor>
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.is_less_equal.
+		note
+			testing: "covers/{INTEGER_NUMBER}.is_less_equal"
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.is_less_equal"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_is_greater
+			-- <Precursor>
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.is_greater.
+		note
+			testing: "covers/{INTEGER_NUMBER}.is_greater"
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.is_greater"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_is_greater_equal
+			-- <Precursor>
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.is_greater_equal.
+		note
+			testing: "covers/{INTEGER_NUMBER}.is_greater_equal"
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.is_greater_equal"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_min
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.min.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.min"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_max
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.max.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.max"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+feature -- Test routines (Relationship)
+
+	test_divisible
+			-- <Precursor>
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.divisible.
+		note
+			testing: "covers/{INTEGER_NUMBER}.divisible"
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.divisible"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_divides
+			-- <Precursor>
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.divides.
+		note
+			testing: "covers/{INTEGER_NUMBER}.divides"
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.divides"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+feature -- Test routines (Operation)
+
+	test_plus
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.plus.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.plus"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_identity
+			-- <Precursor>
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.identity.
+		note
+			testing: "covers/{INTEGER_NUMBER}.identity"
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.identity"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_minus
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.minus.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.minus"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_product
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.product.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.product"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_integer_quotient
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.integer_quotient.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.integer_quotient"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_integer_remainder
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.integer_remainder.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.integer_remainder"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
 feature -- Factory (element to be tested)
 
 	integer_number_to_be_tested: EFFECTIVE_INTEGER_NUMBER
@@ -87,15 +350,6 @@ feature -- Factory (element to be tested)
 			create Result
 		ensure then
 			class
-		end
-
-	integer_number_from_reference (i: INTEGER_NUMBER): like integer_number_to_be_tested
-			-- `i' converted to an integer number like `integer_number_to_be_tested'
-		do
-			Result := i
-		ensure
-			class
---			same_integer_number: Result ≍ i -- TODO: Uncomment.
 		end
 
 feature -- Conversion
@@ -107,6 +361,15 @@ feature -- Conversion
 		ensure then
 			class
 			adjusted_value: Result.value = {like integer_number_to_be_tested}.adjusted_value (v)
+		end
+
+	integer_number_from_reference (i: INTEGER_NUMBER): like integer_number_to_be_tested
+			-- `i' converted to an integer number like `integer_number_to_be_tested'
+		do
+			Result := i
+		ensure
+			class
+			same_integer_number: Result ≍ i
 		end
 
 feature -- Anchor
