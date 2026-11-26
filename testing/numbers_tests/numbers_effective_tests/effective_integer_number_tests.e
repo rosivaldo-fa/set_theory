@@ -18,6 +18,7 @@ inherit
 			test_sign,
 			test_zero,
 			test_one,
+			test_is_natural,
 			test_equals,
 			test_unequals,
 			test_is_less,
@@ -165,6 +166,18 @@ feature -- Test routines (Access)
 		do
 			assert ("Max_value", attached integer_number_to_be_tested.Max_value)
 			assert ("Max_value", attached {EFFECTIVE_INTEGER_NUMBER}.Max_value)
+		end
+
+feature -- Test routines (Quality)
+
+	test_is_natural
+			-- <Precursor>
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.is_natural.
+		note
+			testing: "covers/{INTEGER_NUMBER}.is_natural"
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.is_natural"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
 		end
 
 feature -- Test routines (Output)

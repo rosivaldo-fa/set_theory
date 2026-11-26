@@ -51,6 +51,7 @@ feature -- Test routines (All)
 			test_sign
 			test_zero
 			test_one
+			test_is_natural
 			test_equals
 			test_unequals
 			test_is_less
@@ -156,6 +157,25 @@ feature -- Test routines (Access)
 			testing: "covers/{INTEGER_NUMBER}.one"
 		do
 			assert ("one", attached integer_number_to_be_tested.One)
+		end
+
+feature -- Test routines (Quality)
+
+	test_is_natural
+			-- Test {INTEGER_NUMBER}.is_natural.
+		note
+			testing: "covers/{INTEGER_NUMBER}.is_natural"
+		local
+			i: like integer_number_to_be_tested
+		do
+			i := integer_number_from_native (-30)
+			assert ("not i.is_natural", not i.is_natural)
+
+			i := integer_number_from_native (43)
+			assert ("i.is_natural", i.is_natural)
+
+			i := integer_number_to_be_tested
+			assert ("is_natural", i.is_natural ⇒ True)
 		end
 
 feature -- Test routines (Comparison)

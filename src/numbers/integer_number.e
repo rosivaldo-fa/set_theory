@@ -65,6 +65,16 @@ feature -- Access
 			one: Result.value = 1
 		end
 
+feature -- Quality
+
+	is_natural: BOOLEAN
+			-- Does current integer number represent a natural number?
+		do
+			Result := zero ≤ Current
+		ensure
+			definition: Result = (zero ≤ Current)
+		end
+
 feature -- Comparison
 
 	equals alias "≍" (i: INTEGER_NUMBER): BOOLEAN

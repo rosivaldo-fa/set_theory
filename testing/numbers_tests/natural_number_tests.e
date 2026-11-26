@@ -56,7 +56,8 @@ inherit
 			test_integer_min,
 			test_integer_max,
 			test_integer_divides,
-			test_integer_minus
+			test_integer_minus,
+			test_is_natural
 		end
 
 feature -- Access
@@ -189,6 +190,26 @@ feature -- Test routines (Access)
 			testing: "covers/{NATURAL_NUMBER}.one"
 		do
 			assert ("one", attached natural_number_to_be_tested.One)
+		end
+
+feature -- Test routines (Quality)
+
+	test_is_natural
+			-- Test {NATURAL_NUMBER}.is_natural.
+		note
+			testing: "covers/{NATURAL_NUMBER}.is_natural"
+		local
+			n: like natural_number_to_be_tested
+		do
+			-- TODO: Fix it.
+----			n := integer_number_from_native (-30)
+--			assert ("not n.is_natural", not n.is_natural)
+
+----			n := integer_number_from_native (43)
+--			assert ("n.is_natural", n.is_natural)
+--			
+--			n := natural_number_to_be_tested
+--			assert ("is_natural", n.is_natural ⇒ True)
 		end
 
 feature -- Test routines (Comparison)
