@@ -57,6 +57,7 @@ feature -- Test routines (All)
 			test_is_less_equal
 			test_is_greater
 			test_is_greater_equal
+			test_three_way_comparison
 			test_min
 			test_max
 			test_divisible
@@ -318,6 +319,38 @@ feature -- Test routines (Comparison)
 			assert ("not (i ≥ j) ok", is_greater_equal_ok (i, j, integer_number_from_native (3)))
 		end
 
+	test_three_way_comparison
+			-- Test {INTEGER_NUMBER}.three_way_comparison.
+		note
+			testing: "covers/{INTEGER_NUMBER}.three_way_comparison"
+		local
+			i: like integer_number_to_be_tested
+			j: INTEGER_NUMBER
+		do
+			i := integer_number_to_be_tested
+			j := i + one
+			if j ≤ i then -- An overflow may cause this comparison to succeed
+				i := i - one
+				j := i + one
+			end
+			assert ("negative", i ⋚ j ≍ - One)
+
+			assert ("same_entity", i ⋚ i ≍ Zero)
+			j := integer_number_from_native (i.value)
+			assert ("same_integer_number", i ⋚ j ≍ Zero)
+
+			j := i - one
+			if j ≥ i then -- An overflow may cause this comparison to succeed
+				i := i + one
+				j := i - one
+			end
+			assert ("positive", i ⋚ j ≍ One)
+
+			i := integer_number_to_be_tested
+			j := integer_number_from_native (-17)
+			assert ("three_way_comparison", attached (i ⋚ j))
+		end
+
 	test_min
 			-- Test {INTEGER_NUMBER}.min.
 		note
@@ -332,7 +365,7 @@ feature -- Test routines (Comparison)
 			assert ("i ≍ j ok", min_ok (i, j, integer_number_from_native (3)))
 
 			j := i + one
-			if j.value ≤ i.value then -- An overflow may cause this comparison to succeed
+			if j ≤ i then -- An overflow may cause this comparison to succeed
 				i := i - one
 				j := i + one
 			end
@@ -340,7 +373,7 @@ feature -- Test routines (Comparison)
 			assert ("i < j ok", min_ok (i, j, integer_number_from_native (3)))
 
 			j := i - one
-			if j.value ≥ i.value then -- An overflow may cause this comparison to succeed
+			if j ≥ i then -- An overflow may cause this comparison to succeed
 				i := i + one
 				j := i - one
 			end

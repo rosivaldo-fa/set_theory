@@ -52,6 +52,7 @@ inherit
 			test_integer_is_less_equal,
 			test_integer_is_greater,
 			test_integer_is_greater_equal,
+			test_three_way_comparison,
 			test_integer_min,
 			test_integer_max,
 			test_integer_divides,
@@ -313,6 +314,14 @@ feature -- Test routines (Comparison)
 			end
 			assert ("not (n ≥ i)", not n.integer_is_greater_equal (i))
 			assert ("not (n ≥ i) ok", integer_is_greater_equal_ok (n, i, integer_number_from_native (3)))
+		end
+
+	test_three_way_comparison
+			-- Test {INTEGER_NUMBER}.three_way_comparison.
+		note
+			testing: "covers/{INTEGER_NUMBER}.three_way_comparison"
+		do
+			assert ("TODO: Fix it.", False)
 		end
 
 	test_integer_min

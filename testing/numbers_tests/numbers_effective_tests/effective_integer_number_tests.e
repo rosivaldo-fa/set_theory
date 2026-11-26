@@ -24,6 +24,7 @@ inherit
 			test_is_less_equal,
 			test_is_greater,
 			test_is_greater_equal,
+			test_three_way_comparison,
 			test_min,
 			test_max,
 			test_divisible,
@@ -259,6 +260,16 @@ feature -- Test routines (Comparison)
 		note
 			testing: "covers/{INTEGER_NUMBER}.is_greater_equal"
 			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.is_greater_equal"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_three_way_comparison
+			-- <Precursor>
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.three_way_comparison.
+		note
+			testing: "covers/{INTEGER_NUMBER}.three_way_comparison"
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.three_way_comparison"
 		do
 			Precursor {INTEGER_NUMBER_TESTS}
 		end
