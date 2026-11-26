@@ -15,6 +15,7 @@ inherit
 			test_value,
 			test_is_in,
 			test_is_not_in,
+			test_sign,
 			test_zero,
 			test_one,
 			test_equals,
@@ -126,6 +127,16 @@ feature -- Test routines (Membership)
 		end
 
 feature -- Test routines (Access)
+
+	test_sign
+			-- <Precursor>
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.sign.
+		note
+			testing: "covers/{INTEGER_NUMBER}.sign"
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.sign"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
 
 	test_zero
 			-- Test {EFFECTIVE_INTEGER_NUMBER}.zero.

@@ -47,6 +47,7 @@ inherit
 			integer_number_to_be_tested as natural_number_to_be_tested
 		redefine
 			test_all,
+			test_sign,
 			test_integer_is_less,
 			test_integer_is_less_equal,
 			test_integer_is_greater,
@@ -152,6 +153,26 @@ feature -- Test routines (Membership)
 		end
 
 feature -- Test routines (Access)
+
+	test_sign
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.sign.
+		note
+			testing: "covers/{INTEGER_NUMBER}.sign"
+			testing: "covers/{NATURAL_NUMBER}.sign"
+		local
+			n: like natural_number_to_be_tested
+		do
+			n := zero
+			assert ("unchanged zero", (- n).sign ≍ zero)
+			assert ("just zero", n.sign ≍ zero)
+			assert ("just zero ok", sign_ok (n))
+
+			n := natural_number_from_native (23)
+			assert ("positive", n.sign ≍ one)
+			assert ("sign", attached natural_number_to_be_tested.sign)
+			assert ("sign ok", sign_ok (n))
+		end
 
 	test_zero
 			-- Test {NATURAL_NUMBER}.zero.
@@ -758,6 +779,18 @@ feature -- Properties (Membership)
 		do
 			check
 				another_definition: n ∉ s = s ∌ n
+			then
+				Result := True
+			end
+		end
+
+feature -- Properties (Access)
+
+	sign_ok (n: NATURAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {NATURAL_NUMBER}.sign?
+		do
+			check
+				non_negative: n.sign ≥ zero
 			then
 				Result := True
 			end

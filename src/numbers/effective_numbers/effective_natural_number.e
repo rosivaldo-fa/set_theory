@@ -12,6 +12,7 @@ inherit
 		redefine
 			default_create,
 			out,
+			integer_three_way_comparison,
 			integer_min,
 			integer_max,
 			min,
@@ -122,6 +123,12 @@ feature -- Status report
 
 feature -- Comparison
 
+	integer_three_way_comparison (i: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (integer_value ⋚ i.value)
+		end
+
 	integer_min (i: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>
 		do
@@ -194,6 +201,12 @@ feature -- Operation
 			-- <Precursor>
 		do
 			create Result.make (stored_value - n.value)
+		end
+
+	opposite alias "-" alias "−": like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (- integer_value)
 		end
 
 	product alias "*" alias "×" alias "⋅" (n: NATURAL_NUMBER): like natural_anchor

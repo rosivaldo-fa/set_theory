@@ -43,6 +43,14 @@ feature -- Membership
 
 feature -- Access
 
+	sign: like integer_anchor
+			-- Sign of current integer number as an integer value (0, -1 or 1)
+		do
+			Result := Current ⋚ zero
+		ensure
+			three_way: Result ≍ (Current ⋚ zero)
+		end
+
 	zero: like integer_anchor
 			-- The integer number 0
 		deferred
@@ -105,6 +113,22 @@ feature -- Comparison
 			Result := i ≤ Current
 		ensure
 			definition: Result = (i ≤ Current)
+		end
+
+	three_way_comparison alias "⋚" (i: INTEGER_NUMBER): like integer_anchor
+			-- If current integer number equal to `i', 0; if smaller, -1; if greater, 1.
+		do
+			if Current < i then
+				Result := - one
+			elseif i < Current then
+				Result := one
+			else
+				Result := zero
+			end
+		ensure
+			equal_zero: (Result ≍ zero) = (Current ≍ i)
+			smaller_negative: (Result ≍ - one) = (Current < i)
+			greater_positive: (Result ≍ one) = (Current > i)
 		end
 
 	min alias "∧" (i: INTEGER_NUMBER): like integer_anchor
@@ -175,6 +199,16 @@ feature -- Operation
 		deferred
 		ensure
 			definition: Result.value = adjusted_value (value - i.value)
+		end
+
+	opposite alias "-" alias "−": like integer_anchor
+			-- Opposite value of current integer number relative to `+' operation, i.e. `Current' + (- `Current') = 0.
+			--| Notice that this feature is not inherited. If `Current' is represented by a two's-complement integer and and its value is the minimum possible
+			--| value in such a representation, `opposite' may yield an unexpected value, most possibly the same (still negative) value, departing from
+			--| `real_opposite' result.
+		deferred
+		ensure
+			definition: Result.value = adjusted_value (- value)
 		end
 
 	product alias "*" alias "×" alias "⋅" (i: INTEGER_NUMBER): like integer_anchor

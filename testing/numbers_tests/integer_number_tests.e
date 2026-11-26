@@ -48,6 +48,7 @@ feature -- Test routines (All)
 			test_value
 			test_is_in
 			test_is_not_in
+			test_sign
 			test_zero
 			test_one
 			test_equals
@@ -116,6 +117,26 @@ feature -- Test routines (Membership)
 		end
 
 feature -- Test routines (Access)
+
+	test_sign
+			-- Test {INTEGER_NUMBER}.sign.
+		note
+			testing: "covers/{INTEGER_NUMBER}.sign"
+		local
+			i: like integer_number_to_be_tested
+		do
+			i := integer_number_from_native (-5)
+			assert ("negative", i.sign ≍ - one)
+
+			i := Zero
+			assert ("unchanged zero", (- i).sign ≍ zero)
+			assert ("just zero", i.sign ≍ zero)
+
+			i := integer_number_from_native (23)
+			assert ("positive", i.sign ≍ one)
+
+			assert ("sign", attached integer_number_to_be_tested.sign)
+		end
 
 	test_zero
 			-- Test {INTEGER_NUMBER}.zero.
