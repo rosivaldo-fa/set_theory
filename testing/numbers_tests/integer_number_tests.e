@@ -65,6 +65,7 @@ feature -- Test routines (All)
 			test_plus
 			test_identity
 			test_minus
+			test_opposite
 			test_product
 			test_integer_quotient
 			test_integer_remainder
@@ -496,6 +497,18 @@ feature -- Test routines (Operation)
 			assert ("minus ok", minus_ok (i, j, integer_number_from_native (3)))
 		end
 
+	test_opposite
+			-- Test {INTEGER_NUMBER}.opposite.
+		note
+			testing: "covers/{INTEGER_NUMBER}.opposite"
+		local
+			i: like integer_number_to_be_tested
+		do
+			i := integer_number_to_be_tested
+			assert ("opposite", attached (- i))
+			assert ("opposite_ok", opposite_ok (i))
+		end
+
 	test_product
 			-- Test {INTEGER_NUMBER}.product.
 		note
@@ -708,6 +721,22 @@ feature -- Properties (Operation)
 				neutral_subtrahend: (i - zero) ≍ i
 				oppositely_homomorphic: j ≤ i and k ≤ i ⇒ (k ≤ j ⇒ (i - k) ≥ (i - j))
 				oppositely_isomorphic: j ≤ i and k ≤ i ⇒ (k < j ⇒ i - k > i - j)
+			then
+				Result := True
+			end
+		end
+
+	opposite_ok (i: INTEGER_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {INTEGER_NUMBER}.opposite?
+		do
+			check
+				opposite_left_term: ((- i) + i) ≍ zero
+				opposite_right_term: (i + (- i)) ≍ zero
+				as_subtrahend: - i ≍ (zero - i)
+				as_left_factor: - i ≍ (i ⋅ (- one))
+				as_right_factor: - i ≍ ((- one) ⋅ i)
+				divisible: i.divisible (- one) -- (- one).is_invertible
+				as_quotient: - i ≍ (i // (- one))
 			then
 				Result := True
 			end

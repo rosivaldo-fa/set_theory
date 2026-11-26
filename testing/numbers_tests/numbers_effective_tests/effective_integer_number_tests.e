@@ -32,6 +32,7 @@ inherit
 			test_plus,
 			test_identity,
 			test_minus,
+			test_opposite,
 			test_product,
 			test_integer_quotient,
 			test_integer_remainder
@@ -156,9 +157,9 @@ feature -- Test routines (Access)
 		end
 
 	test_Max_value
-			-- Test {EFFECTIVE_INTEGER_NUMBER}.Max_value.
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.max_value.
 		note
-			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.Max_value"
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.max_value"
 		do
 			assert ("Max_value", attached integer_number_to_be_tested.Max_value)
 			assert ("Max_value", attached {EFFECTIVE_INTEGER_NUMBER}.Max_value)
@@ -336,6 +337,14 @@ feature -- Test routines (Operation)
 			-- Test {EFFECTIVE_INTEGER_NUMBER}.minus.
 		note
 			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.minus"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_opposite
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.opposite.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.opposite"
 		do
 			Precursor {INTEGER_NUMBER_TESTS}
 		end
