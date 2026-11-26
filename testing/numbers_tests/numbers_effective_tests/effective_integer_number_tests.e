@@ -29,6 +29,8 @@ inherit
 			test_max,
 			test_divisible,
 			test_divides,
+			test_modulus,
+			test_abs,
 			test_plus,
 			test_identity,
 			test_minus,
@@ -314,6 +316,22 @@ feature -- Test routines (Relationship)
 		end
 
 feature -- Test routines (Operation)
+
+	test_modulus
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.modulus.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.modulus"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+	test_abs
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.abs.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.abs"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
 
 	test_plus
 			-- Test {EFFECTIVE_INTEGER_NUMBER}.plus.

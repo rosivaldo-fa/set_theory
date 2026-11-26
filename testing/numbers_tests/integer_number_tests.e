@@ -62,6 +62,8 @@ feature -- Test routines (All)
 			test_max
 			test_divisible
 			test_divides
+			test_modulus
+			test_abs
 			test_plus
 			test_identity
 			test_minus
@@ -450,6 +452,30 @@ feature -- Test routines (Relationship)
 
 feature -- Test routines (Operation)
 
+	test_modulus
+			-- Test {INTEGER_NUMBER}.modulus.
+		note
+			testing: "covers/{INTEGER_NUMBER}.modulus"
+		local
+			i: like integer_number_to_be_tested
+		do
+			i := integer_number_to_be_tested
+			assert ("modulus", attached i.modulus)
+			assert ("modulus_ok", modulus_ok (i))
+		end
+
+	test_abs
+			-- Test {INTEGER_NUMBER}.abs.
+		note
+			testing: "covers/{INTEGER_NUMBER}.abs"
+		local
+			i: like integer_number_to_be_tested
+		do
+			i := integer_number_to_be_tested
+			assert ("abs", attached i.abs)
+			assert ("abs_ok", abs_ok (i))
+		end
+
 	test_plus
 			-- Test {INTEGER_NUMBER}.plus.
 		note
@@ -687,6 +713,28 @@ feature -- Properties (Relationship)
 		end
 
 feature -- Properties (Operation)
+
+	modulus_ok (i: INTEGER_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {INTEGER_NUMBER}.modulus?
+		do
+			check
+				when_negative: i < zero implies i.modulus ≍ - i
+				when_non_negative: i ≥ zero implies i.modulus ≍ i
+			then
+				Result := True
+			end
+		end
+
+	abs_ok (i: INTEGER_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {INTEGER_NUMBER}.abs?
+		do
+			check
+				when_negative: i < zero implies i.abs ≍ - i
+				when_non_negative: i ≥ zero implies i.abs ≍ i
+			then
+				Result := True
+			end
+		end
 
 	plus_ok (i, j, k: INTEGER_NUMBER): BOOLEAN
 			-- Do the properties verified within number theory hold for {INTEGER_NUMBER}.plus?
