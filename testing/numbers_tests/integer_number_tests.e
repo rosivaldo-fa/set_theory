@@ -72,6 +72,7 @@ feature -- Test routines (All)
 			test_product
 			test_integer_quotient
 			test_integer_remainder
+			test_to_natural_number
 		end
 
 feature -- Test routines (Primitive)
@@ -601,6 +602,23 @@ feature -- Test routines (Operation)
 			end
 			assert ("integer_remainder", attached (i \\ j))
 			assert ("integer_remainder ok", integer_remainder_ok (i, j))
+		end
+
+feature -- Test routines (Conversion)
+
+	test_to_natural_number
+			-- Test {INTEGER_NUMBER}.to_natural_number.
+		note
+			testing: "covers/{INTEGER_NUMBER}.to_natural_number"
+		local
+			i: like integer_number_to_be_tested
+		do
+			i := integer_number_from_native (43)
+			assert ("i.is_natural", i.is_natural)
+			assert ("i.to_natural_number", attached i.to_natural_number)
+
+			i := integer_number_to_be_tested
+			assert ("to_natural_number", i.is_natural ⇒ attached i.to_natural_number)
 		end
 
 feature -- Properties (Membership)

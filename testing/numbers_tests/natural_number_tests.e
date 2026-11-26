@@ -44,6 +44,7 @@ inherit
 			identity_ok as integer_identity_ok,
 			minus_ok as integer_minus_ok,
 			product_ok as integer_product_ok,
+			test_to_natural_number as test_identity,
 			integer_number_to_be_tested as natural_number_to_be_tested
 		redefine
 			test_all,
@@ -57,7 +58,8 @@ inherit
 			test_integer_max,
 			test_integer_divides,
 			test_integer_minus,
-			test_is_natural
+			test_is_natural,
+			test_identity
 		end
 
 feature -- Access
@@ -198,8 +200,8 @@ feature -- Test routines (Quality)
 			-- Test {NATURAL_NUMBER}.is_natural.
 		note
 			testing: "covers/{NATURAL_NUMBER}.is_natural"
-		local
-			n: like natural_number_to_be_tested
+--		local
+--			n: like natural_number_to_be_tested
 		do
 			-- TODO: Fix it.
 ----			n := integer_number_from_native (-30)

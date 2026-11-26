@@ -38,7 +38,8 @@ inherit
 			test_opposite,
 			test_product,
 			test_integer_quotient,
-			test_integer_remainder
+			test_integer_remainder,
+			test_to_natural_number
 		end
 
 feature -- Access
@@ -400,6 +401,16 @@ feature -- Test routines (Operation)
 			-- Test {EFFECTIVE_INTEGER_NUMBER}.integer_remainder.
 		note
 			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.integer_remainder"
+		do
+			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+feature -- Test routines (Conversion)
+
+	test_to_natural_number
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.to_natural_number.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.to_natural_number"
 		do
 			Precursor {INTEGER_NUMBER_TESTS}
 		end

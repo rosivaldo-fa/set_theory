@@ -261,6 +261,17 @@ feature -- Operation
 			definition: Result.value = adjusted_value (value \\ i.value)
 		end
 
+feature -- Conversion
+
+	to_natural_number: like natural_anchor
+			-- Current integer number converted to a natural number
+		require
+			is_natural: is_natural
+		deferred
+		ensure
+			definition: Result.value.as_integer_32 = value -- TODO: Make it more general.
+		end
+
 feature -- Implementation
 
 	adjusted_value (v: like value): like value
@@ -280,6 +291,11 @@ feature -- Anchor
 	native_integer_anchor: INTEGER
 			-- Anchor for the native representation of the value of current integer number
 			--| TODO: Make it target dependant.
+		deferred
+		end
+
+	natural_anchor: NATURAL_NUMBER
+			-- Anchor for natural numbers
 		deferred
 		end
 

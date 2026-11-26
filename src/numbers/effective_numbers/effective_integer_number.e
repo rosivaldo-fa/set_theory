@@ -179,6 +179,14 @@ feature -- Operation
 			create Result.make (stored_value \\ n.value)
 		end
 
+feature -- Conversion
+
+	to_natural_number: like Natural_anchor
+			-- <Precursor>
+		do
+			Result := value.as_natural_32 -- TODO: Make it more general.
+		end
+
 feature -- Implementation
 
 	adjusted_value (v: like value): like value
@@ -200,6 +208,13 @@ feature -- Anchor
 		end
 
 	native_integer_anchor: INTEGER
+			-- <Precursor>
+		once
+		ensure then
+			class
+		end
+
+	natural_anchor: EFFECTIVE_NATURAL_NUMBER
 			-- <Precursor>
 		once
 		ensure then
