@@ -43,7 +43,7 @@ feature -- Test routines (Relationship)
     		    end
     		end
    			if not neq_failed then
-       			assert ("c1 	=== c2", eq (c1, c2))
+       			assert ("c1 === c2", eq (c1, c2))
 
     			c2 := Void
     			assert ("not (c1 === Void)", not eq (c1, c2))
@@ -68,9 +68,11 @@ feature -- Test routines (Relationship)
 			-- Test {OBJECT_DEEP_EQUALITY}.holds_successively.
 		note
 			testing: "covers/{OBJECT_DEEP_EQUALITY}.holds_successively"
+			eis: "name=Inconsistent results of {detachable separate CHARACTER_REF}.twin", "protocol=URI", "src=https://support.eiffel.com/report_detail/19952", "tag=bug, separate, compiler, SCOOP"
 		local
 			eq: like equality_to_be_tested
 			c1, c2, c3: detachable separate CHARACTER_REF
+			separate_void_bug: BOOLEAN
 		do
 			Precursor {EQUALITY_TESTS}
 
@@ -88,9 +90,21 @@ feature -- Test routines (Relationship)
 			separate c2 as sep_c2 do
 				sep_c2.set_item ('a')
 			end
-			c3 := Void
+			if not separate_void_bug then
+				c3 := Void
+			else
+				create c3
+				separate c3 as sep_c3 do
+					sep_c3.set_item ('b')
+				end
+			end
 			assert ("not (c1 === c2 === c3)", not eq.holds_successively (c1, c2, c3))
 			assert ("not (c1 === c2 === c3) ok", holds_successively_ok (c1, c2, c3, eq))
+		rescue
+			if {EXCEPTIONS}.is_signal and {EXCEPTIONS}.original_recipient_name ~ "holds_successively_ok" then
+				separate_void_bug := True
+				retry
+			end
 		end
 
 feature {NONE} -- Factory (Element to be tested)
