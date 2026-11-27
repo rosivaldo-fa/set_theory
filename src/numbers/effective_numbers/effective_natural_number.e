@@ -34,7 +34,8 @@ create
 
 convert
 	make ({NATURAL}),
-	make_from_reference ({NATURAL_NUMBER})
+	make_from_reference ({NATURAL_NUMBER}),
+	as_integer_number: {EFFECTIVE_INTEGER_NUMBER}
 
 feature {NONE} -- Initialization
 
@@ -246,6 +247,16 @@ feature -- Operation
 				good_divisor: n.value /= 0
 			end
 			create Result.make (stored_value \\ n.value)
+		end
+
+feature -- Conversion
+
+	as_integer_number: like Integer_anchor
+			-- Current natural number represented as an integer number
+		do
+			create Result.make (stored_value)
+		ensure
+			value: Result.value = value.as_integer_32
 		end
 
 feature -- Implementation

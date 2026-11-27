@@ -67,6 +67,7 @@ feature -- Test routines (All)
 			test_Max_value
 			test_out
 			test_debug_output
+			test_as_integer_number
 		end
 
 feature -- Test routines (Initialization)
@@ -354,6 +355,21 @@ feature -- Test routines (Operation)
 			Precursor {NATURAL_NUMBER_TESTS}
 		end
 
+feature -- Test routines (Conversion)
+
+	test_as_integer_number
+			-- Test {EFFECTIVE_NATURAL_NUMBER}.as_integer_number.
+		note
+			testing: "covers/{EFFECTIVE_NATURAL_NUMBER}.as_integer_number"
+		local
+			n: like natural_number_to_be_tested
+		do
+			n := natural_number_to_be_tested
+			assert ("as_integer", attached n.as_integer_number)
+			assert ("natural_as_integer", attached natural_as_integer (n))
+			assert ("as_integer_number_ok", as_integer_number_ok (n))
+		end
+
 feature -- Factory (element to be tested)
 
 	natural_number_to_be_tested: EFFECTIVE_NATURAL_NUMBER
@@ -390,6 +406,26 @@ feature -- Conversion
 		ensure
 			class
 			same_natural_number: Result ≍ n
+		end
+
+	natural_as_integer (n: EFFECTIVE_NATURAL_NUMBER): EFFECTIVE_INTEGER_NUMBER
+			-- `n' converted to an {EFFECTIVE_INTEGER_NUMBER}
+		do
+			Result := n
+		ensure
+			definition: Result ≍ n
+		end
+
+feature -- Properties (Conversion)
+
+	as_integer_number_ok (n: EFFECTIVE_NATURAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {EFFECTIVE_NATURAL_NUMBER}.as_integer?
+		do
+			check
+				is_natural: n.as_integer_number.is_natural
+			then
+				Result := True
+			end
 		end
 
 feature -- Anchor
