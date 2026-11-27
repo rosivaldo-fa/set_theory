@@ -11,10 +11,12 @@ inherit
 	NATURAL_NUMBER
 		redefine
 			default_create,
+			is_natural,
 			out,
 			integer_three_way_comparison,
 			integer_min,
 			integer_max,
+			three_way_comparison,
 			min,
 			max
 		end
@@ -101,6 +103,11 @@ feature -- Access
 			definition: Result.value = {like stored_value}.Max_value // 2
 		end
 
+feature -- Quality
+
+	is_natural: BOOLEAN = True
+			-- <Precursor>
+
 feature -- Output
 
 	out: STRING
@@ -127,6 +134,12 @@ feature -- Comparison
 			-- <Precursor>
 		do
 			create Result.make (integer_value ⋚ i.value)
+		end
+
+	three_way_comparison alias "⋚" (n: NATURAL_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (value ⋚ n.value)
 		end
 
 	integer_min (i: INTEGER_NUMBER): like integer_anchor

@@ -98,6 +98,7 @@ feature -- Test routines (All)
 			test_is_less_equal
 			test_is_greater
 			test_is_greater_equal
+			test_three_way_comparison
 			test_min
 			test_max
 			test_divisible
@@ -390,6 +391,40 @@ feature -- Test routines (Comparison)
 			n := natural_number_to_be_tested
 			i := integer_number_from_native (-17)
 			assert ("integer_three_way_comparison", attached n.integer_three_way_comparison (i))
+		end
+
+	test_three_way_comparison
+			-- Test {NATURAL_NUMBER}.three_way_comparison.
+		note
+			testing: "covers/{NATURAL_NUMBER}.three_way_comparison"
+		local
+			n: like natural_number_to_be_tested
+			m: NATURAL_NUMBER
+		do
+			n := natural_number_to_be_tested ∨ one
+			m := n + one
+			if m ≤ n then -- An overflow may cause this comparison to succeed
+				check
+					small_enough: one ≤ n -- n = natural_number_to_be_tested ∨ one
+				end
+				n := n - one
+				m := n + one
+			end
+			assert ("negative", n ⋚ m ≍ - One)
+
+			assert ("same_entity", n ⋚ n ≍ Zero)
+			m := natural_number_from_native (n.value)
+			assert ("same_natural_number", n ⋚ m ≍ Zero)
+
+			check
+				small_enough: one ≤ n -- n = natural_number_to_be_tested ∨ one
+			end
+			m := n - one
+			assert ("positive", n ⋚ m ≍ One)
+
+			n := natural_number_to_be_tested
+			m := natural_number_from_native (17)
+			assert ("three_way_comparison", attached (n ⋚ m))
 		end
 
 	test_integer_min

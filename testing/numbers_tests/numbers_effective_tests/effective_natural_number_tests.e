@@ -23,6 +23,7 @@ inherit
 			test_is_less_equal,
 			test_is_greater,
 			test_is_greater_equal,
+			test_three_way_comparison,
 			test_min,
 			test_max,
 			test_divisible,
@@ -251,6 +252,14 @@ feature -- Test routines (Comparison)
 		note
 			testing: "covers/{NATURAL_NUMBER}.is_greater_equal"
 			testing: "covers/{EFFECTIVE_NATURAL_NUMBER}.is_greater_equal"
+		do
+			Precursor {NATURAL_NUMBER_TESTS}
+		end
+
+	test_three_way_comparison
+			-- Test {EFFECTIVE_NATURAL_NUMBER}.three_way_comparison.
+		note
+			testing: "covers/{EFFECTIVE_NATURAL_NUMBER}.three_way_comparison"
 		do
 			Precursor {NATURAL_NUMBER_TESTS}
 		end
