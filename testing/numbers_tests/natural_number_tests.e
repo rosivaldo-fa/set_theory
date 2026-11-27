@@ -22,6 +22,7 @@ inherit
 			test_is_less_equal as test_integer_is_less_equal,
 			test_is_greater as test_integer_is_greater,
 			test_is_greater_equal as test_integer_is_greater_equal,
+			test_three_way_comparison as test_integer_three_way_comparison,
 			test_min as test_integer_min,
 			test_max as test_integer_max,
 			test_divisible as test_integer_divisible,
@@ -53,7 +54,7 @@ inherit
 			test_integer_is_less_equal,
 			test_integer_is_greater,
 			test_integer_is_greater_equal,
-			test_three_way_comparison,
+			test_integer_three_way_comparison,
 			test_integer_min,
 			test_integer_max,
 			test_integer_divides,
@@ -203,13 +204,13 @@ feature -- Test routines (Quality)
 --		local
 --			n: like natural_number_to_be_tested
 		do
-			-- TODO: Fix it.
+				-- TODO: Fix it.
 ----			n := integer_number_from_native (-30)
 --			assert ("not n.is_natural", not n.is_natural)
 
 ----			n := integer_number_from_native (43)
 --			assert ("n.is_natural", n.is_natural)
---			
+--
 --			n := natural_number_to_be_tested
 --			assert ("is_natural", n.is_natural ⇒ True)
 		end
@@ -226,9 +227,15 @@ feature -- Test routines (Comparison)
 			n: like natural_number_to_be_tested
 			i: INTEGER_NUMBER
 		do
-			n := natural_number_to_be_tested
+			n := natural_number_to_be_tested ∨ one
+			if n ≍ zero then
+				n := n + one
+			end
 			i := n + one
 			if i ≤ n then -- Because of an overflow
+				check
+					small_enough: one ≤ n -- n = natural_number_to_be_tested ∨ one
+				end
 				n := n - one
 				i := n + one
 			end
@@ -238,11 +245,11 @@ feature -- Test routines (Comparison)
 			i := integer_number_from_native (n.value.as_integer_32)
 			assert ("not (n < i)", not n.integer_is_less (i))
 			assert ("not (n < i) ok", integer_is_less_ok (n, i, integer_number_from_native (3)))
-			i := n - one
-			if i > n then -- Because of an overflow
-				n := n + one
-				i := n - one
+
+			check
+				small_enough: one ≤ n -- n = natural_number_to_be_tested ∨ one
 			end
+			i := n - one
 			assert ("again: not (n < i)", not n.integer_is_less (i))
 			assert ("again: not (n < i) ok", integer_is_less_ok (n, i, integer_number_from_native (3)))
 		end
@@ -262,6 +269,9 @@ feature -- Test routines (Comparison)
 			assert ("equal: n ≤ i", n.integer_is_less_equal (i))
 			assert ("equal: n ≤ i ok", integer_is_less_equal_ok (n, i, integer_number_from_native (3)))
 
+			if n ≍ zero then
+				n := n + one
+			end
 			i := n + one
 			if i ≤ n then -- Because of an overflow
 				n := n - one
@@ -288,20 +298,23 @@ feature -- Test routines (Comparison)
 			n: like natural_number_to_be_tested
 			i: INTEGER_NUMBER
 		do
-			n := natural_number_to_be_tested
-			i := n - one
-			if i ≥ n then -- Because of an overflow
-				n := n + one
-				i := n - one
+			n := natural_number_to_be_tested ∨ one
+			check
+				small_enough: one ≤ n -- n = natural_number_to_be_tested ∨ one
 			end
+			i := n - one
 			assert ("n > i", n.integer_is_greater (i))
 			assert ("n > i ok", integer_is_greater_ok (n, i, integer_number_from_native (3)))
 
 			i := integer_number_from_native (n.value.as_integer_32)
 			assert ("equal: not (n > i)", not n.integer_is_greater (i))
 			assert ("equal: not (n > i) ok", integer_is_greater_ok (n, i, integer_number_from_native (3)))
+
 			i := n + one
 			if i ≤ n then -- Because of an overflow
+				check
+					small_enough: one ≤ n -- n = natural_number_to_be_tested ∨ one
+				end
 				n := n - one
 				i := n + one
 			end
@@ -319,19 +332,23 @@ feature -- Test routines (Comparison)
 			n: like natural_number_to_be_tested
 			i: INTEGER_NUMBER
 		do
-			n := natural_number_to_be_tested
+			n := natural_number_to_be_tested ∨ one
 			i := integer_number_from_native (n.value.as_integer_32)
 			assert ("equal: n ≥ i", n.integer_is_greater_equal (i))
 			assert ("equal: n ≥ i ok", integer_is_greater_equal_ok (n, i, integer_number_from_native (3)))
-			i := n - one
-			if i ≥ n then -- Because of an overflow
-				n := n + one
-				i := n - one
+
+			check
+				small_enough: one ≤ n -- n = natural_number_to_be_tested ∨ one
 			end
+			i := n - one
 			assert ("greater: n ≥ i", n.integer_is_greater_equal (i))
 			assert ("greater: n ≥ i ok", integer_is_greater_equal_ok (n, i, integer_number_from_native (3)))
+
 			i := n + one
 			if i ≤ n then -- Because of an overflow
+				check
+					small_enough: one ≤ n -- n = natural_number_to_be_tested ∨ one
+				end
 				n := n - one
 				i := n + one
 			end
@@ -339,12 +356,40 @@ feature -- Test routines (Comparison)
 			assert ("not (n ≥ i) ok", integer_is_greater_equal_ok (n, i, integer_number_from_native (3)))
 		end
 
-	test_three_way_comparison
-			-- Test {INTEGER_NUMBER}.three_way_comparison.
+	test_integer_three_way_comparison
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.integer_three_way_comparison.
 		note
 			testing: "covers/{INTEGER_NUMBER}.three_way_comparison"
+			testing: "covers/{NATURAL_NUMBER}.integer_three_way_comparison"
+		local
+			n: like natural_number_to_be_tested
+			i: INTEGER_NUMBER
 		do
-			assert ("TODO: Fix it.", False)
+			n := natural_number_to_be_tested ∨ one
+			i := n + one
+			if i ≤ n then -- An overflow may cause this comparison to succeed
+				check
+					small_enough: one ≤ n -- n = natural_number_to_be_tested ∨ one
+				end
+				n := n - one
+				i := n + one
+			end
+			assert ("negative", n.integer_three_way_comparison (i) ≍ - One)
+
+			assert ("same_entity", n.integer_three_way_comparison (n) ≍ Zero)
+			i := integer_number_from_native (n.value.as_integer_32)
+			assert ("same_natural_number", n.integer_three_way_comparison (i) ≍ Zero)
+
+			check
+				small_enough: one ≤ n -- n = natural_number_to_be_tested ∨ one
+			end
+			i := n - one
+			assert ("positive", n.integer_three_way_comparison (i) ≍ One)
+
+			n := natural_number_to_be_tested
+			i := integer_number_from_native (-17)
+			assert ("integer_three_way_comparison", attached n.integer_three_way_comparison (i))
 		end
 
 	test_integer_min
@@ -357,10 +402,11 @@ feature -- Test routines (Comparison)
 			n: like natural_number_to_be_tested
 			i: INTEGER_NUMBER
 		do
-			n := natural_number_to_be_tested
+			n := natural_number_to_be_tested ∨ one
 			i := integer_number_from_native (n.value.as_integer_32)
 			assert ("n ≍ i", n.integer_min (i) ≍ n)
 			assert ("n ≍ i ok", integer_min_ok (n, i, integer_number_from_native (3)))
+
 			i := n + one
 			if i ≤ n then -- Because of an overflow
 				n := n - one
@@ -368,11 +414,11 @@ feature -- Test routines (Comparison)
 			end
 			assert ("n < i", n.integer_min (i) ≍ n)
 			assert ("n < i ok", integer_min_ok (n, i, integer_number_from_native (3)))
-			i := n - one
-			if i ≥ n then -- Because of an overflow
-				n := n + one
-				i := n - one
+
+			check
+				small_enough: one ≤ n -- n = natural_number_to_be_tested ∨ one
 			end
+			i := n - one
 			assert ("n > i", n.integer_min (i) ≍ i)
 			assert ("n > i) ok", integer_min_ok (n, i, integer_number_from_native (3)))
 		end
@@ -387,19 +433,23 @@ feature -- Test routines (Comparison)
 			n: like natural_number_to_be_tested
 			i: INTEGER_NUMBER
 		do
-			n := natural_number_to_be_tested
+			n := natural_number_to_be_tested ∨ one
 			i := integer_number_from_native (n.value.as_integer_32)
 			assert ("n ≍ i", n.integer_max (i) ≍ n)
 			assert ("n ≍ i ok", integer_max_ok (n, i, integer_number_from_native (3)))
-			i := n - one
-			if i ≥ n then -- Because of an overflow
-				n := n + one
-				i := n - one
+
+			check
+				small_enough: one ≤ n -- n = natural_number_to_be_tested ∨ one
 			end
+			i := n - one
 			assert ("n > i", n.integer_max (i) ≍ n)
 			assert ("n > i ok", integer_max_ok (n, i, integer_number_from_native (3)))
+
 			i := n + one
 			if i ≤ n then -- Because of an overflow
+				check
+					small_enough: one ≤ n -- n = natural_number_to_be_tested ∨ one
+				end
 				n := n - one
 				i := n + one
 			end
@@ -696,12 +746,11 @@ feature -- Test routines (Operation)
 			n: like natural_number_to_be_tested
 			i: INTEGER_NUMBER
 		do
-			n := natural_number_to_be_tested
-			i := n - one
-			if i > n then -- Maybe because of an overflow.
-				n := n + one
-				i := n - one
+			n := natural_number_to_be_tested ∨ one
+			check
+				small_enough: one ≤ n -- n = natural_number_to_be_tested ∨ one
 			end
+			i := n - one
 			check
 				small_enough: i ≤ n
 			end

@@ -146,13 +146,13 @@ feature -- Test routines (Access)
 			Precursor {NATURAL_NUMBER_TESTS}
 		end
 
-	test_Max_value
-			-- Test {EFFECTIVE_NATURAL_NUMBER}.Max_value.
+	test_max_value
+			-- Test {EFFECTIVE_NATURAL_NUMBER}.max_value.
 		note
-			testing: "covers/{EFFECTIVE_NATURAL_NUMBER}.Max_value"
+			testing: "covers/{EFFECTIVE_NATURAL_NUMBER}.max_value"
 		do
-			assert ("Max_value", attached natural_number_to_be_tested.Max_value)
-			assert ("Max_value", attached {EFFECTIVE_NATURAL_NUMBER}.Max_value)
+			assert ("max_value", attached natural_number_to_be_tested.max_value)
+			assert ("class max_value", attached {EFFECTIVE_NATURAL_NUMBER}.max_value)
 		end
 
 feature -- Test routines (Output)
@@ -350,7 +350,6 @@ feature -- Factory (element to be tested)
 	natural_number_to_be_tested: EFFECTIVE_NATURAL_NUMBER
 			-- Natural number meant to be under tests
 		once
-			create Result
 		ensure then
 			class
 		end
