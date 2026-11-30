@@ -68,9 +68,9 @@ feature -- Test routines (Relationship)
 			-- Test {OBJECT_DEEP_EQUALITY}.holds_successively.
 		note
 			testing: "covers/{OBJECT_DEEP_EQUALITY}.holds_successively"
-			eis: "name=Inconsistent results of {detachable separate CHARACTER_REF}.twin",
+			eis: "name=Segmentation violation: (Void, separate...) actual arguments passed via agent",
 				"protocol=URI",
-				"src=https://support.eiffel.com/report_detail/19952",
+				"src=https://support.eiffel.com/report_detail/19657",
 				"tag=bug, separate, compiler, SCOOP"
 		local
 			eq: like equality_to_be_tested
