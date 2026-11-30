@@ -97,9 +97,9 @@ feature -- Test routines (Quantifier)
 			s := set_to_be_tested & i4
 			assert (
 				"exists",
-				s |∃ agent (m: INTEGER_NUMBER): BOOLEAN
+				s |∃ agent (i: INTEGER_NUMBER): BOOLEAN
 					do
-						Result := m ≍ i4
+						Result := i ≍ i4
 					end = True
 				)
 		end

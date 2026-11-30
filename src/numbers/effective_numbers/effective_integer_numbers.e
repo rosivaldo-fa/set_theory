@@ -33,9 +33,9 @@ feature -- Quantifier
 				Result := p (i)
 			invariant
 				not_before: not (
-					Current |∃ agent (ia_p: PREDICATE [INTEGER_NUMBER]; ia_m, ia_n: EFFECTIVE_INTEGER_NUMBER): BOOLEAN
+					Current |∃ agent (ia_p: PREDICATE [INTEGER_NUMBER]; ia_i, ia_j: EFFECTIVE_INTEGER_NUMBER): BOOLEAN
 						do
-							Result := ia_n < ia_m and ia_p (ia_n)
+							Result := ia_j < ia_i and ia_p (ia_j)
 						end (p, i, ?)
 					)
 				maybe_now: Result = p (i)
@@ -45,7 +45,7 @@ feature -- Quantifier
 				i := i + {EFFECTIVE_INTEGER_NUMBER}.One
 				Result := p (i)
 			variant
-				i: ({EFFECTIVE_INTEGER_NUMBER}.Max_value - i).value.as_integer_32
+				i: {EFFECTIVE_INTEGER_NUMBER}.Max_value.value - i.value
 			end
 		ensure then
 			Min_value: p ({EFFECTIVE_INTEGER_NUMBER}.Min_value) ⇒ Result
