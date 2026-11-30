@@ -32,7 +32,7 @@ feature -- Construction
 		end
 
 	prunned alias "/" (m: NATURAL_NUMBER): COMPLEMENT_SET [NATURAL_NUMBER]
-			-- <Precursor>
+			-- Set with every natural number but `m`
 		deferred
 		end
 
