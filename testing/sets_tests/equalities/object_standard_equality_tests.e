@@ -28,32 +28,32 @@ feature -- Test routines (Relationship)
 			eq_failed, neq_failed: BOOLEAN
 		do
 			if not (eq_failed or neq_failed) then
-    			Precursor {EQUALITY_TESTS}
-    			eq := equality_to_be_tested
-    			create c1
-    			separate c1 as sep_c1 do
-    				c2 := sep_c1.standard_twin
-    			end
-    		else
-    		    check
-    		    		-- eq and c1 were set on a previous iteration.
-    		        attached eq
-    		        attached c1
-    		    then
-    		    end
-    		end
-   			if not neq_failed then
-       			assert ("c1 ≜ c2", eq (c1, c2))
+				Precursor {EQUALITY_TESTS}
+				eq := equality_to_be_tested
+				create c1
+				separate c1 as sep_c1 do
+					c2 := sep_c1.standard_twin
+				end
+			else
+				check
+						-- eq and c1 were set on a previous iteration.
+					attached eq
+					attached c1
+				then
+				end
+			end
+			if not neq_failed then
+				assert ("c1 ≜ c2", eq (c1, c2))
 
-    			c2 := Void
-    			assert ("not (c1 ≜ Void)", not eq (c1, c2))
+				c2 := Void
+				assert ("not (c1 ≜ Void)", not eq (c1, c2))
 
-    			create c2
-    			separate c2 as sep_c2 do
-    				sep_c2.set_item ('a')
-    			end
-   			end
-    		assert ("not (c1 ≜ 'a')", not eq (c1, c2))
+				create c2
+				separate c2 as sep_c2 do
+					sep_c2.set_item ('a')
+				end
+			end
+			assert ("not (c1 ≜ 'a')", not eq (c1, c2))
 		rescue
 			if {EXCEPTIONS}.tag_name ~ {UTF_CONVERTER}.string_32_to_utf_8_string_8 ("c1 ≜ c2") then
 				eq_failed := True -- Please have a look at EIS entry above.
