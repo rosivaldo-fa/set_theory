@@ -20,7 +20,8 @@ inherit
 			test_n,
 			test_natural_numbers,
 			test_is_universe,
-			test_there_exists
+			test_there_exists,
+			test_for_all
 		end
 
 feature -- Test routines (All)
@@ -249,6 +250,14 @@ feature -- Test routines (Quantifier)
 			-- Test {EFFECTIVE_NATURAL_SET}.there_exists.
 		note
 			testing: "covers/{EFFECTIVE_NATURAL_SET}.there_exists"
+		do
+			Precursor {NATURAL_SET_TESTS}
+		end
+
+	test_for_all
+			-- Test {EFFECTIVE_NATURAL_SET}.for_all.
+		note
+			testing: "covers/{EFFECTIVE_NATURAL_SET}.for_all"
 		do
 			Precursor {NATURAL_SET_TESTS}
 		end

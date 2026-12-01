@@ -38,6 +38,7 @@ feature -- Test routines (All)
 			test_universe
 			test_is_universe
 			test_there_exists
+			test_for_all
 		end
 
 feature -- Test routines (Membership)
