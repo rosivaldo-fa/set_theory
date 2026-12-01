@@ -25,6 +25,8 @@ feature -- Test routines (All)
 			testing: "covers/{EFFECTIVE_INTEGER_NUMBERS}"
 		do
 			Precursor {INTEGER_NUMBERS_TESTS}
+			test_out
+			test_out
 		end
 
 feature -- Test routines (Construction)
@@ -45,6 +47,26 @@ feature -- Test routines (Construction)
 			testing: "covers/{EFFECTIVE_INTEGER_NUMBERS}.prunned"
 		do
 			Precursor {INTEGER_NUMBERS_TESTS}
+		end
+
+feature -- Test routines (Output)
+
+	test_out
+			-- Test {EFFECTIVE_INTEGER_NUMBERS}.out.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBERS}.out"
+		do
+			assert ("out", attached universe_to_be_tested.out)
+		end
+
+feature -- Test routines (Status report)
+
+	test_debug_output
+			-- Test {EFFECTIVE_INTEGER_NUMBERS}.debug_output.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBERS}.debug_output"
+		do
+			assert ("debug_output", attached universe_to_be_tested.debug_output)
 		end
 
 feature -- Test routines (Quantifier)

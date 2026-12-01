@@ -9,6 +9,14 @@ class
 
 inherit
 	INTEGER_NUMBERS
+		redefine
+			out
+		end
+
+	DEBUG_OUTPUT
+		redefine
+			out
+		end
 
 feature -- Construction
 
@@ -19,6 +27,27 @@ feature -- Construction
 		do
 			create s
 			create Result.make (s & i)
+		end
+
+feature -- Output
+
+	out: STRING
+			-- <Precursor>
+		once
+			Result := {UTF_CONVERTER}.string_32_to_utf_8_string_8 ("ℤ")
+		ensure then
+			class
+		end
+
+feature -- Status report
+
+	debug_output: READABLE_STRING_GENERAL
+			-- <Precursor>
+		once
+			Result := {UTF_CONVERTER}.utf_8_string_8_to_string_32 (out)
+		ensure then
+			class
+			definition: Result ~ {UTF_CONVERTER}.utf_8_string_8_to_string_32 (out)
 		end
 
 feature -- Quantifier
