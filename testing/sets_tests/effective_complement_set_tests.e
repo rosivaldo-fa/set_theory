@@ -128,19 +128,19 @@ feature -- Test routines (Quantifier)
 			s0 := s0.extended (d, create {REFERENCE_EQUALITY [G]})
 			s := s0.u / c
 			assert (
-				"exists",
-				s |∃ agent (x: G): BOOLEAN
-					do
-						Result := x /= c
-					end = True
+					"exists",
+					s |∃ agent (x: G): BOOLEAN
+						do
+							Result := x /= c
+						end = True
 				)
 
 			assert (
-				"does not exist",
-				s |∃ agent (x: G): BOOLEAN
-					do
-						Result := x = c
-					end = False
+					"does not exist",
+					s |∃ agent (x: G): BOOLEAN
+						do
+							Result := x = c
+						end = False
 				)
 		end
 
@@ -154,27 +154,24 @@ feature -- Test routines (Quantifier)
 		do
 			create s0
 			s0 := s0.extended (a, create {REFERENCE_EQUALITY [G]})
-			create s.make (s0)
+			s0 := s0.extended (b, create {REFERENCE_EQUALITY [G]})
+			s0 := s0.extended (c, create {REFERENCE_EQUALITY [G]})
+			s0 := s0.extended (d, create {REFERENCE_EQUALITY [G]})
+			s := s0.u / c
 			assert (
-					"s.p_holds_outside_reference_set",
-					s.p_holds_outside_reference_set (
-							agent (x: G): BOOLEAN
-								do
-									Result := True
-								end,
-							b
-						)
+					"for_all",
+					s |∀ agent (x: G): BOOLEAN
+						do
+							Result := x /= c
+						end = True
 				)
 
 			assert (
-					"not s.p_holds_outside_reference_set",
-					not s.p_holds_outside_reference_set (
-								agent (x: G): BOOLEAN
-									do
-										Result := True
-									end,
-								a
-							)
+					"not for_all",
+					s |∀ agent (x: G): BOOLEAN
+						do
+							Result := x = c
+						end = False
 				)
 		end
 

@@ -28,6 +28,7 @@ inherit
 			test_out,
 			test_debug_output,
 			test_there_exists,
+			test_for_all,
 			test_p_holds_outside_reference_set
 		end
 
@@ -139,6 +140,14 @@ feature -- Test routines (Status report)
 		end
 
 feature -- Test routines (Quantifier)
+
+	test_for_all
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.for_all"
+		do
+			Precursor {EFFECTIVE_COMPLEMENT_SET_TESTS}
+		end
 
 	test_there_exists
 			-- <Precursor>
