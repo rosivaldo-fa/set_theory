@@ -539,6 +539,82 @@ feature -- Quantifier
 				Result = ∃ x: g_instances ¦ if attached {G} x as a then p (a) else False end
 		end
 
+	for_all alias "|∀" (p: PREDICATE [G]): detachable BOOLEAN_REF
+			-- <Precursor>
+		local
+			g_type_id: INTEGER_32
+			q: PREDICATE [detachable separate ANY]
+		do
+			g_type_id := ({G}).type_id
+			q := p
+			if g_type_id = ({BOOLEAN}).type_id then
+				Result := q (False) and q (True)
+			elseif g_type_id = ({CHARACTER_8}).type_id then
+				Result := there_exists_character_8 (q, {CHARACTER_8}.Min_value, {CHARACTER_8}.Max_value)
+			elseif g_type_id = ({CHARACTER_32}).type_id then
+				Result := there_exists_character_32 (q, {CHARACTER_32}.Min_value, {CHARACTER_32}.Max_value)
+			elseif g_type_id = ({NATURAL_8}).type_id then
+				Result := there_exists_native_natural_8 (q, 0, {NATURAL_8}.Max_value)
+			elseif g_type_id = ({NATURAL_16}).type_id then
+				Result := there_exists_native_natural_16 (q, 0, {NATURAL_16}.Max_value)
+			elseif g_type_id = ({NATURAL_32}).type_id then
+				Result := there_exists_native_natural_32 (q, 0, {NATURAL_32}.Max_value)
+			elseif g_type_id = ({NATURAL_64}).type_id then
+				Result := there_exists_native_natural_64 (q, 0, {NATURAL_64}.Max_value)
+			elseif g_type_id = ({INTEGER_8}).type_id then
+				Result := there_exists_native_integer_8 (q, {INTEGER_8}.Min_value, {INTEGER_8}.Max_value)
+			elseif g_type_id = ({INTEGER_16}).type_id then
+				Result := there_exists_native_integer_16 (q, {INTEGER_16}.Min_value, {INTEGER_16}.Max_value)
+			elseif g_type_id = ({INTEGER_32}).type_id then
+				Result := there_exists_native_integer_32 (q, {INTEGER_32}.Min_value, {INTEGER_32}.Max_value)
+			elseif g_type_id = ({INTEGER_64}).type_id then
+				Result := there_exists_native_integer_64 (q, {INTEGER_64}.Min_value, {INTEGER_64}.Max_value)
+			elseif g_type_id = ({REAL_32}).type_id then
+				Result := there_exists_native_real_32 (q, {INTEGER_32}.Min_value, {INTEGER_32}.Max_value)
+			elseif g_type_id = ({REAL_64}).type_id then
+				Result := there_exists_native_real_64 (q, {INTEGER_64}.Min_value, {INTEGER_64}.Max_value)
+			elseif g_type_id = ({POINTER}).type_id then
+					-- Pointers are too dangerous to mess with.
+			else
+				{MEMORY}.full_collect -- Get rid of partially collected objects.
+				Result := there_exists_g_instance (p, {MEMORY}.objects_instance_of_type (g_type_id))
+			end
+		ensure then
+			el_q: attached {PREDICATE [detachable separate ANY]} p as el_q
+			boolean: ({G}).type_id = ({BOOLEAN}).type_id ⇒ Result = el_q (False) or el_q (True)
+			character_8: ({G}).type_id = ({CHARACTER_8}).type_id ⇒ Result = there_exists_character_8 (el_q, {CHARACTER_8}.Min_value, {CHARACTER_8}.Max_value)
+			character_32: ({G}).type_id = ({CHARACTER_32}).type_id ⇒
+				Result = there_exists_character_32 (el_q, {CHARACTER_32}.Min_value, {CHARACTER_32}.Max_value)
+			natural_8: ({G}).type_id = ({NATURAL_8}).type_id ⇒ Result = there_exists_native_natural_8 (el_q, 0, {NATURAL_8}.Max_value)
+			natural_16: ({G}).type_id = ({NATURAL_16}).type_id ⇒ Result = there_exists_native_natural_16 (el_q, 0, {NATURAL_16}.Max_value)
+			natural_32: ({G}).type_id = ({NATURAL_32}).type_id ⇒ Result = there_exists_native_natural_32 (el_q, 0, {NATURAL_32}.Max_value)
+			natural_64: ({G}).type_id = ({NATURAL_64}).type_id ⇒ Result = there_exists_native_natural_64 (el_q, 0, {NATURAL_64}.Max_value)
+			integer_8: ({G}).type_id = ({INTEGER_8}).type_id ⇒ Result = there_exists_native_integer_8 (el_q, {INTEGER_8}.Min_value, {INTEGER_8}.Max_value)
+			integer_16: ({G}).type_id = ({INTEGER_16}).type_id ⇒ Result = there_exists_native_integer_16 (el_q, {INTEGER_16}.Min_value, {INTEGER_16}.Max_value)
+			integer_32: ({G}).type_id = ({INTEGER_32}).type_id ⇒ Result = there_exists_native_integer_32 (el_q, {INTEGER_32}.Min_value, {INTEGER_32}.Max_value)
+			integer_64: ({G}).type_id = ({INTEGER_64}).type_id ⇒ Result = there_exists_native_integer_64 (el_q, {INTEGER_64}.Min_value, {INTEGER_64}.Max_value)
+			real_32: ({G}).type_id = ({REAL_32}).type_id ⇒ Result = there_exists_native_real_32 (el_q, {INTEGER_32}.Min_value, {INTEGER_32}.Max_value)
+			real_64: ({G}).type_id = ({REAL_64}).type_id ⇒ Result = there_exists_native_real_64 (el_q, {INTEGER_64}.Min_value, {INTEGER_64}.Max_value)
+			pointer: ({G}).type_id = ({POINTER}).type_id ⇒ not attached Result -- Pointers are too dangerous to mess with.
+			some_other_g: not (
+						({G}).type_id = ({BOOLEAN}).type_id or ({G}).type_id = ({CHARACTER_8}).type_id or ({G}).type_id = ({CHARACTER_32}).type_id or
+						({G}).type_id = ({NATURAL_8}).type_id or ({G}).type_id = ({NATURAL_16}).type_id or ({G}).type_id = ({NATURAL_32}).type_id or
+						({G}).type_id = ({NATURAL_64}).type_id or ({G}).type_id = ({INTEGER_8}).type_id or ({G}).type_id = ({INTEGER_16}).type_id or
+						({G}).type_id = ({INTEGER_32}).type_id or ({G}).type_id = ({INTEGER_64}).type_id or ({G}).type_id = ({REAL_32}).type_id or
+						({G}).type_id = ({REAL_64}).type_id or
+						({G}).type_id = ({POINTER}).type_id
+					) ⇒ Result = (
+						(
+							agent: BOOLEAN
+								do
+									{MEMORY}.full_collect -- Get rid of partially collected objects.
+									Result := True
+								end
+						).item and
+						there_exists_g_instance (p, {MEMORY}.objects_instance_of_type (({G}).type_id))
+					)
+		end
+
 feature -- Anchor
 
 	subset_anchor: SET [G]

@@ -14,7 +14,8 @@ inherit
 			test_all,
 			test_has,
 			test_does_not_have,
-			test_there_exists
+			test_there_exists,
+			test_for_all
 		end
 
 feature -- Test routines (All)
@@ -116,6 +117,37 @@ feature -- Test routines (Quantifier)
 			-- Test {EFFECTIVE_COMPLEMENT_SET}.there_exists.
 		note
 			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.there_exists"
+		local
+			s0: EFFECTIVE_SET [G]
+			s: like set_to_be_tested
+		do
+			create s0
+			s0 := s0.extended (a, create {REFERENCE_EQUALITY [G]})
+			s0 := s0.extended (b, create {REFERENCE_EQUALITY [G]})
+			s0 := s0.extended (c, create {REFERENCE_EQUALITY [G]})
+			s0 := s0.extended (d, create {REFERENCE_EQUALITY [G]})
+			s := s0.u / c
+			assert (
+				"exists",
+				s |∃ agent (x: G): BOOLEAN
+					do
+						Result := x /= c
+					end = True
+				)
+
+			assert (
+				"does not exist",
+				s |∃ agent (x: G): BOOLEAN
+					do
+						Result := x = c
+					end = False
+				)
+		end
+
+	test_for_all
+			-- Test {EFFECTIVE_COMPLEMENT_SET}.for_all.
+		note
+			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.for_all"
 		local
 			s0: EFFECTIVE_SET [G]
 			s: like set_to_be_tested

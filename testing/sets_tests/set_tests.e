@@ -178,12 +178,29 @@ feature -- Test routines (Quantifier)
 			s := set_to_be_tested.extended (l_a, create {REFERENCE_EQUALITY [G]})
 			assert (
 				"exists",
-				attached (
-					s |∃ agent (x, ia_a: G): BOOLEAN
-						do
-							Result := x = ia_a
-						end (?, l_a)
-					) as exists and then exists.item
+				s |∃ agent (x, ia_a: G): BOOLEAN
+					do
+						Result := x = ia_a
+					end (?, l_a) = True
+				)
+		end
+
+	test_for_all
+			-- Test {SET}.for_all.
+		note
+			testing: "covers/{SET}.for_all"
+		local
+			s: like set_to_be_tested
+			l_a: G
+		do
+			l_a := a
+			s := set_to_be_tested.extended (l_a, create {REFERENCE_EQUALITY [G]})
+			assert (
+				"exists",
+				s |∃ agent (x, ia_a: G): BOOLEAN
+					do
+						Result := x = ia_a
+					end (?, l_a) = True
 				)
 		end
 

@@ -207,9 +207,23 @@ feature -- Quantifier
 				Result := subset |∃ p
 			end
 		ensure then
-			when_empty: subset = Current ⇒ attached Result and then not Result.item
-			when_found: subset /= Current and then p (given_element) ⇒ attached Result and then Result.item
+			when_empty: subset = Current ⇒ Result = False
+			when_found: subset /= Current and then p (given_element) ⇒ Result = True
 			when_not_found: subset /= Current and then not p (given_element) ⇒ Result = subset |∃ p
+		end
+
+	for_all alias "|∀" (p: PREDICATE [G]): detachable BOOLEAN_REF
+			-- <Precursor>
+		do
+			if subset = Current then
+				Result := True
+			elseif subset |∀ p = True then
+				Result := p (given_element)
+			end
+		ensure then
+			when_empty: subset = Current ⇒ Result = True
+			when_failed: subset /= Current and then not p (given_element) ⇒ Result = False
+			when_still_checking: subset /= Current and then p (given_element) ⇒ Result = subset |∀ p
 		end
 
 feature -- Anchor

@@ -220,6 +220,28 @@ feature -- Quantifier
 			when_not_found: subset /= Current and then not p (given_element) ⇒ Result = subset |∃ p
 		end
 
+	for_all alias "|∀" (p: PREDICATE [NATURAL_NUMBER]): detachable BOOLEAN_REF
+			-- <Precursor>
+		do
+			if subset = Current then
+				Result := True
+			elseif subset |∀ p = True then
+				Result := p (given_element)
+			end
+		ensure then
+			when_empty: subset = Current ⇒ Result = True
+			when_failed: subset /= Current and then not p (given_element) ⇒ Result = False
+			when_still_checking: subset /= Current and then p (given_element) ⇒ Result = subset |∀ p
+		end
+
+feature -- Conversion
+
+	as_integer_set: EFFECTIVE_INTEGER_SET
+			-- <Precursor
+		do
+			create Result
+		end
+
 feature -- Anchor
 
 	given_element_anchor: EFFECTIVE_NATURAL_NUMBER

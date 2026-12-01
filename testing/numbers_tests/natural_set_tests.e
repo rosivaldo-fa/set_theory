@@ -22,7 +22,8 @@ inherit
 			test_all,
 			test_has,
 			test_does_not_have,
-			test_there_exists
+			test_there_exists,
+			test_for_all
 		end
 
 feature -- Test routines (All)
@@ -91,6 +92,25 @@ feature -- Test routines (Quantifier)
 		note
 			testing: "covers/{SET}.there_exists"
 			testing: "covers/{NATURAL_SET}.there_exists"
+		local
+			s: like set_to_be_tested
+		do
+			s := set_to_be_tested & n4
+			assert (
+				"exists",
+				s |∃ agent (m: NATURAL_NUMBER): BOOLEAN
+					do
+						Result := m ≍ n4
+					end = True
+				)
+		end
+
+	test_for_all
+			-- <Precursor>
+			-- Test {NATURAL_SET}.for_all.
+		note
+			testing: "covers/{SET}.for_all"
+			testing: "covers/{NATURAL_SET}.for_all"
 		local
 			s: like set_to_be_tested
 		do

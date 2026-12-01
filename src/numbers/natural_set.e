@@ -26,6 +26,24 @@ feature -- Construction
 			by_existence: attached (Result |∃ agent m.equals) as exists ⇒ exists = True
 		end
 
+feature -- Conversion
+
+	as_integer_set: INTEGER_SET
+			-- Current natural set converted to an integer set
+		deferred
+		ensure
+			everything: Current |∀ agent (m: NATURAL_NUMBER; ia_result: INTEGER_SET): BOOLEAN
+					-- TODO: Make it a feature.
+				do
+					Result := ia_result ∋ m
+				end (?, Result) = True
+			nothing_else: Result |∀ agent (i: INTEGER_NUMBER; ns: like Current): BOOLEAN
+					-- TODO: Make it a feature.
+				do
+					Result := i.is_natural and then i.to_natural_number ∈ ns
+				end (?, Current) = True
+		end
+
 feature -- Anchor
 
 	superset_anchor: NATURAL_SET

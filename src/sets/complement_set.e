@@ -53,6 +53,14 @@ feature -- Quantifier
 			definition: Result = u |∃ agent p_holds_outside_reference_set (p, ?)
 		end
 
+	for_all alias "|∀" (p: PREDICATE [G]): detachable BOOLEAN_REF
+			-- <Precursor>
+		do
+			Result := u |∀ agent p_holds_outside_reference_set (p, ?)
+		ensure then
+			definition: Result = u |∀ agent p_holds_outside_reference_set (p, ?)
+		end
+
 	p_holds_outside_reference_set (p: PREDICATE [G]; x: G): BOOLEAN
 			-- Is not `x' `in reference_set' and does `p' (`x') hold?
 		do

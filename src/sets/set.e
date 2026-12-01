@@ -92,6 +92,12 @@ feature -- Quantifier
 		deferred
 		end
 
+	for_all alias "|∀" (p: PREDICATE [G]): detachable BOOLEAN_REF
+			-- Universal quantifier: does `p' hold for every element in current set?
+			--| Detachable because perhaps current set is not universally quantifiable
+		deferred
+		end
+
 feature -- Anchor
 
 	subset_anchor: SET [G]

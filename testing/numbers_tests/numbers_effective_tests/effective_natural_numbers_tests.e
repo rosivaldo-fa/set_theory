@@ -14,7 +14,8 @@ inherit
 			test_all,
 			test_extended,
 			test_prunned,
-			test_there_exists
+			test_there_exists,
+			test_for_all
 		end
 
 feature -- Test routines (All)
@@ -75,6 +76,14 @@ feature -- Test routines (Quantifier)
 			-- Test {EFFECTIVE_NATURAL_NUMBERS}.there_exists.
 		note
 			testing: "covers/{EFFECTIVE_NATURAL_NUMBERS}.there_exists"
+		do
+			Precursor {NATURAL_NUMBERS_TESTS}
+		end
+
+	test_for_all
+			-- Test {EFFECTIVE_NATURAL_NUMBERS}.for_all.
+		note
+			testing: "covers/{EFFECTIVE_NATURAL_NUMBERS}.for_all"
 		do
 			Precursor {NATURAL_NUMBERS_TESTS}
 		end
