@@ -666,6 +666,7 @@ feature -- Quantifier
 			n: NATURAL_32
 			c: CHARACTER_32
 		do
+			Result := True
 			if min_value ≤ max_value then
 				from
 					n := min_value
@@ -676,11 +677,11 @@ feature -- Quantifier
 					Result := p (c)
 				invariant
 					bounded: n ≤ max_value
-					not_found_before: min_value < n ⇒ not for_all_character_32 (p, min_value, n - 1)
+					holds_before: min_value < n ⇒ for_all_character_32 (p, min_value, n - 1)
 					valid_character: n.is_valid_character_32_code -- min_value ≤ n ≤ max_value and precondition above
-					definition: Result = p (n.to_character_32)
+					maybe_now: Result = p (n.to_character_32)
 				until
-					n = max_value or Result
+					not Result or n = max_value
 				loop
 					n := n + 1
 					check
@@ -694,10 +695,10 @@ feature -- Quantifier
 			end
 		ensure
 			class
-			not_found: max_value < min_value ⇒ not Result
-			found: min_value < max_value and p (min_value.to_character_32) ⇒ Result
-			still_searching: min_value < max_value and not p (min_value.to_character_32) ⇒ Result = for_all_character_32 (p, min_value + 1, max_value)
-			last_chance: min_value = max_value ⇒ Result = p (min_value.to_character_32)
+			none_invalid: max_value < min_value ⇒ Result
+			invalid: min_value < max_value and not p (min_value.to_character_32) ⇒ not Result
+			so_far_so_good: min_value < max_value and p (min_value.to_character_32) ⇒ Result = for_all_character_32 (p, min_value + 1, max_value)
+			last_test: min_value = max_value ⇒ Result = p (min_value.to_character_32)
 		end
 
 	for_all_native_natural_8 (p: PREDICATE [detachable separate ANY]; min_value, max_value: NATURAL_8): BOOLEAN

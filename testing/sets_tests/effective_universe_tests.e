@@ -867,10 +867,10 @@ feature -- Test routines (Quantifier)
 			u := universe_to_be_tested
 			assert (
 					"no_negative_code",
-					not u.for_all_character_32 (
+					u.for_all_character_32 (
 								agent (c32: CHARACTER_32): BOOLEAN
 									do
-										Result := c32.code < 0
+										Result := c32.code ≥ 0
 									end,
 								{CHARACTER_32}.Min_value, 1023
 							)
@@ -878,7 +878,7 @@ feature -- Test routines (Quantifier)
 
 			assert (
 					"some_given_code",
-					u.for_all_character_32 (
+					not u.for_all_character_32 (
 							agent (c32: CHARACTER_32): BOOLEAN
 								do
 									Result := c32.code = 329
