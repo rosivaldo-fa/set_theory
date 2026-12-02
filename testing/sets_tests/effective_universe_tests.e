@@ -909,10 +909,10 @@ feature -- Test routines (Quantifier)
 
 			assert (
 					"given number",
-					u.for_all_native_natural_8 (
+					not u.for_all_native_natural_8 (
 							agent (n: NATURAL_8): BOOLEAN
 								do
-									Result := n.out.count < 73
+									Result := n < 73
 								end,
 							0, {NATURAL_8}.Max_value
 						)
@@ -929,21 +929,21 @@ feature -- Test routines (Quantifier)
 			u := universe_to_be_tested
 			assert (
 					"no negative",
-					not u.for_all_native_natural_16 (
+					u.for_all_native_natural_16 (
 								agent (n: NATURAL_16): BOOLEAN
 									do
-										Result := n < 0
+										Result := n ≥ 0
 									end,
 								{NATURAL_8}.Max_value + 1, {NATURAL_8}.Max_value + {NATURAL_16} 5_000
 							)
 				)
 
 			assert (
-					"big enough",
-					u.for_all_native_natural_16 (
+					"some big enough",
+					not u.for_all_native_natural_16 (
 							agent (n: NATURAL_16): BOOLEAN
 								do
-									Result := n > 4_999
+									Result := n < 4_999
 								end,
 							0, {NATURAL_16}.Max_value
 						)

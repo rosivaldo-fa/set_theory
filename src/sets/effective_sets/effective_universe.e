@@ -716,7 +716,7 @@ feature -- Quantifier
 					holds_before: min_value < n ⇒ for_all_native_natural_8 (p, min_value, n - 1)
 					maybe_now: Result = p (n)
 				until
-					n = max_value or Result
+					 not Result or n = max_value
 				loop
 					n := n + 1
 					Result := p (n)
@@ -737,14 +737,15 @@ feature -- Quantifier
 		local
 			n: NATURAL_16
 		do
+			Result := True
 			if min_value ≤ max_value then
 				from
 					n := min_value
 					Result := p (n)
 				invariant
 					bounded: n ≤ max_value
-					not_found_before: min_value < n ⇒ not for_all_native_natural_16 (p, min_value, n - 1)
-					definition: Result = p (n)
+					holds_before: min_value < n ⇒ for_all_native_natural_16 (p, min_value, n - 1)
+					maybe_now: Result = p (n)
 				until
 					n = max_value or Result
 				loop
@@ -756,10 +757,10 @@ feature -- Quantifier
 			end
 		ensure
 			class
-			not_found: max_value < min_value ⇒ not Result
-			found: min_value < max_value and p (min_value) ⇒ Result
-			still_searching: min_value < max_value and not p (min_value) ⇒ Result = for_all_native_natural_16 (p, min_value + 1, max_value)
-			last_chance: min_value = max_value ⇒ Result = p (min_value)
+			none_invalid: max_value < min_value ⇒ Result
+			invalid: min_value < max_value and not p (min_value) ⇒ not Result
+			so_far_so_good: min_value < max_value and p (min_value) ⇒ Result = for_all_native_natural_16 (p, min_value + 1, max_value)
+			last_test: min_value = max_value ⇒ Result = p (min_value)
 		end
 
 	for_all_native_natural_32 (p: PREDICATE [detachable separate ANY]; min_value, max_value: NATURAL_32): BOOLEAN
