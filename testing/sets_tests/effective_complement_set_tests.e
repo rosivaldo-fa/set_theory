@@ -180,22 +180,30 @@ feature -- Test routines (Quantifier)
 		end
 
 	test_p_holds_outside_reference_set
+			-- Test {COMPLEMENT_SET}.p_holds_outside_reference_set.
 			-- Test {EFFECTIVE_COMPLEMENT_SET}.p_holds_outside_reference_set.
 		note
+			testing: "covers/{COMPLEMENT_SET}.p_holds_outside_reference_set"
 			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.p_holds_outside_reference_set"
 		local
+			s0: EFFECTIVE_SET [G]
 			s: like set_to_be_tested
 		do
-			s := set_to_be_tested
+			create s0
+			s0 := s0.extended (a, create {REFERENCE_EQUALITY [G]})
+			s0 := s0.extended (b, create {REFERENCE_EQUALITY [G]})
+			s0 := s0.extended (c, create {REFERENCE_EQUALITY [G]})
+			s0 := s0.extended (d, create {REFERENCE_EQUALITY [G]})
+			s := s0.u / a
 			assert (
 					"outside",
-					s.p_holds_outside_reference_set (agent (s.reference_set).does_not_have, a)
+					s.p_holds_outside_reference_set (agent (s.reference_set).does_not_have, b)
 				)
 
-			s := s.prunned (a)
+			s := s.prunned (b)
 			assert (
 					"inside",
-					not s.p_holds_outside_reference_set (agent (s.reference_set).has, a)
+					s.p_holds_outside_reference_set (agent (s.reference_set).has, b)
 				)
 		end
 

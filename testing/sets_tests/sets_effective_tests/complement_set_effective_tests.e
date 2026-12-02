@@ -162,6 +162,7 @@ feature -- Test routines (Quantifier)
 	test_p_holds_outside_reference_set
 			-- <Precursor>
 		note
+			testing: "covers/{COMPLEMENT_SET}.p_holds_outside_reference_set"
 			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.p_holds_outside_reference_set"
 		do
 			Precursor {EFFECTIVE_COMPLEMENT_SET_TESTS}

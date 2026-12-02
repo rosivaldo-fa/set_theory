@@ -62,11 +62,11 @@ feature -- Quantifier
 		end
 
 	p_holds_outside_reference_set (p: PREDICATE [G]; x: G): BOOLEAN
-			-- Is not `x' `in reference_set' and does `p' (`x') hold?
+			-- Does `p' (`x') hold when `x' ∉ `reference_set'?
 		do
-			Result := reference_set ∌ x and p (x)
+			Result := reference_set ∌ x ⇒ p (x)
 		ensure
-			definition: Result = (reference_set ∌ x and p (x))
+			definition: Result = (reference_set ∌ x ⇒ p (x))
 		end;
 
 note
