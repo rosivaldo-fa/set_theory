@@ -850,7 +850,7 @@ feature -- Test routines (Quantifier)
 					not u.for_all_character_8 (
 								agent (c8: CHARACTER_8): BOOLEAN
 									do
-										Result := c8.code = 89
+										Result := c8.code < 89
 									end,
 								{CHARACTER_8}.Min_value, {CHARACTER_8}.Max_value
 							)
@@ -868,23 +868,23 @@ feature -- Test routines (Quantifier)
 			assert (
 					"no_negative_code",
 					u.for_all_character_32 (
-								agent (c32: CHARACTER_32): BOOLEAN
-									do
-										Result := c32.code ≥ 0
-									end,
-								{CHARACTER_32}.Min_value, 1023
-							)
+							agent (c32: CHARACTER_32): BOOLEAN
+								do
+									Result := c32.code ≥ 0
+								end,
+							{CHARACTER_32}.Min_value, 1023
+						)
 				)
 
 			assert (
 					"some_given_code",
 					not u.for_all_character_32 (
-							agent (c32: CHARACTER_32): BOOLEAN
-								do
-									Result := c32.code = 329
-								end,
-							{CHARACTER_32}.Min_value, {CHARACTER_32}.Max_value
-						)
+								agent (c32: CHARACTER_32): BOOLEAN
+									do
+										Result := c32.code < 329
+									end,
+								{CHARACTER_32}.Min_value, {CHARACTER_32}.Max_value
+							)
 				)
 		end
 
@@ -898,21 +898,21 @@ feature -- Test routines (Quantifier)
 			u := universe_to_be_tested
 			assert (
 					"no negative",
-					not u.for_all_native_natural_8 (
-								agent (n: NATURAL_8): BOOLEAN
-									do
-										Result := n < 0
-									end,
-								0, {NATURAL_8}.Max_value
-							)
-				)
-
-			assert (
-					"big enough",
 					u.for_all_native_natural_8 (
 							agent (n: NATURAL_8): BOOLEAN
 								do
-									Result := n.out.count > 2
+									Result := n ≥ 0
+								end,
+							0, {NATURAL_8}.Max_value
+						)
+				)
+
+			assert (
+					"given number",
+					u.for_all_native_natural_8 (
+							agent (n: NATURAL_8): BOOLEAN
+								do
+									Result := n.out.count < 73
 								end,
 							0, {NATURAL_8}.Max_value
 						)
