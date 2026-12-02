@@ -747,7 +747,7 @@ feature -- Quantifier
 					holds_before: min_value < n ⇒ for_all_native_natural_16 (p, min_value, n - 1)
 					maybe_now: Result = p (n)
 				until
-					n = max_value or Result
+					not Result or n = max_value
 				loop
 					n := n + 1
 					Result := p (n)

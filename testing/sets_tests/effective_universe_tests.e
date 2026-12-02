@@ -910,12 +910,12 @@ feature -- Test routines (Quantifier)
 			assert (
 					"given number",
 					not u.for_all_native_natural_8 (
-							agent (n: NATURAL_8): BOOLEAN
-								do
-									Result := n < 73
-								end,
-							0, {NATURAL_8}.Max_value
-						)
+								agent (n: NATURAL_8): BOOLEAN
+									do
+										Result := n < 73
+									end,
+								0, {NATURAL_8}.Max_value
+							)
 				)
 		end
 
@@ -930,23 +930,23 @@ feature -- Test routines (Quantifier)
 			assert (
 					"no negative",
 					u.for_all_native_natural_16 (
-								agent (n: NATURAL_16): BOOLEAN
-									do
-										Result := n ≥ 0
-									end,
-								{NATURAL_8}.Max_value + 1, {NATURAL_8}.Max_value + {NATURAL_16} 5_000
-							)
+							agent (n: NATURAL_16): BOOLEAN
+								do
+									Result := n ≥ 0
+								end,
+							{NATURAL_8}.Max_value + 1, {NATURAL_8}.Max_value + {NATURAL_16} 5_000
+						)
 				)
 
 			assert (
 					"some big enough",
 					not u.for_all_native_natural_16 (
-							agent (n: NATURAL_16): BOOLEAN
-								do
-									Result := n < 4_999
-								end,
-							0, {NATURAL_16}.Max_value
-						)
+								agent (n: NATURAL_16): BOOLEAN
+									do
+										Result := n < 4_999
+									end,
+								0, {NATURAL_16}.Max_value
+							)
 				)
 		end
 
