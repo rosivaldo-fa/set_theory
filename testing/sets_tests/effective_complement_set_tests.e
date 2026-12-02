@@ -114,8 +114,10 @@ feature -- Test routines (Status report)
 feature -- Test routines (Quantifier)
 
 	test_there_exists
+			-- Test {COMPLEMENT_SET}.there_exists.
 			-- Test {EFFECTIVE_COMPLEMENT_SET}.there_exists.
 		note
+			testing: "covers/{COMPLEMENT_SET}.there_exists"
 			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.there_exists"
 		local
 			s0: EFFECTIVE_SET [G]
@@ -145,8 +147,10 @@ feature -- Test routines (Quantifier)
 		end
 
 	test_for_all
+			-- Test {COMPLEMENT_SET}.for_all.
 			-- Test {EFFECTIVE_COMPLEMENT_SET}.for_all.
 		note
+			testing: "covers/{COMPLEMENT_SET}.for_all"
 			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.for_all"
 		local
 			s0: EFFECTIVE_SET [G]

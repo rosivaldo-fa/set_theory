@@ -141,18 +141,20 @@ feature -- Test routines (Status report)
 
 feature -- Test routines (Quantifier)
 
-	test_for_all
+	test_there_exists
 			-- <Precursor>
 		note
-			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.for_all"
+			testing: "covers/{COMPLEMENT_SET}.there_exists"
+			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.there_exists"
 		do
 			Precursor {EFFECTIVE_COMPLEMENT_SET_TESTS}
 		end
 
-	test_there_exists
+	test_for_all
 			-- <Precursor>
 		note
-			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.there_exists"
+			testing: "covers/{COMPLEMENT_SET}.for_all"
+			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.for_all"
 		do
 			Precursor {EFFECTIVE_COMPLEMENT_SET_TESTS}
 		end
