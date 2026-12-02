@@ -83,7 +83,6 @@ feature -- Quantifier
 
 	for_all alias "|∀" (p: PREDICATE [INTEGER_NUMBER]): BOOLEAN
 			-- Does `p' hold for every {INTEGER_NUMBER} within current universe?
-			--| TODO: Fix it.
 		local
 			i: EFFECTIVE_INTEGER_NUMBER
 		do
@@ -91,15 +90,13 @@ feature -- Quantifier
 				i := {EFFECTIVE_INTEGER_NUMBER}.Min_value
 				Result := p (i)
 			invariant
-				not_before: not (
-					Current |∃ agent (ia_p: PREDICATE [INTEGER_NUMBER]; ia_i, ia_j: EFFECTIVE_INTEGER_NUMBER): BOOLEAN
+				holds_before: Current |∀ agent (ia_p: PREDICATE [INTEGER_NUMBER]; ia_i, j: EFFECTIVE_INTEGER_NUMBER): BOOLEAN
 						do
-							Result := ia_j < ia_i and ia_p (ia_j)
+							Result := j < ia_i ⇒ ia_p (j)
 						end (p, i, ?)
-					)
 				maybe_now: Result = p (i)
 			until
-				Result or i ≍ {EFFECTIVE_INTEGER_NUMBER}.Max_value
+				not Result or i ≍ {EFFECTIVE_INTEGER_NUMBER}.Max_value
 			loop
 				i := i + {EFFECTIVE_INTEGER_NUMBER}.One
 				Result := p (i)
@@ -107,8 +104,8 @@ feature -- Quantifier
 				i: {EFFECTIVE_INTEGER_NUMBER}.Max_value.value - i.value
 			end
 		ensure then
-			Min_value: p ({EFFECTIVE_INTEGER_NUMBER}.Min_value) ⇒ Result
-			other: not p ({EFFECTIVE_INTEGER_NUMBER}.Min_value) ⇒ Result = (Current / {EFFECTIVE_INTEGER_NUMBER}.Min_value) |∃ p
+			zero: not p ({EFFECTIVE_INTEGER_NUMBER}.Min_value) ⇒ not Result
+			other: p ({EFFECTIVE_INTEGER_NUMBER}.Min_value) ⇒ Result = (Current / {EFFECTIVE_INTEGER_NUMBER}.Min_value) |∀ p
 		end
 
 feature -- Anchor

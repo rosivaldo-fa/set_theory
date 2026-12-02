@@ -116,11 +116,19 @@ feature -- Test routines (Quantifier)
 		do
 			s := set_to_be_tested & i4
 			assert (
-				"exists",
-				s |∃ agent (i: INTEGER_NUMBER): BOOLEAN
+				"not for_all",
+				s |∀ agent (i: INTEGER_NUMBER): BOOLEAN
 					do
-						Result := i ≍ i4
-					end = True
+						Result := i ≭ i4
+					end = False
+				)
+
+			assert (
+				"for_all",
+				s |∀ agent (i: INTEGER_NUMBER; ia_s: like set_to_be_tested): BOOLEAN
+					do
+						Result := i ∈ ia_s
+					end (?, s) = True
 				)
 		end
 
