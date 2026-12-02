@@ -40,6 +40,19 @@ feature -- Test routines (All)
 			test_there_exists_native_real_32
 			test_there_exists_native_real_64
 			test_there_exists_g_instance
+			test_for_all_character_8
+			test_for_all_character_32
+			test_for_all_native_natural_8
+			test_for_all_native_natural_16
+			test_for_all_native_natural_32
+			test_for_all_native_natural_64
+			test_for_all_native_integer_8
+			test_for_all_native_integer_16
+			test_for_all_native_integer_32
+			test_for_all_native_integer_64
+			test_for_all_native_real_32
+			test_for_all_native_real_64
+			test_for_all_g_instances
 		end
 
 feature -- Test routines (Initialization)
@@ -369,7 +382,7 @@ feature -- Test routines (Quantifier)
 
 			create u_p
 			assert ("hic sunt dracones",
-				not attached (u_p |∃ agent (p: POINTER): BOOLEAN do end)
+					not attached (u_p |∃ agent (p: POINTER): BOOLEAN do end)
 				)
 
 			u := universe_to_be_tested
@@ -802,6 +815,423 @@ feature -- Test routines (Quantifier)
 			assert (
 					"Need some luck (or cheating).",
 					u.there_exists_g_instance (
+							agent (x: G): BOOLEAN
+								do
+									Result := attached x and then x.out.has ('b')
+								end,
+							{MEMORY}.objects_instance_of_type (({G}).type_id)
+						)
+				)
+
+			s := s.prunned (a) -- `s' and its elements keep their existence until here.
+		end
+
+	test_for_all_character_8
+			-- Test {EFFECTIVE_UNIVERSE}.for_all_character_8.
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_character_8"
+		local
+			u: like universe_to_be_tested
+		do
+			u := universe_to_be_tested
+			assert (
+					"no_negative_code",
+					u.for_all_character_8 (
+							agent (c8: CHARACTER_8): BOOLEAN
+								do
+									Result := c8.code ≥ 0
+								end,
+							{CHARACTER_8}.Min_value, {CHARACTER_8}.Max_value
+						)
+				)
+
+			assert (
+					"some_given_code",
+					not u.for_all_character_8 (
+								agent (c8: CHARACTER_8): BOOLEAN
+									do
+										Result := c8.code = 89
+									end,
+								{CHARACTER_8}.Min_value, {CHARACTER_8}.Max_value
+							)
+				)
+		end
+
+	test_for_all_character_32
+			-- Test {EFFECTIVE_UNIVERSE}.for_all_character_32.
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_character_32"
+		local
+			u: like universe_to_be_tested
+		do
+			u := universe_to_be_tested
+			assert (
+					"no_negative_code",
+					not u.for_all_character_32 (
+								agent (c32: CHARACTER_32): BOOLEAN
+									do
+										Result := c32.code < 0
+									end,
+								{CHARACTER_32}.Min_value, 1023
+							)
+				)
+
+			assert (
+					"some_given_code",
+					u.for_all_character_32 (
+							agent (c32: CHARACTER_32): BOOLEAN
+								do
+									Result := c32.code = 329
+								end,
+							{CHARACTER_32}.Min_value, {CHARACTER_32}.Max_value
+						)
+				)
+		end
+
+	test_for_all_native_natural_8
+			-- Test {EFFECTIVE_UNIVERSE}.for_all_native_natural_8.
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_natural_8"
+		local
+			u: like universe_to_be_tested
+		do
+			u := universe_to_be_tested
+			assert (
+					"no negative",
+					not u.for_all_native_natural_8 (
+								agent (n: NATURAL_8): BOOLEAN
+									do
+										Result := n < 0
+									end,
+								0, {NATURAL_8}.Max_value
+							)
+				)
+
+			assert (
+					"big enough",
+					u.for_all_native_natural_8 (
+							agent (n: NATURAL_8): BOOLEAN
+								do
+									Result := n.out.count > 2
+								end,
+							0, {NATURAL_8}.Max_value
+						)
+				)
+		end
+
+	test_for_all_native_natural_16
+			-- Test {EFFECTIVE_UNIVERSE}.for_all_native_natural_16.
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_natural_16"
+		local
+			u: like universe_to_be_tested
+		do
+			u := universe_to_be_tested
+			assert (
+					"no negative",
+					not u.for_all_native_natural_16 (
+								agent (n: NATURAL_16): BOOLEAN
+									do
+										Result := n < 0
+									end,
+								{NATURAL_8}.Max_value + 1, {NATURAL_8}.Max_value + {NATURAL_16} 5_000
+							)
+				)
+
+			assert (
+					"big enough",
+					u.for_all_native_natural_16 (
+							agent (n: NATURAL_16): BOOLEAN
+								do
+									Result := n > 4_999
+								end,
+							0, {NATURAL_16}.Max_value
+						)
+				)
+		end
+
+	test_for_all_native_natural_32
+			-- Test {EFFECTIVE_UNIVERSE}.for_all_native_natural_32.
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_natural_32"
+		local
+			u: like universe_to_be_tested
+		do
+			u := universe_to_be_tested
+			assert (
+					"no negative",
+					not u.for_all_native_natural_32 (
+								agent (n: NATURAL_32): BOOLEAN
+									do
+										Result := n < 0
+									end,
+								{NATURAL_16}.Max_value + 1, {NATURAL_16}.Max_value + 5_000
+							)
+				)
+
+			assert (
+					"big enough",
+					u.for_all_native_natural_32 (
+							agent (n: NATURAL_32): BOOLEAN
+								do
+									Result := n > 99_999
+								end,
+							95_000, {NATURAL_32}.Max_value
+						)
+				)
+		end
+
+	test_for_all_native_natural_64
+			-- Test {EFFECTIVE_UNIVERSE}.for_all_native_natural_64.
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_natural_64"
+		local
+			u: like universe_to_be_tested
+		do
+			u := universe_to_be_tested
+			assert (
+					"no negative",
+					not u.for_all_native_natural_64 (
+								agent (n: NATURAL_64): BOOLEAN
+									do
+										Result := n < 0
+									end,
+								{NATURAL_32}.Max_value + 1, {NATURAL_32}.Max_value + 5_000
+							)
+				)
+
+			assert (
+					"big enough",
+					u.for_all_native_natural_64 (
+							agent (n: NATURAL_64): BOOLEAN
+								do
+									Result := n > 5_000_000_000
+								end,
+							4_999_995_000, {NATURAL_64}.Max_value
+						)
+				)
+		end
+
+	test_for_all_native_integer_8
+			-- Test {EFFECTIVE_UNIVERSE}.for_all_native_integer_8.
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_integer_8"
+		local
+			u: like universe_to_be_tested
+		do
+			u := universe_to_be_tested
+			assert (
+					"not too big",
+					not u.for_all_native_integer_8 (
+								agent (i: INTEGER_8): BOOLEAN
+									do
+										Result := i > {INTEGER_8}.Max_value
+									end,
+								{INTEGER_8}.Min_value, {INTEGER_8}.Max_value
+							)
+				)
+
+			assert (
+					"big enough",
+					u.for_all_native_integer_8 (
+							agent (i: INTEGER_8): BOOLEAN
+								do
+									Result := i > 29
+								end,
+							{INTEGER_8}.Min_value, {INTEGER_8}.Max_value
+						)
+				)
+		end
+
+	test_for_all_native_integer_16
+			-- Test {EFFECTIVE_UNIVERSE}.for_all_native_integer_16.
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_integer_16"
+		local
+			u: like universe_to_be_tested
+		do
+			u := universe_to_be_tested
+			assert (
+					"not too big",
+					not u.for_all_native_integer_16 (
+								agent (i: INTEGER_16): BOOLEAN
+									do
+										Result := i > {INTEGER_16}.Max_value
+									end,
+								{INTEGER_8}.Max_value + {INTEGER_16} 1, {INTEGER_8}.Max_value + {INTEGER_16} 5000
+							)
+				)
+
+			assert (
+					"big enough",
+					u.for_all_native_integer_16 (
+							agent (i: INTEGER_16): BOOLEAN
+								do
+									Result := i > 1729
+								end,
+							{INTEGER_8}.Max_value + {INTEGER_16} 1, {INTEGER_8}.Max_value + {INTEGER_16} 5000
+						)
+				)
+		end
+
+	test_for_all_native_integer_32
+			-- Test {EFFECTIVE_UNIVERSE}.for_all_native_integer_32.
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_integer_32"
+		local
+			u: like universe_to_be_tested
+		do
+			u := universe_to_be_tested
+			assert (
+					"not too big",
+					not u.for_all_native_integer_32 (
+								agent (i: INTEGER_32): BOOLEAN
+									do
+										Result := i > {INTEGER_32}.Max_value
+									end,
+								{INTEGER_16}.Max_value + 1, {INTEGER_16}.Max_value + 5000
+							)
+				)
+
+			assert (
+					"big enough",
+					u.for_all_native_integer_32 (
+							agent (i: INTEGER_32): BOOLEAN
+								do
+									Result := i > {INTEGER_16}.Max_value + 1729
+								end,
+							{INTEGER_16}.Max_value + 1, {INTEGER_16}.Max_value + 5000
+						)
+				)
+		end
+
+	test_for_all_native_integer_64
+			-- Test {EFFECTIVE_UNIVERSE}.for_all_native_integer_64.
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_integer_64"
+		local
+			u: like universe_to_be_tested
+		do
+			u := universe_to_be_tested
+			assert (
+					"not too big",
+					not u.for_all_native_integer_64 (
+								agent (i: INTEGER_64): BOOLEAN
+									do
+										Result := i > {INTEGER_64}.Max_value
+									end,
+								{INTEGER_32}.Max_value + 1, {INTEGER_32}.Max_value + 5000
+							)
+				)
+
+			assert (
+					"big enough",
+					u.for_all_native_integer_64 (
+							agent (i: INTEGER_64): BOOLEAN
+								do
+									Result := i > {INTEGER_32}.Max_value + 1729
+								end,
+							{INTEGER_32}.Max_value + 1, {INTEGER_32}.Max_value + 5000
+						)
+				)
+		end
+
+	test_for_all_native_real_32
+			-- Test {EFFECTIVE_UNIVERSE}.for_all_native_real_32.
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_real_32"
+		local
+			u: like universe_to_be_tested
+		do
+			u := universe_to_be_tested
+			assert (
+					"negative only",
+					not u.for_all_native_real_32 (
+								agent (x: REAL_32): BOOLEAN
+									do
+										Result := 0 < x
+									end,
+								{INTEGER_8}.Min_value, {INTEGER_8} -1
+							)
+				)
+
+			assert (
+					"positive too",
+					u.for_all_native_real_32 (
+							agent (x: REAL_32): BOOLEAN
+								do
+									Result := 0 < x
+								end,
+							{INTEGER_8}.Min_value, {INTEGER_8}.Max_value
+						)
+				)
+		end
+
+	test_for_all_native_real_64
+			-- Test {EFFECTIVE_UNIVERSE}.for_all_native_real_64.
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_real_64"
+		local
+			u: like universe_to_be_tested
+		do
+			u := universe_to_be_tested
+			assert (
+					"negative only",
+					not u.for_all_native_real_64 (
+								agent (x: REAL_64): BOOLEAN
+									do
+										Result := 0 < x
+									end,
+								{INTEGER_8}.Min_value, {INTEGER_8} -1
+							)
+				)
+
+			assert (
+					"positive too",
+					u.for_all_native_real_64 (
+							agent (x: REAL_64): BOOLEAN
+								do
+									Result := 0 < x
+								end,
+							{INTEGER_8}.Min_value, {INTEGER_8}.Max_value
+						)
+				)
+		end
+
+	test_for_all_g_instances
+			-- Test {EFFECTIVE_UNIVERSE}.for_all_g_instances.
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_g_instances"
+		local
+			u: like universe_to_be_tested
+			s: SET [G]
+			eq: REFERENCE_EQUALITY [G]
+		do
+				-- Let's make something.
+			create {EFFECTIVE_SET [G]} s
+			create eq
+			s := s.extended (a, eq)
+			s := s.extended (b, eq)
+			s := s.extended (c, eq)
+			s := s.extended (d, eq)
+
+			u := universe_to_be_tested
+			{MEMORY}.full_collect
+			assert (
+					"no identity breaking",
+					not u.for_all_g_instances (
+								agent (x: G): BOOLEAN
+									do
+										Result := x /= x
+									end,
+								{MEMORY}.objects_instance_of_type (({G}).type_id)
+							)
+				)
+
+			{MEMORY}.full_collect
+			assert (
+					"Need some luck (or cheating).",
+					u.for_all_g_instances (
 							agent (x: G): BOOLEAN
 								do
 									Result := attached x and then x.out.has ('b')

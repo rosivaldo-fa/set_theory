@@ -62,9 +62,9 @@ feature -- Quantifier
 				Result := p (i)
 			invariant
 				not_before: not (
-					Current |∃ agent (ia_p: PREDICATE [INTEGER_NUMBER]; ia_i, ia_j: EFFECTIVE_INTEGER_NUMBER): BOOLEAN
+					Current |∃ agent (ia_p: PREDICATE [INTEGER_NUMBER]; ia_i, j: EFFECTIVE_INTEGER_NUMBER): BOOLEAN
 						do
-							Result := ia_j < ia_i and ia_p (ia_j)
+							Result := j < ia_i and ia_p (j)
 						end (p, i, ?)
 					)
 				maybe_now: Result = p (i)

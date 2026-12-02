@@ -40,7 +40,20 @@ inherit
 			test_there_exists_native_integer_64,
 			test_there_exists_native_real_32,
 			test_there_exists_native_real_64,
-			test_there_exists_g_instance
+			test_there_exists_g_instance,
+			test_for_all_character_8,
+			test_for_all_character_32,
+			test_for_all_native_natural_8,
+			test_for_all_native_natural_16,
+			test_for_all_native_natural_32,
+			test_for_all_native_natural_64,
+			test_for_all_native_integer_8,
+			test_for_all_native_integer_16,
+			test_for_all_native_integer_32,
+			test_for_all_native_integer_64,
+			test_for_all_native_real_32,
+			test_for_all_native_real_64,
+			test_for_all_g_instances
 		end
 
 feature -- Test routines (All)
@@ -257,6 +270,110 @@ feature -- Test routines (Quantifier)
 			-- <Precursor>
 		note
 			testing: "covers/{EFFECTIVE_UNIVERSE}.there_exists_g_instance"
+		do
+			Precursor {EFFECTIVE_UNIVERSE_TESTS}
+		end
+
+	test_for_all_character_8
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_character_8"
+		do
+			Precursor {EFFECTIVE_UNIVERSE_TESTS}
+		end
+
+	test_for_all_character_32
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_character_32"
+		do
+			Precursor {EFFECTIVE_UNIVERSE_TESTS}
+		end
+
+	test_for_all_native_natural_8
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_natural_8"
+		do
+			Precursor {EFFECTIVE_UNIVERSE_TESTS}
+		end
+
+	test_for_all_native_natural_16
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_natural_16"
+		do
+			Precursor {EFFECTIVE_UNIVERSE_TESTS}
+		end
+
+	test_for_all_native_natural_32
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_natural_32"
+		do
+			Precursor {EFFECTIVE_UNIVERSE_TESTS}
+		end
+
+	test_for_all_native_natural_64
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_natural_64"
+		do
+			Precursor {EFFECTIVE_UNIVERSE_TESTS}
+		end
+
+	test_for_all_native_integer_8
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_integer_8"
+		do
+			Precursor {EFFECTIVE_UNIVERSE_TESTS}
+		end
+
+	test_for_all_native_integer_16
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_integer_16"
+		do
+			Precursor {EFFECTIVE_UNIVERSE_TESTS}
+		end
+
+	test_for_all_native_integer_32
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_integer_32"
+		do
+			Precursor {EFFECTIVE_UNIVERSE_TESTS}
+		end
+
+	test_for_all_native_integer_64
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_integer_64"
+		do
+			Precursor {EFFECTIVE_UNIVERSE_TESTS}
+		end
+
+	test_for_all_native_real_32
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_real_32"
+		do
+			Precursor {EFFECTIVE_UNIVERSE_TESTS}
+		end
+
+	test_for_all_native_real_64
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_native_real_64"
+		do
+			Precursor {EFFECTIVE_UNIVERSE_TESTS}
+		end
+
+	test_for_all_g_instances
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all_g_instances"
 		do
 			Precursor {EFFECTIVE_UNIVERSE_TESTS}
 		end
