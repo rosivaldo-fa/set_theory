@@ -1116,23 +1116,23 @@ feature -- Test routines (Quantifier)
 			assert (
 					"not too big",
 					u.for_all_native_integer_64 (
-								agent (i: INTEGER_64): BOOLEAN
-									do
-										Result := i ≤ {INTEGER_64}.Max_value
-									end,
-								{INTEGER_32}.Max_value + 1, {INTEGER_32}.Max_value + 5000
-							)
+							agent (i: INTEGER_64): BOOLEAN
+								do
+									Result := i ≤ {INTEGER_64}.Max_value
+								end,
+							{INTEGER_32}.Max_value + 1, {INTEGER_32}.Max_value + 5000
+						)
 				)
 
 			assert (
 					"some big enough",
 					not u.for_all_native_integer_64 (
-							agent (i: INTEGER_64): BOOLEAN
-								do
-									Result := i < {INTEGER_32}.Max_value + 1729
-								end,
-							{INTEGER_32}.Max_value + 1, {INTEGER_32}.Max_value + 5000
-						)
+								agent (i: INTEGER_64): BOOLEAN
+									do
+										Result := i < {INTEGER_32}.Max_value + 1729
+									end,
+								{INTEGER_32}.Max_value + 1, {INTEGER_32}.Max_value + 5000
+							)
 				)
 		end
 
@@ -1146,21 +1146,21 @@ feature -- Test routines (Quantifier)
 			u := universe_to_be_tested
 			assert (
 					"negative only",
-					not u.for_all_native_real_32 (
-								agent (x: REAL_32): BOOLEAN
-									do
-										Result := 0 < x
-									end,
-								{INTEGER_8}.Min_value, {INTEGER_8} -1
-							)
+					u.for_all_native_real_32 (
+							agent (x: REAL_32): BOOLEAN
+								do
+									Result := x < 0
+								end,
+							{INTEGER_8}.Min_value, {INTEGER_8} -1
+						)
 				)
 
 			assert (
 					"positive too",
-					u.for_all_native_real_32 (
+					not u.for_all_native_real_32 (
 							agent (x: REAL_32): BOOLEAN
 								do
-									Result := 0 < x
+									Result := x ≤ 0
 								end,
 							{INTEGER_8}.Min_value, {INTEGER_8}.Max_value
 						)
