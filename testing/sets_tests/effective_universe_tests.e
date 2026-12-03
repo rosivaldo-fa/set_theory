@@ -1177,10 +1177,10 @@ feature -- Test routines (Quantifier)
 			u := universe_to_be_tested
 			assert (
 					"negative only",
-					not u.for_all_native_real_64 (
+					u.for_all_native_real_64 (
 								agent (x: REAL_64): BOOLEAN
 									do
-										Result := 0 < x
+										Result := x < 0
 									end,
 								{INTEGER_8}.Min_value, {INTEGER_8} -1
 							)
@@ -1188,10 +1188,10 @@ feature -- Test routines (Quantifier)
 
 			assert (
 					"positive too",
-					u.for_all_native_real_64 (
+					not u.for_all_native_real_64 (
 							agent (x: REAL_64): BOOLEAN
 								do
-									Result := 0 < x
+									Result := x ≤ 0
 								end,
 							{INTEGER_8}.Min_value, {INTEGER_8}.Max_value
 						)

@@ -990,6 +990,7 @@ feature -- Quantifier
 			i: INTEGER_64
 			x: REAL_64
 		do
+			Result := True
 			if min_pattern ≤ max_pattern then
 				from
 					i := min_pattern
@@ -997,10 +998,10 @@ feature -- Quantifier
 					Result := p (x)
 				invariant
 					bounded: i ≤ max_pattern
-					not_found_before: min_pattern < i ⇒ not for_all_native_real_64 (p, min_pattern, i - 1)
-					definition: Result = p (real_64_from_bit_pattern (i))
+					holds_before: min_pattern < i ⇒ for_all_native_real_64 (p, min_pattern, i - 1)
+					maybe_now: Result = p (real_64_from_bit_pattern (i))
 				until
-					i = max_pattern or Result
+					not Result or i = max_pattern
 				loop
 					i := i + 1
 					x := real_64_from_bit_pattern (i)
@@ -1011,11 +1012,11 @@ feature -- Quantifier
 			end
 		ensure
 			class
-			not_found: max_pattern < min_pattern ⇒ not Result
-			found: min_pattern < max_pattern and p (real_64_from_bit_pattern (min_pattern)) ⇒ Result
-			still_searching: min_pattern < max_pattern and not p (real_64_from_bit_pattern (min_pattern)) ⇒
+			none_invalid: max_pattern < min_pattern ⇒ not Result
+			invalid: min_pattern < max_pattern and not p (real_64_from_bit_pattern (min_pattern)) ⇒ not Result
+			so_far_so_good: min_pattern < max_pattern and p (real_64_from_bit_pattern (min_pattern)) ⇒
 				Result = for_all_native_real_64 (p, min_pattern + 1, max_pattern)
-			last_chance: min_pattern = max_pattern ⇒ Result = p (real_64_from_bit_pattern (min_pattern))
+			last_test: min_pattern = max_pattern ⇒ Result = p (real_64_from_bit_pattern (min_pattern))
 		end
 
 	for_all_g_instances (p: PREDICATE [G]; g_instances: SPECIAL [ANY]): BOOLEAN
