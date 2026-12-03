@@ -961,23 +961,23 @@ feature -- Test routines (Quantifier)
 			assert (
 					"no negative",
 					u.for_all_native_natural_32 (
-								agent (n: NATURAL_32): BOOLEAN
-									do
-										Result := n ≥ 0
-									end,
-								{NATURAL_16}.Max_value + 1, {NATURAL_16}.Max_value + 5_000
-							)
+							agent (n: NATURAL_32): BOOLEAN
+								do
+									Result := n ≥ 0
+								end,
+							{NATURAL_16}.Max_value + 1, {NATURAL_16}.Max_value + 5_000
+						)
 				)
 
 			assert (
 					"some big enough",
 					not u.for_all_native_natural_32 (
-							agent (n: NATURAL_32): BOOLEAN
-								do
-									Result := n < 99_999
-								end,
-							95_000, {NATURAL_32}.Max_value
-						)
+								agent (n: NATURAL_32): BOOLEAN
+									do
+										Result := n < 99_999
+									end,
+								95_000, {NATURAL_32}.Max_value
+							)
 				)
 		end
 
@@ -991,24 +991,24 @@ feature -- Test routines (Quantifier)
 			u := universe_to_be_tested
 			assert (
 					"no negative",
-					not u.for_all_native_natural_64 (
-								agent (n: NATURAL_64): BOOLEAN
-									do
-										Result := n < 0
-									end,
-								{NATURAL_32}.Max_value + 1, {NATURAL_32}.Max_value + 5_000
-							)
-				)
-
-			assert (
-					"big enough",
 					u.for_all_native_natural_64 (
 							agent (n: NATURAL_64): BOOLEAN
 								do
-									Result := n > 5_000_000_000
+									Result := n ≥ 0
 								end,
-							4_999_995_000, {NATURAL_64}.Max_value
+							{NATURAL_32}.Max_value + 1, {NATURAL_32}.Max_value + 5_000
 						)
+				)
+
+			assert (
+					"some big enough",
+					not u.for_all_native_natural_64 (
+								agent (n: NATURAL_64): BOOLEAN
+									do
+										Result := n < 5_000_000_000
+									end,
+								4_999_995_000, {NATURAL_64}.Max_value
+							)
 				)
 		end
 
