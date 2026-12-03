@@ -1053,21 +1053,21 @@ feature -- Test routines (Quantifier)
 			u := universe_to_be_tested
 			assert (
 					"not too big",
-					not u.for_all_native_integer_16 (
+					u.for_all_native_integer_16 (
 								agent (i: INTEGER_16): BOOLEAN
 									do
-										Result := i > {INTEGER_16}.Max_value
+										Result := i ≤ {INTEGER_16}.Max_value
 									end,
 								{INTEGER_8}.Max_value + {INTEGER_16} 1, {INTEGER_8}.Max_value + {INTEGER_16} 5000
 							)
 				)
 
 			assert (
-					"big enough",
-					u.for_all_native_integer_16 (
+					"some big enough",
+					not u.for_all_native_integer_16 (
 							agent (i: INTEGER_16): BOOLEAN
 								do
-									Result := i > 1729
+									Result := i < 1729
 								end,
 							{INTEGER_8}.Max_value + {INTEGER_16} 1, {INTEGER_8}.Max_value + {INTEGER_16} 5000
 						)

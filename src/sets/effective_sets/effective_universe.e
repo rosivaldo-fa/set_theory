@@ -18,7 +18,7 @@ inherit
 			out
 		end
 
-feature -- Construction	
+feature -- Construction
 
 	prunned alias "/" (a: G): EFFECTIVE_COMPLEMENT_SET [G]
 			-- <Precursor>
@@ -716,7 +716,7 @@ feature -- Quantifier
 					holds_before: min_value < n ⇒ for_all_native_natural_8 (p, min_value, n - 1)
 					maybe_now: Result = p (n)
 				until
-					 not Result or n = max_value
+					not Result or n = max_value
 				loop
 					n := n + 1
 					Result := p (n)
@@ -840,7 +840,7 @@ feature -- Quantifier
 					holds_before: min_value < i ⇒ for_all_native_integer_8 (p, min_value, i - 1)
 					maybe_now: Result = p (i)
 				until
-					 not Result or i = max_value
+					not Result or i = max_value
 				loop
 					i := i + 1
 					Result := p (i)
@@ -857,20 +857,21 @@ feature -- Quantifier
 		end
 
 	for_all_native_integer_16 (p: PREDICATE [detachable separate ANY]; min_value, max_value: INTEGER_16): BOOLEAN
-			-- Does `p' hold for some native integer number within the interval [`min_value' .. `max_value']?
+			-- Does `p' hold for some {INTEGER_16} within the interval [`min_value' .. `max_value']?
 		local
 			i: INTEGER_16
 		do
+			Result := True
 			if min_value ≤ max_value then
 				from
 					i := min_value
 					Result := p (i)
 				invariant
 					bounded: i ≤ max_value
-					not_found_before: min_value < i ⇒ not for_all_native_integer_16 (p, min_value, i - 1)
-					definition: Result = p (i)
+					holds_before: min_value < i ⇒ for_all_native_integer_16 (p, min_value, i - 1)
+					maybe_now: Result = p (i)
 				until
-					i = max_value or Result
+					not Result or i = max_value
 				loop
 					i := i + 1
 					Result := p (i)
@@ -880,10 +881,10 @@ feature -- Quantifier
 			end
 		ensure
 			class
-			not_found: max_value < min_value ⇒ not Result
-			found: min_value < max_value and p (min_value) ⇒ Result
-			still_searching: min_value < max_value and not p (min_value) ⇒ Result = for_all_native_integer_16 (p, min_value + 1, max_value)
-			last_chance: min_value = max_value ⇒ Result = p (min_value)
+			none_invalid: max_value < min_value ⇒ Result
+			invalid: min_value < max_value and not p (min_value) ⇒ not Result
+			so_far_so_good: min_value < max_value and p (min_value) ⇒ Result = for_all_native_integer_16 (p, min_value + 1, max_value)
+			last_test: min_value = max_value ⇒ Result = p (min_value)
 		end
 
 	for_all_native_integer_32 (p: PREDICATE [detachable separate ANY]; min_value, max_value: INTEGER_32): BOOLEAN
