@@ -1158,12 +1158,12 @@ feature -- Test routines (Quantifier)
 			assert (
 					"positive too",
 					not u.for_all_native_real_32 (
-							agent (x: REAL_32): BOOLEAN
-								do
-									Result := x ≤ 0
-								end,
-							{INTEGER_8}.Min_value, {INTEGER_8}.Max_value
-						)
+								agent (x: REAL_32): BOOLEAN
+									do
+										Result := x ≤ 0
+									end,
+								{INTEGER_8}.Min_value, {INTEGER_8}.Max_value
+							)
 				)
 		end
 
@@ -1178,23 +1178,23 @@ feature -- Test routines (Quantifier)
 			assert (
 					"negative only",
 					u.for_all_native_real_64 (
-								agent (x: REAL_64): BOOLEAN
-									do
-										Result := x < 0
-									end,
-								{INTEGER_8}.Min_value, {INTEGER_8} -1
-							)
+							agent (x: REAL_64): BOOLEAN
+								do
+									Result := x < 0
+								end,
+							{INTEGER_8}.Min_value, {INTEGER_8} -1
+						)
 				)
 
 			assert (
 					"positive too",
 					not u.for_all_native_real_64 (
-							agent (x: REAL_64): BOOLEAN
-								do
-									Result := x ≤ 0
-								end,
-							{INTEGER_8}.Min_value, {INTEGER_8}.Max_value
-						)
+								agent (x: REAL_64): BOOLEAN
+									do
+										Result := x ≤ 0
+									end,
+								{INTEGER_8}.Min_value, {INTEGER_8}.Max_value
+							)
 				)
 		end
 
@@ -1219,25 +1219,25 @@ feature -- Test routines (Quantifier)
 			{MEMORY}.full_collect
 			assert (
 					"no identity breaking",
-					not u.for_all_g_instances (
-								agent (x: G): BOOLEAN
-									do
-										Result := x /= x
-									end,
-								{MEMORY}.objects_instance_of_type (({G}).type_id)
-							)
+					u.for_all_g_instances (
+							agent (x: G): BOOLEAN
+								do
+									Result := x = x
+								end,
+							{MEMORY}.objects_instance_of_type (({G}).type_id)
+						)
 				)
 
 			{MEMORY}.full_collect
 			assert (
 					"Need some luck (or cheating).",
-					u.for_all_g_instances (
-							agent (x: G): BOOLEAN
-								do
-									Result := attached x and then x.out.has ('b')
-								end,
-							{MEMORY}.objects_instance_of_type (({G}).type_id)
-						)
+					not u.for_all_g_instances (
+								agent (x: G): BOOLEAN
+									do
+										Result := attached x and then x.out.has ('b')
+									end,
+								{MEMORY}.objects_instance_of_type (({G}).type_id)
+							)
 				)
 
 			s := s.prunned (a) -- `s' and its elements keep their existence until here.

@@ -1029,13 +1029,12 @@ feature -- Quantifier
 				Result := p (({G}).default)
 			end
 			if Result then
-				Result := ∀ x: g_instances ¦ if attached {G} x as a then p (a) else False end
+				Result := ∀ x: g_instances ¦ attached {G} x as a ⇒ p (a)
 			end
 		ensure
 			class
-			default_case: not ({G}).is_attached and then ({G}).has_default and then p (({G}).default) ⇒ Result
-			general_case: ({G}).is_attached or else not ({G}).has_default or else not p (({G}).default) ⇒
-				Result = ∃ x: g_instances ¦ if attached {G} x as a then p (a) else False end
+			default_case: not ({G}).is_attached and then ({G}).has_default and then not p (({G}).default) ⇒ not Result
+			general_case: not ({G}).is_attached and then ({G}).has_default and then p (({G}).default) ⇒ Result = ∀ x: g_instances ¦ attached {G} x as a ⇒ p (a)
 		end
 
 feature -- Anchor
