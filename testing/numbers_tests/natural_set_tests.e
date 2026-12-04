@@ -150,6 +150,21 @@ feature -- Test routines (Conversion)
 			assert ("n2 ∉ i_s", not s.natural_number_is_in_integer_set (n2, i_s))
 		end
 
+	test_integer_number_is_in_natural_set
+			-- Test {NATURAL_SET}.integer_number_is_in_natural_set.
+		note
+			testing: "covers/{NATURAL_SET}.integer_number_is_in_natural_set"
+		local
+			s: like set_to_be_tested
+			s1: SET [NATURAL_NUMBER]
+		do
+			s := set_to_be_tested & n1
+			assert ("n1 ∈ s", s.integer_number_is_in_natural_set (n1, s))
+
+			s1 := s / n2
+			assert ("n2 ∉ s1", not s.integer_number_is_in_natural_set (n2, s1))
+		end
+
 feature -- Factory (element to be tested)
 
 	set_to_be_tested: NATURAL_SET

@@ -36,7 +36,7 @@ feature -- Conversion
 			nothing_else: Result |∀ agent integer_number_is_in_natural_set (?, Current) = True
 		end
 
-	natural_number_is_in_integer_set (m: NATURAL_NUMBER; i_s: INTEGER_SET): BOOLEAN
+	natural_number_is_in_integer_set (m: NATURAL_NUMBER; i_s: SET [INTEGER_NUMBER]): BOOLEAN
 			-- Is `m' an element of `i_s'?
 		do
 			Result := i_s ∋ m
@@ -45,7 +45,7 @@ feature -- Conversion
 			definition: Result = i_s ∋ m
 		end
 
-	integer_number_is_in_natural_set (i: INTEGER_NUMBER; ns: like Current): BOOLEAN
+	integer_number_is_in_natural_set (i: INTEGER_NUMBER; ns: SET [NATURAL_NUMBER]): BOOLEAN
 			-- Is `i' an element of `ns'?
 		do
 			Result := i.is_natural and then i.to_natural_number ∈ ns
