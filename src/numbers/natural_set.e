@@ -32,16 +32,26 @@ feature -- Conversion
 			-- Current natural set converted to an integer set
 		deferred
 		ensure
-			everything: Current |∀ agent (m: NATURAL_NUMBER; ia_result: INTEGER_SET): BOOLEAN
-					-- TODO: Make it a feature.
-				do
-					Result := ia_result ∋ m
-				end (?, Result) = True
-			nothing_else: Result |∀ agent (i: INTEGER_NUMBER; ns: like Current): BOOLEAN
-					-- TODO: Make it a feature.
-				do
-					Result := i.is_natural and then i.to_natural_number ∈ ns
-				end (?, Current) = True
+			everything: Current |∀ agent natural_number_is_in_integer_set (?, Result) = True
+			nothing_else: Result |∀ agent integer_number_is_in_natural_set (?, Current) = True
+		end
+
+	natural_number_is_in_integer_set (m: NATURAL_NUMBER; i_s: INTEGER_SET): BOOLEAN
+			-- Is `m' an element of `i_s'?
+		do
+			Result := i_s ∋ m
+		ensure
+			class
+			definition: Result = i_s ∋ m
+		end
+
+	integer_number_is_in_natural_set (i: INTEGER_NUMBER; ns: like Current): BOOLEAN
+			-- Is `i' an element of `ns'?
+		do
+			Result := i.is_natural and then i.to_natural_number ∈ ns
+		ensure
+			class
+			definition: Result = (i.is_natural and then i.to_natural_number ∈ ns)
 		end
 
 feature -- Anchor

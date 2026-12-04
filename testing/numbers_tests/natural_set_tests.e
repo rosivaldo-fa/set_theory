@@ -35,6 +35,7 @@ feature -- Test routines (All)
 		do
 			Precursor {SET_TESTS}
 			test_extended
+			test_natural_number_is_in_integer_set
 		end
 
 feature -- Test routines (Construction)
@@ -97,11 +98,11 @@ feature -- Test routines (Quantifier)
 		do
 			s := set_to_be_tested & n4
 			assert (
-				"exists",
-				s |∃ agent (m: NATURAL_NUMBER): BOOLEAN
-					do
-						Result := m ≍ n4
-					end = True
+					"exists",
+					s |∃ agent (m: NATURAL_NUMBER): BOOLEAN
+						do
+							Result := m ≍ n4
+						end = True
 				)
 		end
 
@@ -116,20 +117,37 @@ feature -- Test routines (Quantifier)
 		do
 			s := set_to_be_tested & n4
 			assert (
-				"not for_all",
-				s |∀ agent (m: NATURAL_NUMBER): BOOLEAN
-					do
-						Result := m ≭ n4
-					end = False
+					"not for_all",
+					s |∀ agent (m: NATURAL_NUMBER): BOOLEAN
+						do
+							Result := m ≭ n4
+						end = False
 				)
 
 			assert (
-				"for_all",
-				s |∀ agent (m: NATURAL_NUMBER; ia_s: like set_to_be_tested): BOOLEAN
-					do
-						Result := m ∈ ia_s
-					end (?, s) = True
+					"for_all",
+					s |∀ agent (m: NATURAL_NUMBER; ia_s: like set_to_be_tested): BOOLEAN
+						do
+							Result := m ∈ ia_s
+						end (?, s) = True
 				)
+		end
+
+feature -- Test routines (Conversion)
+
+	test_natural_number_is_in_integer_set
+			-- Test {NATURAL_SET}.natural_number_is_in_integer_set.
+		note
+			testing: "covers/{NATURAL_SET}.natural_number_is_in_integer_set"
+		local
+			i_s: INTEGER_SET
+			s: like set_to_be_tested
+		do
+			create {EFFECTIVE_INTEGER_SET} i_s
+			i_s := i_s & n1
+			s := set_to_be_tested
+			assert ("n1 ∈ i_s", s.natural_number_is_in_integer_set (n1, i_s))
+			assert ("n2 ∉ i_s", not s.natural_number_is_in_integer_set (n2, i_s))
 		end
 
 feature -- Factory (element to be tested)

@@ -21,7 +21,8 @@ inherit
 			test_natural_numbers,
 			test_is_universe,
 			test_there_exists,
-			test_for_all
+			test_for_all,
+			test_natural_number_is_in_integer_set
 		end
 
 feature -- Test routines (All)
@@ -258,6 +259,18 @@ feature -- Test routines (Quantifier)
 			-- Test {EFFECTIVE_NATURAL_SET}.for_all.
 		note
 			testing: "covers/{EFFECTIVE_NATURAL_SET}.for_all"
+		do
+			Precursor {NATURAL_SET_TESTS}
+		end
+
+feature -- Test routines (Conversion)
+
+	test_natural_number_is_in_integer_set
+			-- <Precursor>
+			-- Test {EFFECTIVE_NATURAL_SET}.natural_number_is_in_integer_set.
+		note
+			testing: "covers/{NATURAL_SET}.natural_number_is_in_integer_set"
+			testing: "covers/{EFFECTIVE_NATURAL_SET}.natural_number_is_in_integer_set"
 		do
 			Precursor {NATURAL_SET_TESTS}
 		end
