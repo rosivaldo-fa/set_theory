@@ -36,6 +36,7 @@ feature -- Test routines (All)
 			Precursor {SET_TESTS}
 			test_extended
 			test_natural_number_is_in_integer_set
+			test_integer_number_is_in_natural_set
 		end
 
 feature -- Test routines (Construction)
