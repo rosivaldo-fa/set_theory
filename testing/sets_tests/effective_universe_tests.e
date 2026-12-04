@@ -16,7 +16,8 @@ inherit
 			test_all,
 			test_has,
 			test_does_not_have,
-			test_there_exists
+			test_there_exists,
+			test_for_all
 		end
 
 feature -- Test routines (All)
@@ -395,9 +396,9 @@ feature -- Test routines (Quantifier)
 			s := s.extended (d, eq)
 
 			assert ("impossible",
-					u |∃ agent (x: G; il_u: SET [G]): BOOLEAN
+					u |∃ agent (x: G; ia_u: SET [G]): BOOLEAN
 						do
-							Result := il_u ∌ x
+							Result := ia_u ∌ x
 						end (?, u) = False
 				)
 
@@ -824,6 +825,298 @@ feature -- Test routines (Quantifier)
 				)
 
 			s := s.prunned (a) -- `s' and its elements keep their existence until here.
+		end
+
+	test_for_all
+			-- Test {EFFECTIVE_UNIVERSE}.for_all.
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all"
+		local
+			check_assert: BOOLEAN
+			u_b: EFFECTIVE_UNIVERSE [BOOLEAN]
+			u_c8: EFFECTIVE_UNIVERSE [CHARACTER_8]
+			u_c32: EFFECTIVE_UNIVERSE [CHARACTER_32]
+			u_n8: EFFECTIVE_UNIVERSE [NATURAL_8]
+			u_n16: EFFECTIVE_UNIVERSE [NATURAL_16]
+			u_n32: EFFECTIVE_UNIVERSE [NATURAL_32]
+			u_n64: EFFECTIVE_UNIVERSE [NATURAL_64]
+			u_i8: EFFECTIVE_UNIVERSE [INTEGER_8]
+			u_i16: EFFECTIVE_UNIVERSE [INTEGER_16]
+			u_i32: EFFECTIVE_UNIVERSE [INTEGER_32]
+			u_i64: EFFECTIVE_UNIVERSE [INTEGER_64]
+			u_r32: EFFECTIVE_UNIVERSE [REAL_32]
+			u_r64: EFFECTIVE_UNIVERSE [REAL_64]
+			u_p: EFFECTIVE_UNIVERSE [POINTER]
+			u: like universe_to_be_tested
+			s: EFFECTIVE_SET [G]
+			eq: REFERENCE_EQUALITY [G]
+		do
+			create u_b
+			assert (
+					"excluded third",
+					u_b |∀ agent (bool: BOOLEAN): BOOLEAN
+						do
+							Result := bool = False xor bool = True
+						end = True
+				)
+
+			assert (
+					"just two possible values",
+					u_b |∀ agent (bool: BOOLEAN): BOOLEAN
+						do
+							Result := bool /= False and bool /= True
+						end = False
+				)
+
+			create u_c8
+			assert (
+					"no_negative_code c8",
+					u_c8 |∀ agent (c8: CHARACTER_8): BOOLEAN
+						do
+							Result := c8.code ≥ 0
+						end = True
+				)
+
+			assert (
+					"some_given_code c8",
+					u_c8 |∀ agent (c8: CHARACTER_8): BOOLEAN
+						do
+							Result := c8.code < 89
+						end = False
+				)
+
+			create u_c32
+			assert (
+					"some_given_code c32",
+					u_c32 |∀ agent (c32: CHARACTER_32): BOOLEAN
+						do
+							Result := c32.code < 329
+						end = False
+				)
+
+--			check_assert := {ISE_RUNTIME}.check_assert (False) -- Universe too big to test in reasonable time
+--			assert (
+--					"no_negative_code c32",
+--					u_c32 |∀ agent (c32: CHARACTER_32): BOOLEAN
+--						do
+--							Result := c32.natural_32_code ≥ 0
+--						end = True
+--				)
+--			check_assert := {ISE_RUNTIME}.check_assert (check_assert)
+
+			create u_n8
+			assert (
+					"no negative n8",
+					u_n8 |∀ agent (n: NATURAL_8): BOOLEAN
+						do
+							Result := n ≥ 0
+						end = True
+				)
+
+			assert (
+					"big enough n8",
+					u_n8 |∀ agent (n: NATURAL_8): BOOLEAN
+						do
+							Result := n < 99
+						end = False
+				)
+
+			create u_n16
+			check_assert := {ISE_RUNTIME}.check_assert (False) -- Universe too big to test every assertion in reasonable time
+			assert (
+					"no negative n16",
+					u_n16 |∀ agent (n: NATURAL_16): BOOLEAN
+						do
+							Result := n ≥ 0
+						end = True
+				)
+			check_assert := {ISE_RUNTIME}.check_assert (check_assert)
+
+			assert (
+					"big enough n16",
+					u_n16 |∀ agent (n: NATURAL_16): BOOLEAN
+						do
+							Result := n < 999
+						end = False
+				)
+
+			create u_n32
+--			check_assert := {ISE_RUNTIME}.check_assert (False) -- Universe too big to test in reasonable time
+--			assert (
+--					"no negative n32",
+--					u_n32 |∀ agent (n: NATURAL_32): BOOLEAN
+--						do
+--							Result := n ≥ 0
+--						end = True
+--				)
+--			check_assert := {ISE_RUNTIME}.check_assert (check_assert)
+
+			assert (
+					"big enough n32",
+					u_n32 |∀ agent (n: NATURAL_32): BOOLEAN
+						do
+							Result := n < 4999
+						end = False
+				)
+
+			create u_n64
+--			check_assert := {ISE_RUNTIME}.check_assert (False) -- Universe too big to test in reasonable time
+--			assert (
+--					"no negative n64",
+--					u_n64 |∀ agent (n: NATURAL_64): BOOLEAN
+--						do
+--							Result := n ≥ 0
+--						end = True
+--				)
+--			check_assert := {ISE_RUNTIME}.check_assert (check_assert)
+
+			assert (
+					"big enough n64",
+					u_n64 |∀ agent (n: NATURAL_64): BOOLEAN
+						do
+							Result := n < 4999
+						end = False
+				)
+
+			create u_i8
+			assert (
+					"small enough i8",
+					u_i8 |∀ agent (i: INTEGER_8): BOOLEAN
+						do
+							Result := i ≤ {INTEGER_8}.Max_value
+						end = True
+				)
+
+			assert (
+					"big enough i8",
+					u_i8 |∀ agent (i: INTEGER_8): BOOLEAN
+						do
+							Result := i < 99
+						end = False
+				)
+
+			create u_i16
+			check_assert := {ISE_RUNTIME}.check_assert (False) -- Universe too big to test every assertion in reasonable time
+			assert (
+					"small enough i16",
+					u_i16 |∀ agent (i: INTEGER_16): BOOLEAN
+						do
+							Result := i ≤ {INTEGER_16}.Max_value
+						end = True
+				)
+			check_assert := {ISE_RUNTIME}.check_assert (check_assert)
+
+			assert (
+					"big enough i16",
+					u_i16 |∀ agent (i: INTEGER_16): BOOLEAN
+						do
+							Result := i < {INTEGER_16}.Min_value + 4999
+						end = False
+				)
+
+			create u_i32
+--			check_assert := {ISE_RUNTIME}.check_assert (False) -- Universe too big to test in reasonable time
+--			assert (
+--					"small enough i32",
+--					u_i32 |∀ agent (i: INTEGER_32): BOOLEAN
+--						do
+--							Result := i ≤ {INTEGER_32}.Max_value
+--						end = True
+--				)
+--			check_assert := {ISE_RUNTIME}.check_assert (check_assert)
+
+			assert (
+					"big enough i32",
+					u_i32 |∀ agent (i: INTEGER_32): BOOLEAN
+						do
+							Result := i < {INTEGER_32}.Min_value + 4999
+						end = False
+				)
+
+			create u_i64
+--			check_assert := {ISE_RUNTIME}.check_assert (False) -- Universe too big to test in reasonable time
+--			assert (
+--					"small enough i64",
+--					u_i64 |∀ agent (i: INTEGER_64): BOOLEAN
+--						do
+--							Result := i ≤ {INTEGER_64}.Max_value
+--						end = True
+--				)
+--			check_assert := {ISE_RUNTIME}.check_assert (check_assert)
+
+			assert (
+					"big enough i64",
+					u_i64 |∀ agent (i: INTEGER_64): BOOLEAN
+						do
+							Result := i < {INTEGER_64}.Min_value + 4999
+						end = False
+				)
+
+			create u_r32
+--			check_assert := {ISE_RUNTIME}.check_assert (False) -- Universe too big to test in reasonable time
+--			assert (
+--					"small enough r32",
+--					u_r32 |∀ agent (x: REAL_32): BOOLEAN
+--						do
+--							Result := x ≤ {REAL_32}.positive_infinity
+--						end = True
+--				)
+--			check_assert := {ISE_RUNTIME}.check_assert (check_assert)
+
+			assert (
+					"magic negative r32",
+					u_r32 |∀ agent (x: REAL_32): BOOLEAN
+						do
+							Result := x < - (2 ^ (-126) * 5000 / (2 ^ 24))
+						end = False
+				)
+
+			create u_r64
+--			check_assert := {ISE_RUNTIME}.check_assert (False) -- Universe too big to test in reasonable time
+--			assert (
+--					"small enough r64",
+--					u_r64 |∀ agent (x: REAL_64): BOOLEAN
+--						do
+--							Result := x ≤ {REAL_64}.positive_infinity
+--						end = True
+--				)
+--			check_assert := {ISE_RUNTIME}.check_assert (check_assert)
+
+			assert (
+					"magic negative  r64",
+					u_r64 |∀ agent (x: REAL_64): BOOLEAN
+						do
+							Result := x < - (2 ^ (-1022) * 5000 / (2 ^ 53))
+						end = False
+				)
+
+			create u_p
+			assert ("hic sunt dracones",
+					not attached (u_p |∀ agent (p: POINTER): BOOLEAN do end)
+				)
+
+			u := universe_to_be_tested
+				-- Let's populate the universe.
+			create s
+			create eq
+			s := s.extended (a, eq)
+			s := s.extended (b, eq)
+			s := s.extended (c, eq)
+			s := s.extended (d, eq)
+
+			assert ("inevitable",
+					u |∀ agent (x: G; ia_u: SET [G]): BOOLEAN
+						do
+							Result := ia_u ∋ x
+						end (?, u) = True
+				)
+
+			assert ("impossible",
+					u |∀ agent (x: G; il_s: SET [G]): BOOLEAN
+						do
+							Result := il_s ∌ x
+						end (?, s) = False
+				)
 		end
 
 	test_for_all_character_8

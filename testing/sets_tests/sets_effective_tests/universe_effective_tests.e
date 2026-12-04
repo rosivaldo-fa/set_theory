@@ -41,6 +41,7 @@ inherit
 			test_there_exists_native_real_32,
 			test_there_exists_native_real_64,
 			test_there_exists_g_instance,
+			test_for_all,
 			test_for_all_character_8,
 			test_for_all_character_32,
 			test_for_all_native_natural_8,
@@ -270,6 +271,14 @@ feature -- Test routines (Quantifier)
 			-- <Precursor>
 		note
 			testing: "covers/{EFFECTIVE_UNIVERSE}.there_exists_g_instance"
+		do
+			Precursor {EFFECTIVE_UNIVERSE_TESTS}
+		end
+
+	test_for_all
+			-- <Precursor>
+		note
+			testing: "covers/{EFFECTIVE_UNIVERSE}.for_all"
 		do
 			Precursor {EFFECTIVE_UNIVERSE_TESTS}
 		end
