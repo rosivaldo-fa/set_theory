@@ -149,8 +149,8 @@ feature -- Test routines (Conversion)
 			i_s := ns.as_integer_set
 			assert ("i_s ∋ n1", i_s ∋ n1)
 			assert ("i_s ∋ n2", i_s ∋ n2)
-			assert ("i_s ∌ n3", i_s ∌ n3)
-			assert ("i_s ∌ n4", i_s ∌ n4)
+			assert ("ns ∌ n3 ⇒ i_s ∌ n3", ns ∌ n3 ⇒ i_s ∌ n3)
+			assert ("ns ∌ n4 ⇒ i_s ∌ n4", ns ∌ n4 ⇒ i_s ∌ n4)
 		end
 
 	test_natural_number_is_in_integer_set

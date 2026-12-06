@@ -112,6 +112,9 @@ feature -- Conversion
 			-- <Precursor>
 		do
 			create Result
+			⟳ i: (0 |..| {EFFECTIVE_NATURAL_NUMBER}.Max_value.value.as_integer_32) ¦
+				Result := Result.extended (create {EFFECTIVE_INTEGER_NUMBER}.make (i))
+				⟲
 		end
 
 feature -- Anchor
