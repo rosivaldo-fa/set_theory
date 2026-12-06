@@ -35,6 +35,7 @@ feature -- Test routines (All)
 		do
 			Precursor {SET_TESTS}
 			test_extended
+			test_as_integer_set
 			test_natural_number_is_in_integer_set
 			test_integer_number_is_in_natural_set
 		end
@@ -135,6 +136,22 @@ feature -- Test routines (Quantifier)
 		end
 
 feature -- Test routines (Conversion)
+
+	test_as_integer_set
+			-- Test {NATURAL_SET}.as_integer_set.
+		note
+			testing: "covers/{NATURAL_SET}.as_integer_set"
+		local
+			ns: like set_to_be_tested
+			i_s: INTEGER_SET
+		do
+			ns := set_to_be_tested & n1 & n2
+			i_s := ns.as_integer_set
+			assert ("i_s ∋ n1", i_s ∋ n1)
+			assert ("i_s ∋ n2", i_s ∋ n2)
+			assert ("i_s ∌ n3", i_s ∌ n3)
+			assert ("i_s ∌ n4", i_s ∌ n4)
+		end
 
 	test_natural_number_is_in_integer_set
 			-- Test {NATURAL_SET}.natural_number_is_in_integer_set.

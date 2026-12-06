@@ -168,13 +168,13 @@ feature -- Output
 					s := subset
 				invariant
 					building_up: s.subset /= s ⇒ s.out.substring (1, s.out.count - 1) + "," + Result ~
-						subset.out.substring (1, subset.out.count - 1) + "," + given_element.out + "}"
-					finished: s.subset = s ⇒ "{" + Result ~
-						if subset.subset = subset then
-							"{" + given_element.out + "}"
-						else
 							subset.out.substring (1, subset.out.count - 1) + "," + given_element.out + "}"
-						end
+					finished: s.subset = s ⇒ "{" + Result ~
+							if subset.subset = subset then
+								"{" + given_element.out + "}"
+							else
+								subset.out.substring (1, subset.out.count - 1) + "," + given_element.out + "}"
+							end
 				until
 					s.subset = s
 				loop
@@ -237,9 +237,55 @@ feature -- Quantifier
 feature -- Conversion
 
 	as_integer_set: EFFECTIVE_INTEGER_SET
-			-- <Precursor
+			-- <Precursor>
+		local
+			s: like subset
+			before_s: FUNCTION [EFFECTIVE_NATURAL_SET, EFFECTIVE_NATURAL_SET]
+			s_length: FUNCTION [EFFECTIVE_NATURAL_SET, INTEGER]
 		do
-			create Result
+			before_s := agent (ia_s: EFFECTIVE_NATURAL_SET): EFFECTIVE_NATURAL_SET
+					local
+						il_s: EFFECTIVE_NATURAL_SET
+					do
+						from
+							create Result
+							il_s := Current
+						until
+							il_s = ia_s
+						loop
+							Result := Result & il_s.given_element
+							il_s := il_s.subset
+						end
+					end
+
+			s_length := agent (ia_s: EFFECTIVE_NATURAL_SET): INTEGER
+					local
+						il_s: EFFECTIVE_NATURAL_SET
+					do
+						from
+							il_s := ia_s
+						until
+							il_s = il_s.subset
+						loop
+							Result := Result + 1
+							il_s := il_s.subset
+						end
+					end
+
+			from
+				create Result
+				s := Current
+			invariant
+				everything: before_s (s) |∀ agent natural_number_is_in_integer_set (?, Result) = True
+				nothing_else: Result |∀ agent integer_number_is_in_natural_set (?, before_s (s)) = True
+			until
+				s = s.subset
+			loop
+				Result := Result & s.given_element
+				s := s.subset
+			variant
+				s_length: s_length (s)
+			end
 		end
 
 feature -- Anchor

@@ -109,7 +109,7 @@ feature -- Quantifier
 feature -- Conversion
 
 	as_integer_set: EFFECTIVE_INTEGER_SET
-			-- <Precursor
+			-- <Precursor>
 		do
 			create Result
 		end
