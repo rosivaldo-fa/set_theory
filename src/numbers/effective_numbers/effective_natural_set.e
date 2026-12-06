@@ -24,6 +24,9 @@ create
 	default_create,
 	make_extended
 
+convert
+	as_integer_set: {INTEGER_SET, EFFECTIVE_INTEGER_SET}
+
 feature {NONE} -- Initialization
 
 	default_create
