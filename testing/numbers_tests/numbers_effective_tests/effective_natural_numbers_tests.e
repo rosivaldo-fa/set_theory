@@ -15,7 +15,8 @@ inherit
 			test_extended,
 			test_prunned,
 			test_there_exists,
-			test_for_all
+			test_for_all,
+			test_as_integer_set
 		end
 
 feature -- Test routines (All)
@@ -27,7 +28,7 @@ feature -- Test routines (All)
 		do
 			Precursor {NATURAL_NUMBERS_TESTS}
 			test_out
-			test_out
+			test_debug_output
 		end
 
 feature -- Test routines (Construction)
@@ -84,6 +85,16 @@ feature -- Test routines (Quantifier)
 			-- Test {EFFECTIVE_NATURAL_NUMBERS}.for_all.
 		note
 			testing: "covers/{EFFECTIVE_NATURAL_NUMBERS}.for_all"
+		do
+			Precursor {NATURAL_NUMBERS_TESTS}
+		end
+
+feature -- Test routines (Conversion)
+
+	test_as_integer_set
+			-- Test {EFFECTIVE_NATURAL_NUMBERS}.as_integer_set.
+		note
+			testing: "covers/{EFFECTIVE_NATURAL_NUMBERS}.as_integer_set"
 		do
 			Precursor {NATURAL_NUMBERS_TESTS}
 		end
