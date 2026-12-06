@@ -18,6 +18,9 @@ inherit
 			out
 		end
 
+convert
+	as_integer_set: {INTEGER_SET, EFFECTIVE_INTEGER_SET}
+
 feature -- Construction
 
 	prunned alias "/" (m: NATURAL_NUMBER): EFFECTIVE_COMPLEMENT_SET [NATURAL_NUMBER]

@@ -95,8 +95,13 @@ feature -- Test routines (Conversion)
 			-- Test {EFFECTIVE_NATURAL_NUMBERS}.as_integer_set.
 		note
 			testing: "covers/{EFFECTIVE_NATURAL_NUMBERS}.as_integer_set"
+		local
+			n: like universe_to_be_tested
 		do
 			Precursor {NATURAL_NUMBERS_TESTS}
+			n := universe_to_be_tested
+			assert ("as {INTEGER_SET}", attached n_as_integer_set (n))
+			assert ("as {EFFECTIVE_INTEGER_SET}", attached n_as_effective_integer_set (n))
 		end
 
 feature -- Factory (element to be tested)
@@ -141,6 +146,20 @@ feature -- Factory
 			Result := {NATURAL} 4
 		ensure then
 			class
+		end
+
+feature -- Conversion
+
+	n_as_integer_set (n: EFFECTIVE_NATURAL_NUMBERS): INTEGER_SET
+			-- `n' converted to an {INTEGER_SET}
+		do
+			Result := n
+		end
+
+	n_as_effective_integer_set (n: EFFECTIVE_NATURAL_NUMBERS): EFFECTIVE_INTEGER_SET
+			-- `n' converted to an {INTEGER_SET}
+		do
+			Result := n
 		end
 
 note

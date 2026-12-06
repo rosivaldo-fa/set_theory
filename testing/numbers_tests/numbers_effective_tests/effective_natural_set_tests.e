@@ -271,8 +271,13 @@ feature -- Test routines (Conversion)
 			-- Test {EFFECTIVE_NATURAL_SET}.as_integer_set.
 		note
 			testing: "covers/{EFFECTIVE_NATURAL_SET}.as_integer_set"
+		local
+			ns: like set_to_be_tested
 		do
 			Precursor {NATURAL_SET_TESTS}
+			ns := set_to_be_tested
+			assert ("as {INTEGER_SET}", attached ns_as_integer_set (ns))
+			assert ("as {EFFECTIVE_INTEGER_SET}", attached ns_as_effective_integer_set (ns))
 		end
 
 	test_natural_number_is_in_integer_set
@@ -337,6 +342,20 @@ feature -- Factory
 			Result := {NATURAL} 4
 		ensure then
 			class
+		end
+
+feature -- Conversion
+
+	ns_as_integer_set (ns: EFFECTIVE_NATURAL_SET): INTEGER_SET
+			-- `ns' converted to an {INTEGER_SET}
+		do
+			Result := ns
+		end
+
+	ns_as_effective_integer_set (ns: EFFECTIVE_NATURAL_SET): EFFECTIVE_INTEGER_SET
+			-- `ns' converted to an {INTEGER_SET}
+		do
+			Result := ns
 		end
 
 note
