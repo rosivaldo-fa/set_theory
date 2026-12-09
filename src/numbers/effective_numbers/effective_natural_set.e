@@ -11,6 +11,7 @@ inherit
 	NATURAL_SET
 		redefine
 			default_create,
+			is_universe,
 			out
 		end
 
@@ -135,11 +136,10 @@ feature -- Access
 
 feature -- Quality
 
-	is_universe: detachable BOOLEAN_REF
+	is_universe: BOOLEAN
 			-- Is current set a universe, i.e., does it have every instance of {NATURAL_NUMBER}?
-			--| Detachable because it is not always knowable whether a set is a universe of not
 		do
-				-- TODO: Can it be made attached?
+			Result := n |∀ agent has
 		end
 
 feature -- Output

@@ -10,6 +10,8 @@ deferred class
 
 inherit
 	SET_FAMILY_TESTS [G]
+		undefine
+			test_is_universe
 		redefine
 			test_all
 		end

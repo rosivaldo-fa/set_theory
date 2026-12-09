@@ -161,8 +161,19 @@ feature -- Test routines (Quality)
 			-- Test {SET}.is_universe.
 		note
 			testing: "covers/{SET}.is_universe"
+		local
+			s: like set_to_be_tested
+			eq: REFERENCE_EQUALITY [G]
 		do
-			assert ("is_universe", attached set_to_be_tested.is_universe ⇒ True)
+			s := set_to_be_tested
+			assert ("is_universe", attached s.is_universe ⇒ True)
+
+			create eq
+			s := s.extended (a, eq)
+			s := s.extended (b, eq)
+			s := s.extended (c, eq)
+			s := s.extended (d, eq)
+			assert ("s.is_universe?", s.is_universe = True ⇒ True)
 		end
 
 feature -- Test routines (Quantifier)

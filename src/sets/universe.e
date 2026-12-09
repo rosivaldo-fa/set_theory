@@ -12,7 +12,8 @@ inherit
 		rename
 			superset_anchor as universe_anchor
 		redefine
-			does_not_have
+			does_not_have,
+			Is_universe
 		end
 
 feature -- Quality

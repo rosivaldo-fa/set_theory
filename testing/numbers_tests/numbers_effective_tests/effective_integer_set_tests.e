@@ -184,8 +184,18 @@ feature -- Test routines (Quality)
 			-- Test {EFFECTIVE_INTEGER_SET}.is_universe.
 		note
 			testing: "covers/{EFFECTIVE_INTEGER_SET}.is_universe"
+		local
+			s: like set_to_be_tested
 		do
 			Precursor {INTEGER_SET_TESTS}
+
+			s := set_to_be_tested / i1
+			assert ("not s.is_universe", not s.is_universe)
+
+			⟳ i: ({EFFECTIVE_INTEGER_NUMBER}.Min_value.value |..| {EFFECTIVE_INTEGER_NUMBER}.Max_value.value) ¦
+				s := s & create {EFFECTIVE_INTEGER_NUMBER}.make (i)
+				⟲
+			assert ("s.is_universe", s.is_universe)
 		end
 
 feature -- Test routines (Output)

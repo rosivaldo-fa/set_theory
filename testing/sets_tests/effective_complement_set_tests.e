@@ -14,6 +14,7 @@ inherit
 			test_all,
 			test_has,
 			test_does_not_have,
+			test_is_universe,
 			test_there_exists,
 			test_for_all
 		end
@@ -89,6 +90,22 @@ feature -- Test routines (Membership)
 			assert ("not (s ∌ a)", not (s ∌ a))
 			s := set_to_be_tested
 			assert ("does_not_have", s ∌ a ⇒ True)
+		end
+
+feature -- Test routines (Quality)
+
+	test_is_universe
+			-- Test {EFFECTIVE_COMPLEMENT_SET}.is_universe.
+		note
+			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.is_universe"
+		local
+			s: like set_to_be_tested
+		do
+			s := set_to_be_tested / a
+			assert ("not s.is_universe", s.is_universe = False)
+
+			create s.make (create {EFFECTIVE_SET [G]})
+			assert ("s.is_universe?", s.is_universe = True ⇒ True)
 		end
 
 feature -- Test routines (Output)

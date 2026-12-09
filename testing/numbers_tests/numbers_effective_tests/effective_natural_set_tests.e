@@ -188,8 +188,18 @@ feature -- Test routines (Quality)
 			-- Test {EFFECTIVE_NATURAL_SET}.is_universe.
 		note
 			testing: "covers/{EFFECTIVE_NATURAL_SET}.is_universe"
+		local
+			s: like set_to_be_tested
 		do
 			Precursor {NATURAL_SET_TESTS}
+
+			s := set_to_be_tested / n1
+			assert ("not s.is_universe", not s.is_universe)
+
+			⟳ n: (0 |..| {EFFECTIVE_NATURAL_NUMBER}.Max_value.value.as_integer_32) ¦
+				s := s & create {EFFECTIVE_NATURAL_NUMBER}.make (n.as_natural_32)
+				⟲
+			assert ("s.is_universe", s.is_universe)
 		end
 
 feature -- Test routines (Output)

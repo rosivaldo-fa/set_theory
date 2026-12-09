@@ -10,6 +10,7 @@ class
 inherit
 	COMPLEMENT_SET [G]
 		redefine
+			is_universe,
 			out
 		end
 
@@ -69,7 +70,8 @@ feature -- Quality
 	is_universe: detachable BOOLEAN_REF
 			-- <Precursor>
 		do
-			-- TODO: Check whether `reference_set' is empty.
+				-- TODO: Check whether `reference_set' is empty.
+			Result := Precursor {COMPLEMENT_SET}
 		end
 
 feature -- Output

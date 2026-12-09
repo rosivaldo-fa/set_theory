@@ -13,7 +13,8 @@ inherit
 			set_superset_anchor as universe_anchor,
 			superset_anchor as universe_anchor
 		undefine
-			does_not_have
+			does_not_have,
+			Is_universe
 		end
 
 	UNIVERSE [NATURAL_NUMBER]

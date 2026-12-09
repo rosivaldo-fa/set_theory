@@ -16,6 +16,7 @@ inherit
 			test_all,
 			test_has,
 			test_does_not_have,
+--			test_is_universe,
 			test_there_exists,
 			test_for_all
 		end
@@ -95,6 +96,18 @@ feature -- Test routines (Membership)
 			assert ("not (u ∌ c)", not (u ∌ c))
 			assert ("not (u ∌ d)", not (u ∌ d))
 		end
+
+feature -- Test routines (Quality)
+
+--	test_is_universe
+--			-- Test {UNIVERSE}.is_universe.
+--			-- Test {EFFECTIVE_UNIVERSE}.is_universe.
+--		note
+--			testing: "covers/{UNIVERSE}.is_universe"
+--			testing: "covers/{EFFECTIVE_UNIVERSE}.is_universe"
+--		do
+--			assert ("is_universe", universe_to_be_tested.Is_universe)
+--		end
 
 feature -- Test routines (Output)
 

@@ -12,6 +12,7 @@ inherit
 	SET_TESTS [G]
 		redefine
 			test_all
+--			test_is_universe
 		end
 
 feature -- Test routines (All)
@@ -146,6 +147,29 @@ feature -- Test routines (Primitive)
 			s := s.extended (a, create {REFERENCE_EQUALITY [G]})
 			assert ("{Void}", s /= s.subset)
 		end
+
+--feature -- Test routines (Quality)
+
+--	test_is_universe
+--			-- <Precursor>
+--			-- Test {EFFECTIVE_SET}.is_universe.
+--		note
+--			testing: "covers/{SET}.is_universe"
+--			testing: "covers/{EFFECTIVE_SET}.is_universe"
+--		local
+--			s: like set_to_be_tested
+--			eq: REFERENCE_EQUALITY [G]
+--		do
+--			s := set_to_be_tested / a
+--			assert ("not s.is_universe", s.is_universe = False)
+
+--			create eq
+--			s := s.extended (a, eq)
+--			s := s.extended (b, eq)
+--			s := s.extended (c, eq)
+--			s := s.extended (d, eq)
+--			assert ("s.is_universe?", s.is_universe = True ⇒ True)
+--		end
 
 feature -- Test routines (Output)
 
