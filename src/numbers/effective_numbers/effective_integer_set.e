@@ -59,7 +59,7 @@ feature -- Primitive
 				Result := ges.item
 			end
 		ensure then
-			attached_stored_any: attached given_element_storage as ges -- not `is_empty'
+			attached_given_element_storage: attached given_element_storage as ges -- not `is_empty'
 			definition: Result ~ ges.item
 		end
 
@@ -168,13 +168,13 @@ feature -- Output
 					s := subset
 				invariant
 					building_up: s.subset /= s ⇒ s.out.substring (1, s.out.count - 1) + "," + Result ~
-						subset.out.substring (1, subset.out.count - 1) + "," + given_element.out + "}"
-					finished: s.subset = s ⇒ "{" + Result ~
-						if subset.subset = subset then
-							"{" + given_element.out + "}"
-						else
 							subset.out.substring (1, subset.out.count - 1) + "," + given_element.out + "}"
-						end
+					finished: s.subset = s ⇒ "{" + Result ~
+							if subset.subset = subset then
+								"{" + given_element.out + "}"
+							else
+								subset.out.substring (1, subset.out.count - 1) + "," + given_element.out + "}"
+							end
 				until
 					s.subset = s
 				loop

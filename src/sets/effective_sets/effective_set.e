@@ -90,6 +90,10 @@ feature -- Membership
 					Result := eq (a, given_element) or subset ∋ a
 				end
 			end
+		ensure then
+			when_empty: subset = Current ⇒ not Result
+			when_found: subset /= Current ⇒ (attached eq and then eq (a, given_element) ⇒ Result)
+			when_not_found: subset /= Current ⇒ (attached eq and then not eq (a, given_element) ⇒ Result = subset ∋ a)
 		end
 
 feature -- Construction
