@@ -209,15 +209,12 @@ feature -- Output
 			invariant
 					-- I've got some help from Grok (https://grok.com/share/c2hhcmQtMw_863f8988-40da-4e15-8deb-b854f6a09e55)
 					-- to come up with this invarint.
-				building_up: s.subset /= s ⇒ Result + "," + s.out.substring (2, s.out.count) ~
-						"{" + given_element.out +
-						if subset.subset = subset then
-							"}"
-						else
-							"," + subset.out.substring (2, subset.out.count)
-						end
-				finished: s.subset = s ⇒ Result + "}" ~
-						"{" + given_element.out +
+				building_up: s.subset /= s ⇒
+					Result + "," + s.out.substring (2, s.out.count) ~
+					"{" + given_element.out + "," + subset.out.substring (2, subset.out.count)
+				finished: s.subset = s ⇒
+					Result + "}" ~
+					"{" + given_element.out +
 						if subset.subset = subset then
 							"}"
 						else
