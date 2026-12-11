@@ -106,7 +106,7 @@ feature -- Membership
 			invariant
 				not_found_yet: before_s (s) ∌ i
 			until
-				s.subset = s or else i ≍ given_element
+				s.subset = s or else i ≍ s.given_element
 			loop
 				s := s.subset
 			variant
