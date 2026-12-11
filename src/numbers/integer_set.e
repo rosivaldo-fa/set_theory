@@ -22,7 +22,7 @@ feature -- Construction
 			-- Current integer set extended with `i', whose equality with any other element is defined by {INTEGER_NUMBER}.equals
 		deferred
 		ensure
-			has_m: Result ∋ i
+			has_i: Result ∋ i
 			by_existence: attached (Result |∃ agent i.equals) as exists ⇒ exists = True
 		end
 

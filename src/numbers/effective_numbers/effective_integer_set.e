@@ -73,10 +73,56 @@ feature -- Membership
 
 	has alias "∋" (i: INTEGER_NUMBER): BOOLEAN
 			-- <Precursor>
+		local
+			s: like subset
+			before_s: FUNCTION [like subset, like subset]
+			s_length: FUNCTION [like subset, INTEGER]
 		do
-			if subset /= Current then -- Current set is not empty, so it is an "extended" set.
-				Result := i ≍ given_element or subset ∋ i
+			before_s := agent (ia_s: like subset): like subset
+					local
+						il_s: like subset
+					do
+						from
+							create Result
+							il_s := Current
+						until
+							il_s = ia_s
+						loop
+							Result := Result & il_s.given_element
+							il_s := il_s.subset
+						end
+					end
+
+			s_length := agent (ia_s: like subset): INTEGER
+					local
+						il_s: like subset
+					do
+						from
+							il_s := ia_s
+						until
+							il_s = il_s.subset
+						loop
+							Result := Result + 1
+							il_s := il_s.subset
+						end
+					end
+
+			from
+				s := Current
+			invariant
+				not_found_yet: before_s (s) ∌ i
+			until
+				s.subset = s or else i ≍ given_element
+			loop
+				s := s.subset
+			variant
+				s_length: s_length (s)
 			end
+			Result := s.subset /= s
+		ensure then
+			when_empty: subset = Current ⇒ not Result
+			when_found: subset /= Current and then i ≍ given_element ⇒ Result
+			when_not_found: subset /= Current and then i ≭ given_element ⇒ Result = subset ∋ i
 		end
 
 feature -- Construction
