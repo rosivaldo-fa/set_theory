@@ -41,7 +41,7 @@ feature {NONE} -- Initialization
 			-- Create a set whose `given_element' element and `subset' are, respectively, `m' and `s'.
 		do
 			subset := s
-			create given_element_storage.put (m)
+			given_element_storage := m
 		ensure
 			attached_storage: attached given_element_storage
 			is_not_empty: subset /= Current
@@ -56,14 +56,9 @@ feature -- Primitive
 		require
 			is_not_empty: subset /= Current
 		do
-			check
-				attached_given_element_storage: attached given_element_storage as ges -- not `is_empty'
-			then
-				Result := ges.item
-			end
+			Result := given_element_storage
 		ensure then
-			attached_stored_any: attached given_element_storage as ges -- not `is_empty'
-			definition: Result ~ ges.item
+			definition: Result ~ given_element_storage
 		end
 
 	subset: like subset_anchor
@@ -330,12 +325,8 @@ feature -- Anchor
 
 feature {NONE} -- Implementation
 
-	given_element_storage: detachable CELL [like given_element_anchor]
+	given_element_storage: like given_element_anchor;
 			-- Storage for `given_element'
-		note
-			option: stable
-		attribute
-		end
 
 note
 	copyright: "Copyright (c) 2012-2026, Rosivaldo F Alves"
