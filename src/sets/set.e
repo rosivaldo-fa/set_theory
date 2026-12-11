@@ -81,10 +81,15 @@ feature -- Quality
 	is_universe: detachable BOOLEAN_REF
 			-- Is current set a universe, i.e., does it have every element of type {G}?
 			--| Detachable because it is not always knowable whether a set is a universe of not
+		note
+			EIS: "name=Attached value is considered detached in post-condition", 
+				"protocol=URI",
+				"src=https://support.eiffel.com/report_detail/20058",
+				"tag=Compiler, void-safety"
 		do
 			Result := u |∀ agent has
 		ensure
-			definition: Result = u |∀ agent has
+--			definition: Result = u |∀ agent has -- Compiler bug: it fails for {EFFECTIVE_INTEGER_SET}.is_universe}. Please see EIS note above.
 		end
 
 feature -- Quantifier
@@ -125,4 +130,5 @@ note
 		(see https://www.eiffel.com/licensing/forum.txt)
 		]"
 	source: "https://github.com/rosivaldo-fa/set_theory"
+
 end
