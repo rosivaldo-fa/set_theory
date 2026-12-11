@@ -144,6 +144,7 @@ feature -- Quality
 
 feature -- Output
 
+
 	out: STRING
 			-- <Precursor>
 		local
@@ -151,48 +152,53 @@ feature -- Output
 			s_length: FUNCTION [EFFECTIVE_NATURAL_SET, INTEGER]
 		do
 			s_length := agent (ia_s: EFFECTIVE_NATURAL_SET): INTEGER
-					local
-						il_s: EFFECTIVE_NATURAL_SET
-					do
-						from
-							il_s := ia_s
-						until
-							il_s = il_s.subset
-						loop
-							Result := Result + 1
-							il_s := il_s.subset
-						end
+				local
+					il_s: EFFECTIVE_NATURAL_SET
+				do
+					from
+						il_s := ia_s
+					until
+						il_s = il_s.subset
+					loop
+						Result := Result + 1
+						il_s := il_s.subset
 					end
+				end
 
-			Result := "}"
+			Result := "{"
 			if subset /= Current then
 				from
-					Result.prepend (given_element.out)
+					Result.append (given_element.out)
 					s := subset
 				invariant
-					building_up: s.subset /= s ⇒ s.out.substring (1, s.out.count - 1) + "," + Result ~
-							subset.out.substring (1, subset.out.count - 1) + "," + given_element.out + "}"
-					finished: s.subset = s ⇒ "{" + Result ~
-							if subset.subset = subset then
-								"{" + given_element.out + "}"
+					building_up: s.subset /= s ⇒
+						Result + "," + s.out.substring (2, s.out.count) ~
+						"{" + given_element.out + "," + subset.out.substring (2, subset.out.count)
+					finished: s.subset = s ⇒
+						Result + "}" ~
+						"{" + given_element.out + if subset.subset = subset then
+								"}"
 							else
-								subset.out.substring (1, subset.out.count - 1) + "," + given_element.out + "}"
+								"," + subset.out.substring (2, subset.out.count)
 							end
 				until
-					s.subset = s
+					s = s.subset
 				loop
-					Result.prepend_character (',')
-					Result.prepend (s.given_element.out)
+					Result.append_character (',')
+					check
+						other_arguments_not_void: s.given_element.out /= Void
+					end;
+					Result.append (s.given_element.out)
 					s := s.subset
 				variant
 					s_length: s_length (s)
 				end
 			end
-			Result.prepend_character ('{')
+			Result.append_character ('}')
 		ensure then
 			empty: subset = Current ⇒ Result ~ "{}"
 			singleton: subset /= Current and subset.subset = subset ⇒ Result ~ "{" + given_element.out + "}"
-			otherwise: subset /= Current and subset.subset /= subset ⇒ Result ~ subset.out.substring (1, subset.out.count - 1) + "," + given_element.out + "}"
+			otherwise: subset /= Current and subset.subset /= subset ⇒ Result ~ "{" + given_element.out + "," + subset.out.substring (2, subset.out.count)
 		end
 
 feature -- Status report

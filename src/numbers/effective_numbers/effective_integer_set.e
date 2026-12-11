@@ -241,57 +241,6 @@ feature -- Output
 			Result ~ "{" + given_element.out + "," + subset.out.substring (2, subset.out.count)
 	end
 
---	out: STRING
---			-- <Precursor>
---		local
---			s: EFFECTIVE_INTEGER_SET
---			s_length: FUNCTION [EFFECTIVE_INTEGER_SET, INTEGER]
---		do
---			s_length := agent (ia_s: EFFECTIVE_INTEGER_SET): INTEGER
---					local
---						il_s: EFFECTIVE_INTEGER_SET
---					do
---						from
---							il_s := ia_s
---						until
---							il_s = il_s.subset
---						loop
---							Result := Result + 1
---							il_s := il_s.subset
---						end
---					end
-
---			Result := "}"
---			if subset /= Current then
---				from
---					Result.prepend (given_element.out)
---					s := subset
---				invariant
---					building_up: s.subset /= s ⇒ s.out.substring (1, s.out.count - 1) + "," + Result ~
---							subset.out.substring (1, subset.out.count - 1) + "," + given_element.out + "}"
---					finished: s.subset = s ⇒ "{" + Result ~
---							if subset.subset = subset then
---								"{" + given_element.out + "}"
---							else
---								subset.out.substring (1, subset.out.count - 1) + "," + given_element.out + "}"
---							end
---				until
---					s.subset = s
---				loop
---					Result.prepend_character (',')
---					Result.prepend (s.given_element.out)
---					s := s.subset
---				variant
---					s_length: s_length (s)
---				end
---			end
---			Result.prepend_character ('{')
---		ensure then
---			empty: subset = Current ⇒ Result ~ "{}"
---			singleton: subset /= Current and subset.subset = subset ⇒ Result ~ "{" + given_element.out + "}"
---			otherwise: subset /= Current and subset.subset /= subset ⇒ Result ~ subset.out.substring (1, subset.out.count - 1) + "," + given_element.out + "}"
---		end
-
 feature -- Status report
 
 	debug_output: READABLE_STRING_GENERAL
