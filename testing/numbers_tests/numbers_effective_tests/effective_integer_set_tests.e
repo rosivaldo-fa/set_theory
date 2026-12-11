@@ -214,10 +214,10 @@ feature -- Test routines (Output)
 			assert ("i1", s.out ~ "{" + i1.out + "}")
 
 			s := s & i2
-			assert ("{i1,i2}", s.out ~ "{" + i1.out + "," + i2.out + "}")
+			assert ("{i2,i1}", s.out ~ "{" + i2.out + "," + i1.out + "}")
 
 			s := s & i3
-			assert ("{i1,i2,i3}", s.out ~ "{" + i1.out + "," + i2.out + "," + i3.out + "}")
+			assert ("{i3,i2,i1}", s.out ~ "{" + i3.out + "," + i2.out + "," + i1.out + "}")
 
 			s := set_to_be_tested
 			assert ("out", attached s.out)
