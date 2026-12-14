@@ -27,6 +27,18 @@ inherit
 
 feature -- Primitive
 
+	p,
+	numerator: like integer_anchor
+			-- Numerator of current rational number
+		deferred
+		end
+
+	q,
+	denominator: like integer_anchor
+			-- Denominator of current rational number
+		deferred
+		end
+
 feature -- Membership
 
 	is_in alias "∈" (s: SET [RATIONAL_NUMBER]): BOOLEAN
@@ -71,6 +83,15 @@ feature -- Access
 
 feature -- Quality
 
+	is_integer: BOOLEAN
+			-- Does current rational number represent an integer number?
+			-- TODO: Notice that, due to rounding and truncation, implementation of `real_is_integer' might give True even if `is_integer' gives False.
+		do
+			Result := q | p
+		ensure
+			definition: Result = q | p
+		end
+
 	is_natural: BOOLEAN
 			-- Does current rational number represent a natural number?
 		do
@@ -83,10 +104,37 @@ feature -- Comparison
 
 	equals alias "≍" (pq: RATIONAL_NUMBER): BOOLEAN
 			-- Do current rational number and `pq' have the same numeric value?
+			-- Do current rational number and `pq' have the same numerical value?
 		do
---			Result := value = pq.value
+			check
+					-- Class invariant: q /= 0 and pq.q /= 0
+				good_divisor: p.divisible (q)
+				pq_good_divisor: pq.p.divisible (pq.q)
+			end
+			if is_integer then
+				Result := pq.is_integer and div (p, q) ≍ div (pq.p, pq.q)
+			else
+				if not pq.is_integer then
+					check
+							-- (not is_integer ⇒ rem (p, q) /= 0) and (not pq.is_integer ⇒	rem (pq.p, pq.q) /= 0)
+						q_divisible_p_rem_q: q.divisible (rem (p, q))
+						pq_q_divisible_pq_p_rem_pq_q: pq.q.divisible (rem (pq.p, pq.q))
+					end
+					Result := div (p, q) ≍ div (pq.p, pq.q) and (q / rem (p, q)) ≍ (pq.q / rem (pq.p, pq.q))
+				end
+			end
 		ensure
---			definition: Result = (value = pq.value)
+				-- Class invariant: q /= 0 and pq.q /= 0
+			good_divisor: p.divisible (q)
+			pq_good_divisor: pq.p.divisible (pq.q)
+
+				-- (not is_integer ⇒ rem (p, q) /= 0) and (not pq.is_integer ⇒ rem (pq.p, pq.q) /= 0)
+			q_divisible_p_rem_q: not is_integer ⇒ q.divisible (rem (p, q))
+			pq_q_divisible_pq_p_rem_pq_q: not pq.is_integer ⇒ pq.q.divisible (rem (pq.p, pq.q))
+
+			when_integer: is_integer ⇒ Result = (pq.is_integer and div (p, q) ≍ div (pq.p, pq.q))
+			when_not_integer: not is_integer ⇒
+				Result = (not pq.is_integer and then (div (p, q) ≍ div (pq.p, pq.q) and then (q / rem (p, q)) ≍ (pq.q / rem (pq.p, pq.q))))
 		end
 
 	unequals alias "≭" (pq: RATIONAL_NUMBER): BOOLEAN
@@ -230,6 +278,14 @@ feature -- Operation
 
 feature -- Conversion
 
+	converted_integer (i: INTEGER_NUMBER): like integer_anchor
+			-- `i' converted to a integer number like `integer_anchor'
+		do
+			Result := i
+		ensure
+			definition: Result.value = integer_anchor.adjusted_value (i.value)
+		end
+
 	to_natural_number: like natural_anchor
 			-- Current rational number converted to a natural number
 		require
@@ -237,6 +293,82 @@ feature -- Conversion
 		deferred
 		ensure
 --			definition: Result.value.as_rational_32 = value -- TODO: Make it more general.
+		end
+
+feature -- Math
+
+	div (i, j: INTEGER_NUMBER): like integer_anchor
+			-- The quotient `i'/`j' rounded towards negative infinity, i.e. ⌊`i'/`j'⌋.
+		require
+			good_divisor: i.divisible (j)
+		do
+			if (i \\ j) ≍ i.zero then
+				Result := converted_integer (i // j)
+			elseif i < i.zero then
+				if j < i.zero then
+					Result := converted_integer (i // j)
+				else
+					check
+						j > i.zero -- i.divisible (j)
+					end
+					Result := converted_integer (i // j - i.one)
+				end
+			else
+				check
+					i > i.zero -- (i \\ j) /= 0
+				end
+				if j < i.zero then
+					Result := converted_integer (i // j - i.one)
+				else
+					check
+						j > i.zero -- i.divisible (j)
+					end
+					Result := converted_integer (i // j)
+				end
+			end
+		ensure
+			when_integer: (i \\ j) ≍ i.zero ⇒ Result ≍ (i // j)
+			when_both_negative: (i \\ j) ≭ i.zero and i < i.zero and j < i.zero ⇒ Result ≍ (i // j)
+			when_negative_by_positive: (i \\ j) ≭ i.zero and i < i.zero and j > i.zero ⇒ Result ≍ (i // j - i.one)
+			when_positive_by_negative: (i \\ j) ≭ i.zero and i > i.zero and j < i.zero ⇒ Result ≍ (i // j - i.one)
+			when_both_positive: (i \\ j) ≭ i.zero and i > i.zero and j > i.zero ⇒ Result ≍ (i // j)
+		end
+
+	rem (i, j: INTEGER_NUMBER): like integer_anchor
+			-- The remainder of the quotient `i'/`j' when the latter is rounded towards negative infinity, i.e. `i' - j⋅⌊`i'/`j'⌋.
+		require
+			good_divisor: i.divisible (j)
+		do
+			if (i \\ j) ≍ i.zero then
+				Result := converted_integer (i \\ j)
+			elseif i < i.zero then
+				if j < i.zero then
+					Result := converted_integer (i \\ j)
+				else
+					check
+						j > i.zero -- i.divisible (j)
+					end
+					Result := converted_integer (i \\ j + j)
+				end
+			else
+				check
+					i > i.zero -- (i \\ j) /= 0
+				end
+				if j < i.zero then
+					Result := converted_integer (i \\ j + j)
+				else
+					check
+						j > i.zero -- i.divisible (j)
+					end
+					Result := converted_integer (i \\ j)
+				end
+			end
+		ensure
+			when_integer: (i \\ j) ≍ i.zero ⇒ Result ≍ (i \\ j)
+			when_both_negative: (i \\ j) ≭ i.zero and i < i.zero and j < i.zero ⇒ Result ≍ (i \\ j)
+			when_negative_by_positive: (i \\ j) ≭ i.zero and i < i.zero and j > i.zero ⇒ Result ≍ (i \\ j + j)
+			when_positive_by_negative: (i \\ j) ≭ i.zero and i > i.zero and j < i.zero ⇒ Result ≍ (i \\ j + j)
+			when_both_positive: (i \\ j) ≭ i.zero and i > i.zero and j > i.zero ⇒ Result ≍ (i \\ j)
 		end
 
 feature -- Anchor

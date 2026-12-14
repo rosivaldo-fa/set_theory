@@ -1,5 +1,19 @@
 ﻿note
-	description: "Implementation of {RATIONAL_NUMBER}"
+	description: "[
+			Implementation of {RATIONAL_NUMBER}.
+
+			Notice that, as stated at {RATIONAL_NUMBER} description, that specification (and this implementation)) does not try to offer a high-grade
+			numeric class. Its intent is just to introduce examples of how several numeric types and sets may receive a set-theoretic treatment.
+
+			Ideally, {RATIONAL_NUMBER} could inherit from {HOMOGENEOUS_ORDERED_PAIR [INTEGER_NUMBER, ...]}. However, for the sake of regularity,
+			in such a case {COMPLEX_NUMBER} should inherit from {HOMOGENEOUS_ORDERED_PAIR [REAL_NUMBER, ...]}. But then {RATIONAL_NUMBER} would
+			inherit twice from {HOMOGENEOUS_ORDERED_PAIR}, and such a double inheritance would be valid only if both {HOMOGENEOUS_ORDERED_PAIR} ancestors
+			had the same actual generic parameters, which would not be the case. Such a mess does not occur here, since {EFFECTIVE_COMPLEX_NUMBER} is not an
+			ancestor of {EFFECTIVE_RATIONAL_NUMBER}, and each one of these classes can inherit from the appropriate derivation of {HOMOGENEOUS_ORDERED_PAIR}.
+			Inheriting from {EFFECTIVE_HOMOGENEOUS_ORDERED_PAIR} is not possible because the (renamed) fields `p' and `q' would change their expansion status,
+			which is a forbidden construct. The same observations apply to the hypothesis of inheriting from {COMPOSABLE_ORDERED_PAIR} and
+			{EFFECTIVE_COMPOSABLE_ORDERED_PAIR}.
+		]"
 	author: "Rosivaldo Fernandes Alves"
 	date: "$Date$"
 	revision: "$Revision$"
@@ -9,11 +23,15 @@ expanded class
 
 inherit
 	RATIONAL_NUMBER
+		rename
+			p as numerator,
+			q as denominator
 		redefine
 			default_create,
 			out,
 			min,
-			max
+			max,
+			converted_integer
 		end
 
 	DEBUG_OUTPUT
@@ -43,7 +61,7 @@ feature {NONE} -- Initialization
 		end
 
 	make (num, den: INTEGER_NUMBER)
-			-- Create a rational number whose value `p' / `q' equals `num' / `den'
+			-- Create a rational number whose value `p'/`q' equals `num'/`den'
 		require
 			non_zero_denominator: den ≭ {EFFECTIVE_INTEGER_NUMBER}.Zero
 		do
@@ -55,9 +73,15 @@ feature {NONE} -- Initialization
 		end
 
 	make_from_reference (pq: RATIONAL_NUMBER)
-			-- Create a rational number with value `pq'.`value'.
+			-- Create the rational number `p'/`q'
 		do
+			check
+				non_zero_denominator: pq.q ≭ {EFFECTIVE_INTEGER_NUMBER}.zero -- {RATIONAL_NUMBER} invariant
+			end
+			make (pq.p, pq.q)
 		ensure
+			numerator: p ≍ pq.p
+			denominator: q ≍ pq.q
 		end
 
 feature -- Primitive
@@ -189,6 +213,18 @@ feature -- Operation
 		end
 
 feature -- Conversion
+
+	converted_integer (i: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			if attached {like integer_anchor} i as exp_i then
+				Result := exp_i
+			else
+				Result := i.value
+			end
+		ensure then
+			class
+		end
 
 	to_natural_number: like Natural_anchor
 			-- <Precursor>

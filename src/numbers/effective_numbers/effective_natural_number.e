@@ -20,7 +20,8 @@ inherit
 			integer_max,
 			three_way_comparison,
 			min,
-			max
+			max,
+			converted_integer
 		end
 
 	DEBUG_OUTPUT
@@ -276,6 +277,12 @@ feature -- Operation
 			create Result.make (stored_value * n.value)
 		end
 
+	quotient alias "/" alias "÷" (i: INTEGER_NUMBER): like rational_anchor
+			-- <Precursor>
+		do
+			create Result.make (Current, i)
+		end
+
 	natural_quotient alias "//" (n: NATURAL_NUMBER): like natural_anchor
 			-- <Precursor>
 		do
@@ -297,6 +304,14 @@ feature -- Operation
 		end
 
 feature -- Conversion
+
+	converted_integer (i: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			Result := {EFFECTIVE_RATIONAL_NUMBER}.converted_integer (i)
+		ensure then
+			class
+		end
 
 	as_integer_number: like Integer_anchor
 			-- Current natural number represented as an integer number

@@ -95,8 +95,8 @@ feature -- Test routines (Initialization)
 		note
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.make_from_reference"
 		do
---			assert ("make_from_reference", attached (create {like rational_number_to_be_tested}.make_from_reference (create {EFFECTIVE_RATIONAL_NUMBER}.make (1))))
---			assert ("rational_number_from_reference", attached rational_number_from_reference (create {EFFECTIVE_RATIONAL_NUMBER}.make (1)))
+			assert ("make_from_reference", attached (create {like rational_number_to_be_tested}.make_from_reference (rational_number_to_be_tested)))
+			assert ("rational_from_reference", attached rational_number_from_reference (rational_number_to_be_tested))
 		end
 
 feature -- Test routines (Primitive)
@@ -411,13 +411,13 @@ feature -- Conversion
 			adjusted_value: Result.value = {like {EFFECTIVE_INTEGER_NUMBER_TESTS}.integer_number_to_be_tested}.adjusted_value (v)
 		end
 
-	rational_number_from_reference (i: RATIONAL_NUMBER): like rational_number_to_be_tested
-			-- `i' converted to a rational number like `rational_number_to_be_tested'
+	rational_number_from_reference (pq: RATIONAL_NUMBER): like rational_number_to_be_tested
+			-- `pq' converted to a rational number like `rational_number_to_be_tested'
 		do
-			Result := i
+			Result := pq
 		ensure
 			class
-			same_rational_number: Result ≍ i
+			same_rational_number: Result ≍ pq
 		end
 
 note
