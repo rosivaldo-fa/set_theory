@@ -85,6 +85,17 @@ feature -- Test routines (Primitive)
 			assert ("p", attached pq.p)
 		end
 
+	test_numerator
+			-- Test {RATIONAL_NUMBER}.numerator.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.numerator"
+		local
+			pq: like rational_number_to_be_tested
+		do
+			pq := rational_number_to_be_tested
+			assert ("numerator", attached pq.numerator)
+		end
+
 feature -- Test routines (Membership)
 
 	test_is_in

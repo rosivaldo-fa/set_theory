@@ -108,8 +108,11 @@ feature -- Test routines (Primitive)
 			-- Test every routine of {EFFECTIVE_RATIONAL_NUMBER}.numerator.
 		note
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.numerator"
+		local
+			pq: like rational_number_to_be_tested
 		do
-			Precursor {RATIONAL_NUMBER_TESTS}
+			pq := rational_number_to_be_tested
+			assert ("numerator", attached pq.numerator)
 		end
 
 feature -- Test routines (Membership)
