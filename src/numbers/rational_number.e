@@ -388,6 +388,11 @@ feature -- Anchor
 		deferred
 		end
 
+invariant
+	numerator: numerator ≍ p
+	denominator: denominator ≍ q
+	non_zero_denominator: q ≭ q.zero
+
 note
 	copyright: "Copyright (c) 2012-2026, Rosivaldo F Alves"
 	license: "[

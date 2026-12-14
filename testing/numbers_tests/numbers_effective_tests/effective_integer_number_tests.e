@@ -433,7 +433,7 @@ feature -- Factory (element to be tested)
 	integer_number_to_be_tested: EFFECTIVE_INTEGER_NUMBER
 			-- Integer number meant to be under tests
 		once
-			create Result
+			Result := -43
 		ensure then
 			class
 		end

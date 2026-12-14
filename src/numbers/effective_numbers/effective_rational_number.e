@@ -1,18 +1,19 @@
 ﻿note
 	description: "[
-			Implementation of {RATIONAL_NUMBER}.
-
-			Notice that, as stated at {RATIONAL_NUMBER} description, that specification (and this implementation)) does not try to offer a high-grade
-			numeric class. Its intent is just to introduce examples of how several numeric types and sets may receive a set-theoretic treatment.
-
-			Ideally, {RATIONAL_NUMBER} could inherit from {HOMOGENEOUS_ORDERED_PAIR [INTEGER_NUMBER, ...]}. However, for the sake of regularity,
-			in such a case {COMPLEX_NUMBER} should inherit from {HOMOGENEOUS_ORDERED_PAIR [REAL_NUMBER, ...]}. But then {RATIONAL_NUMBER} would
-			inherit twice from {HOMOGENEOUS_ORDERED_PAIR}, and such a double inheritance would be valid only if both {HOMOGENEOUS_ORDERED_PAIR} ancestors
-			had the same actual generic parameters, which would not be the case. Such a mess does not occur here, since {EFFECTIVE_COMPLEX_NUMBER} is not an
-			ancestor of {EFFECTIVE_RATIONAL_NUMBER}, and each one of these classes can inherit from the appropriate derivation of {HOMOGENEOUS_ORDERED_PAIR}.
-			Inheriting from {EFFECTIVE_HOMOGENEOUS_ORDERED_PAIR} is not possible because the (renamed) fields `p' and `q' would change their expansion status,
-			which is a forbidden construct. The same observations apply to the hypothesis of inheriting from {COMPOSABLE_ORDERED_PAIR} and
-			{EFFECTIVE_COMPOSABLE_ORDERED_PAIR}.
+						Implementation of {RATIONAL_NUMBER}.
+			
+						Notice that, as stated at {RATIONAL_NUMBER} description, that specification (and this implementation)) does not try to offer a high-grade
+						numeric class. Its intent is just to introduce examples of how several numeric types and sets may receive a set-theoretic treatment.
+			
+						Ideally, {RATIONAL_NUMBER} could inherit from {HOMOGENEOUS_ORDERED_PAIR [INTEGER_NUMBER, ...]}. However, for the sake of regularity,
+						in such a case {COMPLEX_NUMBER} should inherit from {HOMOGENEOUS_ORDERED_PAIR [REAL_NUMBER, ...]}. But then {RATIONAL_NUMBER} would
+						inherit twice from {HOMOGENEOUS_ORDERED_PAIR}, and such a double inheritance would be valid only if both {HOMOGENEOUS_ORDERED_PAIR}
+						ancestors had the same actual generic parameters, which would not be the case. Such a mess does not occur here, since
+						{EFFECTIVE_COMPLEX_NUMBER} is not an ancestor of {EFFECTIVE_RATIONAL_NUMBER}, and each one of these classes can inherit from the
+						appropriate derivation of {HOMOGENEOUS_ORDERED_PAIR}.
+						Inheriting from {EFFECTIVE_HOMOGENEOUS_ORDERED_PAIR} is not possible because the (renamed) fields `p' and `q' would change their
+						expansion status, which is a forbidden construct. The same observations apply to the hypothesis of inheriting from
+						{COMPOSABLE_ORDERED_PAIR} and {EFFECTIVE_COMPOSABLE_ORDERED_PAIR}.
 		]"
 	author: "Rosivaldo Fernandes Alves"
 	date: "$Date$"
@@ -149,9 +150,9 @@ feature -- Output
 		do
 			Result := p.out
 			Result.append_character ('/')
-				check
-					argument_not_void: q.out /= Void -- {INTEGER_NUMBER}.out definition
-				end
+			check
+				argument_not_void: q.out /= Void -- {EFFECTIVE_INTEGER_NUMBER}.out definition
+			end
 			Result.append (q.out)
 		ensure then
 			definition: Result ~ p.out + "/" + q.out
@@ -162,8 +163,9 @@ feature -- Status report
 	debug_output: READABLE_STRING_GENERAL
 			-- <Precursor>
 		do
-			Result := ""
+			Result := out
 		ensure then
+			Result ~ out
 		end
 
 feature -- Comparison
@@ -259,10 +261,6 @@ feature -- Anchor
 		ensure then
 			class
 		end
-
-invariant
---	Min_value: Current ≥ Min_value
---	Max_value: Current ≤ Max_value
 
 note
 	copyright: "Copyright (c) 2012-2026, Rosivaldo F Alves"

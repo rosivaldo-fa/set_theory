@@ -45,6 +45,7 @@ feature -- Test routines (All)
 			testing: "covers/{RATIONAL_NUMBER}"
 		do
 			Precursor {ELEMENT_TESTS}
+			test_p
 			test_is_in
 			test_is_not_in
 			test_sign
@@ -72,6 +73,17 @@ feature -- Test routines (All)
 		end
 
 feature -- Test routines (Primitive)
+
+	test_p
+			-- Test {RATIONAL_NUMBER}.p.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.p"
+		local
+			pq: like rational_number_to_be_tested
+		do
+			pq := rational_number_to_be_tested
+			assert ("p", attached pq.p)
+		end
 
 feature -- Test routines (Membership)
 

@@ -375,6 +375,7 @@ feature -- Factory (element to be tested)
 	natural_number_to_be_tested: EFFECTIVE_NATURAL_NUMBER
 			-- Natural number meant to be under tests
 		once
+			Result := {NATURAL} 114
 		ensure then
 			class
 		end

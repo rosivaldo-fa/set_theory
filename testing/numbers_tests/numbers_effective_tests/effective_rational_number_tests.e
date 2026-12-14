@@ -10,8 +10,11 @@ class
 
 inherit
 	RATIONAL_NUMBER_TESTS
+		rename
+			test_p as test_numerator
 		redefine
 			test_all,
+			test_numerator,
 			test_is_in,
 			test_is_not_in,
 			test_sign,
@@ -100,6 +103,14 @@ feature -- Test routines (Initialization)
 		end
 
 feature -- Test routines (Primitive)
+
+	test_numerator
+			-- Test every routine of {EFFECTIVE_RATIONAL_NUMBER}.numerator.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.numerator"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
 
 feature -- Test routines (Membership)
 
@@ -197,17 +208,8 @@ feature -- Test routines (Status report)
 			-- Test {EFFECTIVE_RATIONAL_NUMBER}.debug_output.
 		note
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.debug_output"
-		local
---			pq: like Rational_number_to_be_tested
 		do
---			pq := 0
---			assert ("0", pq.debug_output ~ "0")
-
---			pq := 1
---			assert ("0", pq.debug_output ~ "1")
-
---			pq := 35
---			assert ("0", pq.debug_output ~ "35")
+			assert ("debug_output", attached rational_number_to_be_tested.debug_output)
 		end
 
 feature -- Test routines (Comparison)
@@ -385,7 +387,7 @@ feature -- Factory (element to be tested)
 	rational_number_to_be_tested: EFFECTIVE_RATIONAL_NUMBER
 			-- Rational number meant to be under tests
 		once
-			create Result
+			Result := integer_number_from_native (7) / integer_number_from_native (-39)
 		ensure then
 			class
 		end
