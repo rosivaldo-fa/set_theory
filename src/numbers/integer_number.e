@@ -8,10 +8,28 @@ deferred class
 	INTEGER_NUMBER
 
 inherit
-	ELEMENT
+	RATIONAL_NUMBER
 		rename
-			is_in as element_is_in,
-			is_not_in as element_is_not_in
+			is_in as rational_is_in,
+			is_not_in as rational_is_not_in,
+			equals as rational_equals,
+			unequals as rational_unequals,
+			is_less as rational_is_less,
+			is_less_equal as rational_is_less_equal,
+			is_greater as rational_is_greater,
+			is_greater_equal as rational_is_greater_equal,
+			three_way_comparison as rational_three_way_comparison,
+			min as rational_min,
+			max as rational_max,
+			divisible as rational_divisible,
+			abs as rational_abs,
+			modulus as rational_modulus,
+			plus as rational_plus,
+			minus as rational_minus,
+			opposite as rational_opposite,
+			product as rational_product
+		redefine
+			identity
 		end
 
 feature -- Primitive
@@ -43,36 +61,18 @@ feature -- Membership
 
 feature -- Access
 
-	sign: like integer_anchor
-			-- Sign of current integer number as an integer value (0, -1 or 1)
-		do
-			Result := Current ⋚ zero
-		ensure
-			three_way: Result ≍ (Current ⋚ zero)
-		end
-
 	zero: like integer_anchor
 			-- The integer number 0
 		deferred
-		ensure
+		ensure then
 			zero: Result.value = 0
 		end
 
 	one: like integer_anchor
 			-- The integer number 1
 		deferred
-		ensure
+		ensure then
 			one: Result.value = 1
-		end
-
-feature -- Quality
-
-	is_natural: BOOLEAN
-			-- Does current integer number represent a natural number?
-		do
-			Result := zero ≤ Current
-		ensure
-			definition: Result = (zero ≤ Current)
 		end
 
 feature -- Comparison
@@ -265,10 +265,8 @@ feature -- Conversion
 
 	to_natural_number: like natural_anchor
 			-- Current integer number converted to a natural number
-		require
-			is_natural: is_natural
 		deferred
-		ensure
+		ensure then
 			definition: Result.value.as_integer_32 = value -- TODO: Make it more general.
 		end
 
@@ -282,11 +280,6 @@ feature -- Implementation
 		end
 
 feature -- Anchor
-
-	integer_anchor: INTEGER_NUMBER
-			-- Anchor for integer numbers
-		deferred
-		end
 
 	native_integer_anchor: INTEGER
 			-- Anchor for the native representation of the value of current integer number

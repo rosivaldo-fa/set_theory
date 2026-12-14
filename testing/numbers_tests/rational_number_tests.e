@@ -1,0 +1,782 @@
+﻿note
+	description: "Test suite for {RATIONAL_NUMBER}"
+	author: "Rosivaldo F Alves"
+	date: "$Date$"
+	revision: "$Revision$"
+	testing: "type/manual"
+
+deferred class
+	RATIONAL_NUMBER_TESTS
+
+inherit
+	ELEMENT_TESTS
+		rename
+			test_is_in as test_element_is_in,
+			test_is_not_in as test_element_is_not_in,
+			element_to_be_tested as rational_number_to_be_tested,
+			is_not_in_ok as element_is_not_in_ok
+		undefine
+			rational_number_to_be_tested
+		redefine
+			test_all
+		end
+
+feature -- Access
+
+	zero: like rational_number_to_be_tested
+			-- The rational number 0
+		deferred
+		ensure
+--			zero: Result.value = 0
+		end
+
+	one: like rational_number_to_be_tested
+			-- The rational number 1
+		deferred
+		ensure
+--			one: Result.value = 1
+		end
+
+feature -- Test routines (All)
+
+	test_all
+			-- Test every routine of {RATIONAL_NUMBER}.
+		note
+			testing: "covers/{RATIONAL_NUMBER}"
+		do
+			Precursor {ELEMENT_TESTS}
+			test_is_in
+			test_is_not_in
+			test_sign
+			test_zero
+			test_one
+			test_is_natural
+			test_equals
+			test_unequals
+			test_is_less
+			test_is_less_equal
+			test_is_greater
+			test_is_greater_equal
+			test_three_way_comparison
+			test_min
+			test_max
+			test_divisible
+			test_modulus
+			test_abs
+			test_plus
+			test_identity
+			test_minus
+			test_opposite
+			test_product
+			test_to_natural_number
+		end
+
+feature -- Test routines (Primitive)
+
+feature -- Test routines (Membership)
+
+	test_is_in
+			-- Test {RATIONAL_NUMBER}.is_in.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_in"
+		local
+			pq: like rational_number_to_be_tested
+			s: SET [RATIONAL_NUMBER]
+		do
+			pq := rational_number_to_be_tested
+			create {EFFECTIVE_SET [RATIONAL_NUMBER]} s
+			s := s.extended (pq, create {REFERENCE_EQUALITY [RATIONAL_NUMBER]})
+			assert ("pq ∈ s", pq ∈ s)
+
+			s := s / pq
+			assert ("not (pq ∈ s)", not (pq ∈ s))
+		end
+
+	test_is_not_in
+			-- Test {RATIONAL_NUMBER}.is_not_in.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_not_in"
+		local
+			pq: like rational_number_to_be_tested
+			s: SET [RATIONAL_NUMBER]
+		do
+			pq := rational_number_to_be_tested
+			create {EFFECTIVE_SET [RATIONAL_NUMBER]} s
+			assert ("pq ∉ s", pq ∉ s)
+			assert ("pq ∉ s ok", is_not_in_ok (pq, s))
+
+			s := s.extended (pq, create {REFERENCE_EQUALITY [RATIONAL_NUMBER]})
+			assert ("not (pq ∉ s)", not (pq ∉ s))
+			assert ("not (pq ∉ s) ok", is_not_in_ok (pq, s))
+		end
+
+feature -- Test routines (Access)
+
+	test_sign
+			-- Test {RATIONAL_NUMBER}.sign.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.sign"
+		local
+			pq: like rational_number_to_be_tested
+		do
+--			pq := rational_number_from_native (-5)
+--			assert ("negative", pq.sign ≍ - one)
+
+			pq := Zero
+--			assert ("unchanged zero", (- pq).sign ≍ zero)
+--			assert ("just zero", pq.sign ≍ zero)
+
+--			pq := rational_number_from_native (23)
+--			assert ("positive", pq.sign ≍ one)
+
+			assert ("sign", attached rational_number_to_be_tested.sign)
+		end
+
+	test_zero
+			-- Test {RATIONAL_NUMBER}.zero.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.zero"
+		do
+			assert ("zero", attached rational_number_to_be_tested.Zero)
+		end
+
+	test_one
+			-- Test {RATIONAL_NUMBER}.one.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.one"
+		do
+			assert ("one", attached rational_number_to_be_tested.One)
+		end
+
+feature -- Test routines (Quality)
+
+	test_is_natural
+			-- Test {RATIONAL_NUMBER}.is_natural.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_natural"
+		local
+			pq: like rational_number_to_be_tested
+		do
+--			pq := rational_number_from_native (-30)
+--			assert ("not pq.is_natural", not pq.is_natural)
+
+--			pq := rational_number_from_native (43)
+--			assert ("pq.is_natural", pq.is_natural)
+
+			pq := rational_number_to_be_tested
+			assert ("is_natural", pq.is_natural ⇒ True)
+		end
+
+feature -- Test routines (Comparison)
+
+	test_equals
+			-- Test {RATIONAL_NUMBER}.equals.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.equals"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_to_be_tested
+			assert ("same entity", pq ≍ pq)
+			assert ("same entity ok", equals_ok (pq, pq, pq))
+
+--			pq2 := rational_number_from_native (pq.value)
+--			assert ("same_rational_number", pq ≍ pq2)
+--			assert ("same_rational_number ok", equals_ok (pq, pq2, rational_number_from_native (pq2.value)))
+
+			pq2 := pq + one
+			assert ("not (pq ≍ pq2)", not (pq ≍ pq2))
+--			assert ("not (pq ≍ pq2) ok", equals_ok (pq, pq2, rational_number_from_native (3)))
+		end
+
+	test_unequals
+			-- Test {RATIONAL_NUMBER}.unequals.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.unequals"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_to_be_tested
+			assert ("same entity", not (pq ≭ pq))
+			assert ("same entity ok", unequals_ok (pq, pq))
+
+--			pq2 := rational_number_from_native (pq.value)
+			assert ("same_rational_number", not (pq ≭ pq))
+--			assert ("same_rational_number ok", unequals_ok (pq, pq2))
+
+			pq2 := pq + one
+			assert ("pq ≭ pq2", pq ≭ pq2)
+			assert ("pq ≭ pq2 ok", unequals_ok (pq, pq2))
+		end
+
+	test_is_less
+			-- Test {RATIONAL_NUMBER}.is_less.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_less"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_to_be_tested
+			pq2 := pq + one
+--			if pq.value ≥ pq2.value then -- An overflow may cause this comparison to succeed
+--				pq := pq - one
+--				pq2 := pq + one
+--			end
+			assert ("pq < pq2", pq < pq2)
+--			assert ("pq < pq2 ok", is_less_ok (pq, pq2, rational_number_from_native (3)))
+
+--			pq2 := rational_number_from_native (pq.value)
+			assert ("not (pq < pq2)", not (pq < pq2))
+--			assert ("not (pq < pq2) ok", is_less_ok (pq, pq2, rational_number_from_native (3)))
+
+			pq2 := pq - one
+--			if pq.value < pq2.value then -- An overflow may cause this comparison to succeed
+--				pq := pq + one
+--				pq2 := pq - one
+--			end
+			assert ("again: not (pq < pq2)", not (pq < pq2))
+--			assert ("again: not (pq < pq2) ok", is_less_ok (pq, pq2, rational_number_from_native (3)))
+		end
+
+	test_is_less_equal
+			-- Test {RATIONAL_NUMBER}.is_less_equal.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_less_equal"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_to_be_tested
+--			pq2 := rational_number_from_native (pq.value)
+--			assert ("equal: pq ≤ pq2", pq ≤ pq2)
+--			assert ("equal: pq ≤ pq2 ok", is_less_equal_ok (pq, pq2, rational_number_from_native (3)))
+
+			pq2 := pq + one
+--			if pq2.value ≤ pq.value then -- An overflow may cause this comparison to succeed
+--				pq := pq - one
+--				pq2 := pq + one
+--			end
+			assert ("less: pq ≤ pq2", pq ≤ pq2)
+--			assert ("less: pq ≤ pq2 ok", is_less_equal_ok (pq, pq2, rational_number_from_native (3)))
+
+			pq2 := pq - one
+--			if pq2.value ≥ pq.value then -- An overflow may cause this comparison to succeed
+--				pq := pq + one
+--				pq2 := pq - one
+--			end
+			assert ("not (pq ≤ pq2)", not (pq ≤ pq2))
+--			assert ("not (pq ≤ pq2) ok", is_less_equal_ok (pq, pq2, rational_number_from_native (3)))
+		end
+
+	test_is_greater
+			-- Test {RATIONAL_NUMBER}.is_greater.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_greater"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_to_be_tested
+			pq2 := pq - one
+--			if pq.value ≤ pq2.value then -- An overflow may cause this comparison to succeed
+--				pq := pq + one
+--				pq2 := pq - one
+--			end
+			assert ("pq > pq2", pq > pq2)
+--			assert ("pq > pq2 ok", is_greater_ok (pq, pq2, rational_number_from_native (3)))
+
+--			pq2 := rational_number_from_native (pq.value)
+			assert ("equal: not (pq > pq2)", not (pq > pq2))
+--			assert ("equal: not (pq > pq2) ok", is_greater_ok (pq, pq2, rational_number_from_native (3)))
+
+			pq2 := pq + one
+--			if pq.value ≥ pq2.value then -- An overflow may cause this comparison to succeed
+--				pq := pq - one
+--				pq2 := pq + one
+--			end
+			assert ("less: not (pq > pq2)", not (pq > pq2))
+--			assert ("again: not (pq > pq2) ok", is_greater_ok (pq, pq2, rational_number_from_native (3)))
+		end
+
+	test_is_greater_equal
+			-- Test {RATIONAL_NUMBER}.is_greater_equal.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_greater_equal"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_to_be_tested
+--			pq2 := rational_number_from_native (pq.value)
+--			assert ("equal: pq ≥ pq2", pq ≥ pq2)
+--			assert ("equal: pq ≥ pq2 ok", is_greater_equal_ok (pq, pq2, rational_number_from_native (3)))
+
+			pq2 := pq - one
+--			if pq2.value ≥ pq.value then -- An overflow may cause this comparison to succeed
+--				pq := pq + one
+--				pq2 := pq - one
+--			end
+			assert ("greater: pq ≥ pq2", pq ≥ pq2)
+--			assert ("greater: pq ≥ pq2 ok", is_greater_equal_ok (pq, pq2, rational_number_from_native (3)))
+
+			pq2 := pq + one
+--			if pq2.value ≤ pq.value then -- An overflow may cause this comparison to succeed
+--				pq := pq - one
+--				pq2 := pq + one
+--			end
+			assert ("not (pq ≥ pq2)", not (pq ≥ pq2))
+--			assert ("not (pq ≥ pq2) ok", is_greater_equal_ok (pq, pq2, rational_number_from_native (3)))
+		end
+
+	test_three_way_comparison
+			-- Test {RATIONAL_NUMBER}.three_way_comparison.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.three_way_comparison"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_to_be_tested
+			pq2 := pq + one
+			if pq2 ≤ pq then -- An overflow may cause this comparison to succeed
+				pq := pq - one
+				pq2 := pq + one
+			end
+--			assert ("negative", pq ⋚ pq2 ≍ - One)
+
+--			assert ("same_entity", pq ⋚ pq ≍ Zero)
+--			pq2 := rational_number_from_native (pq.value)
+--			assert ("same_rational_number", pq ⋚ pq2 ≍ Zero)
+
+			pq2 := pq - one
+			if pq2 ≥ pq then -- An overflow may cause this comparison to succeed
+				pq := pq + one
+				pq2 := pq - one
+			end
+--			assert ("positive", pq ⋚ pq2 ≍ One)
+
+			pq := rational_number_to_be_tested
+--			pq2 := rational_number_from_native (-17)
+			assert ("three_way_comparison", attached (pq ⋚ pq2))
+		end
+
+	test_min
+			-- Test {RATIONAL_NUMBER}.min.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.min"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_to_be_tested
+--			pq2 := rational_number_from_native (pq.value)
+--			assert ("pq ≍ pq2", (pq ∧ pq2) ≍ pq)
+--			assert ("pq ≍ pq2 ok", min_ok (pq, pq2, rational_number_from_native (3)))
+
+			pq2 := pq + one
+			if pq2 ≤ pq then -- An overflow may cause this comparison to succeed
+				pq := pq - one
+				pq2 := pq + one
+			end
+			assert ("pq < pq2", (pq ∧ pq2) ≍ pq)
+--			assert ("pq < pq2 ok", min_ok (pq, pq2, rational_number_from_native (3)))
+
+			pq2 := pq - one
+			if pq2 ≥ pq then -- An overflow may cause this comparison to succeed
+				pq := pq + one
+				pq2 := pq - one
+			end
+			assert ("pq > pq2", (pq ∧ pq2) ≍ pq2)
+--			assert ("pq > pq2) ok", min_ok (pq, pq2, rational_number_from_native (3)))
+		end
+
+	test_max
+			-- Test {RATIONAL_NUMBER}.max.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.max"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_to_be_tested
+--			pq2 := rational_number_from_native (pq.value)
+--			assert ("pq ≍ pq2", (pq ∨ pq2) ≍ pq)
+--			assert ("pq ≍ pq2 ok", max_ok (pq, pq2, rational_number_from_native (3)))
+
+			pq2 := pq - one
+--			if pq2.value ≥ pq.value then -- An overflow may cause this comparison to succeed
+--				pq := pq + one
+--				pq2 := pq - one
+--			end
+			assert ("pq > pq2", (pq ∨ pq2) ≍ pq)
+--			assert ("pq > pq2 ok", max_ok (pq, pq2, rational_number_from_native (3)))
+
+			pq2 := pq + one
+--			if pq2.value ≤ pq.value then -- An overflow may cause this comparison to succeed
+--				pq := pq - one
+--				pq2 := pq + one
+--			end
+			assert ("pq < pq2", (pq ∨ pq2) ≍ pq2)
+--			assert ("pq < pq2) ok", max_ok (pq, pq2, rational_number_from_native (3)))
+		end
+
+feature -- Test routines (Relationship)
+
+	test_divisible
+			-- Test {RATIONAL_NUMBER}.divisible.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.divisible"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_to_be_tested
+--			pq2 := rational_number_from_native (5)
+--			assert ("pq.divisible (pq2)", pq.divisible (pq2))
+
+--			pq2 := pq2.zero
+--			assert ("not pq.divisible (pq2)", not pq.divisible (pq2))
+		end
+
+feature -- Test routines (Operation)
+
+	test_modulus
+			-- Test {RATIONAL_NUMBER}.modulus.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.modulus"
+		local
+			pq: like rational_number_to_be_tested
+		do
+			pq := rational_number_to_be_tested
+			assert ("modulus", attached pq.modulus)
+			assert ("modulus_ok", modulus_ok (pq))
+		end
+
+	test_abs
+			-- Test {RATIONAL_NUMBER}.abs.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.abs"
+		local
+			pq: like rational_number_to_be_tested
+		do
+			pq := rational_number_to_be_tested
+			assert ("abs", attached pq.abs)
+			assert ("abs_ok", abs_ok (pq))
+		end
+
+	test_plus
+			-- Test {RATIONAL_NUMBER}.plus.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.plus"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_to_be_tested
+--			pq2 := rational_number_from_native (1)
+--			assert ("plus", attached (pq + pq2))
+--			assert ("plus_ok", plus_ok (pq, pq2, rational_number_from_native (3)))
+		end
+
+	test_identity
+			-- Test {RATIONAL_NUMBER}.identity.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.identity"
+		local
+			pq: like rational_number_to_be_tested
+		do
+			pq := rational_number_to_be_tested
+			assert ("identity", attached (+ pq))
+			assert ("identity_ok", identity_ok (pq))
+		end
+
+	test_minus
+			-- Test {RATIONAL_NUMBER}.minus.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.minus"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_to_be_tested
+			pq2 := pq - one
+--			if pq2.value > pq.value then -- An overflow may cause this comparison to succeed
+--				pq := pq + one
+--				pq2 := pq - one
+--			end
+			check
+				small_enough: pq2 ≤ pq -- pq2 = pq - 1
+			end
+			assert ("minus", attached (pq - pq2))
+--			assert ("minus ok", minus_ok (pq, pq2, rational_number_from_native (3)))
+		end
+
+	test_opposite
+			-- Test {RATIONAL_NUMBER}.opposite.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.opposite"
+		local
+			pq: like rational_number_to_be_tested
+		do
+			pq := rational_number_to_be_tested
+			assert ("opposite", attached (- pq))
+			assert ("opposite_ok", opposite_ok (pq))
+		end
+
+	test_product
+			-- Test {RATIONAL_NUMBER}.product.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.product"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_to_be_tested
+--			pq2 := rational_number_from_native (2)
+--			assert ("product", attached (pq ⋅ pq2))
+--			assert ("product ok", product_ok (pq, pq2, rational_number_from_native (2)))
+		end
+
+feature -- Test routines (Conversion)
+
+	test_to_natural_number
+			-- Test {RATIONAL_NUMBER}.to_natural_number.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.to_natural_number"
+		local
+			pq: like rational_number_to_be_tested
+		do
+--			pq := rational_number_from_native (43)
+--			assert ("pq.is_natural", pq.is_natural)
+--			assert ("pq.to_natural_number", attached pq.to_natural_number)
+
+			pq := rational_number_to_be_tested
+			assert ("to_natural_number", pq.is_natural ⇒ attached pq.to_natural_number)
+		end
+
+feature -- Properties (Membership)
+
+	is_not_in_ok (pq: RATIONAL_NUMBER; s: SET [RATIONAL_NUMBER]): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.is_not_in?
+		do
+			check
+				another_definition: pq ∉ s = s ∌ pq
+			then
+				Result := True
+			end
+		end
+
+feature -- Properties (Comparison)
+
+	equals_ok (pq, pq2, pq3: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.equals?
+		do
+			check
+				reflexive: pq ≍ pq
+				symmetric: pq ≍ pq2 ⇒ pq2 ≍ pq
+				transitive: pq ≍ pq2 and pq2 ≍ pq3 ⇒ pq ≍ pq3
+				euclidian: pq ≍ pq2 and pq ≍ pq3 ⇒ pq2 ≍ pq3
+			then
+				Result := True
+			end
+		end
+
+	unequals_ok (pq, pq2: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.unequals?
+		do
+			check
+--				alternate_definition: pq ≭ pq2 = (pq.value /= pq2.value)
+				irreflexive: not (pq ≭ pq)
+			then
+				Result := True
+			end
+		end
+
+	is_less_ok (pq, pq2, pq3: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.is_less?
+		do
+			check
+				irreflexive: not (pq < pq)
+				asymmetric: pq < pq2 ⇒ not (pq2 < pq)
+				transitive: pq < pq2 and pq2 < pq3 ⇒ pq < pq3
+			then
+				Result := True
+			end
+		end
+
+	is_less_equal_ok (pq, pq2, pq3: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.is_less_equal?
+		do
+			check
+--				alternate_definition: pq ≤ pq2 = (pq.value ≤ pq2.value)
+				reflexive: pq ≤ pq
+				transitive: pq ≤ pq2 and pq2 ≤ pq3 ⇒ pq ≤ pq3
+				antisymmetric: pq ≤ pq2 and pq2 ≤ pq ⇒ pq ≍ pq2
+			then
+				Result := True
+			end
+		end
+
+	is_greater_ok (pq, pq2, pq3: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.is_greater?
+		do
+			check
+--				alternate_definition: pq > pq2 = (pq.value > pq2.value)
+				yet_another_definition: pq > pq2 = not (pq ≤ pq2)
+				irreflexive: not (pq > pq)
+				asymmetric: pq > pq2 ⇒ not (pq2 > pq)
+				transitive: pq > pq2 and pq2 > pq3 ⇒ pq > pq3
+			then
+				Result := True
+			end
+		end
+
+	is_greater_equal_ok (pq, pq2, pq3: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.is_greater_equal?
+		do
+			check
+--				alternate_definition: pq ≥ pq2 = (pq.value ≥ pq2.value)
+				yet_another_definition: pq ≥ pq2 = not (pq < pq2)
+				reflexive: pq ≥ pq
+				transitive: pq ≥ pq2 and pq2 ≥ pq3 ⇒ pq ≥ pq3
+				antisymmetric: pq ≥ pq2 and pq2 ≥ pq ⇒ pq ≍ pq2
+			then
+				Result := True
+			end
+		end
+
+	min_ok (pq, pq2, pq3: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.min?
+		do
+			check
+				idempotent: (pq ∧ pq) ≍ pq
+				commutative: (pq ∧ pq2) ≍ (pq2 ∧ pq)
+				associative: ((pq ∧ pq2) ∧ pq3) ≍ (pq ∧ (pq2 ∧ pq3))
+			then
+				Result := True
+			end
+		end
+
+	max_ok (pq, pq2, pq3: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.max?
+		do
+			check
+				idempotent: (pq ∨ pq) ≍ pq
+				commutative: (pq ∨ pq2) ≍ (pq2 ∨ pq)
+				associative: ((pq ∨ pq2) ∨ pq3) ≍ (pq ∨ (pq2 ∨ pq3))
+			then
+				Result := True
+			end
+		end
+
+feature -- Properties (Operation)
+
+	modulus_ok (pq: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.modulus?
+		do
+			check
+				when_negative: pq < zero implies pq.modulus ≍ - pq
+				when_non_negative: pq ≥ zero implies pq.modulus ≍ pq
+			then
+				Result := True
+			end
+		end
+
+	abs_ok (pq: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.abs?
+		do
+			check
+				when_negative: pq < zero implies pq.abs ≍ - pq
+				when_non_negative: pq ≥ zero implies pq.abs ≍ pq
+			then
+				Result := True
+			end
+		end
+
+	plus_ok (pq, pq2, pq3: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.plus?
+		do
+			check
+				neutral_left_term: (zero + pq) ≍ pq
+				neutral_right_term: (pq + zero) ≍ pq
+				commutative: (pq + pq2) ≍ (pq2 + pq)
+				associative: ((pq + pq2) + pq3) ≍ (pq + (pq2 + pq3))
+			then
+				Result := True
+			end
+		end
+
+	identity_ok (pq: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.identity?
+		do
+			check
+				stable: + + pq ≍ pq
+				as_left_term: + pq ≍ (pq + zero)
+				as_right_term: + pq ≍ (zero + pq)
+			then
+				Result := True
+			end
+		end
+
+	minus_ok (pq, pq2, pq3: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.minus?
+		do
+			check
+				zero_small_enough: zero ≤ pq -- By definition.
+				neutral_subtrahend: (pq - zero) ≍ pq
+				oppositely_homomorphic: pq2 ≤ pq and pq3 ≤ pq ⇒ (pq3 ≤ pq2 ⇒ (pq - pq3) ≥ (pq - pq2))
+				oppositely_isomorphic: pq2 ≤ pq and pq3 ≤ pq ⇒ (pq3 < pq2 ⇒ pq - pq3 > pq - pq2)
+			then
+				Result := True
+			end
+		end
+
+	opposite_ok (pq: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.opposite?
+		do
+			check
+				opposite_left_term: ((- pq) + pq) ≍ zero
+				opposite_right_term: (pq + (- pq)) ≍ zero
+				as_subtrahend: - pq ≍ (zero - pq)
+				as_left_factor: - pq ≍ (pq ⋅ (- one))
+				as_right_factor: - pq ≍ ((- one) ⋅ pq)
+				divisible: pq.divisible (- one) -- (- one).is_invertible
+--				as_quotient: - pq ≍ (pq // (- one))
+			then
+				Result := True
+			end
+		end
+
+	product_ok (pq, pq2, pq3: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.product?
+		do
+			check
+				neutral_left_factor: one ⋅ pq ≍ pq
+				neutral_right_factor: pq ⋅ one ≍ pq
+				absorbing_left_factor: zero ⋅ pq ≍ zero
+				absorbing_right_factor: pq ⋅ zero ≍ zero
+				commutative: (pq ⋅ pq2) ≍ (pq2 ⋅ pq)
+				associative: ((pq ⋅ pq2) ⋅ pq3) ≍ (pq ⋅ (pq2 ⋅ pq3))
+			then
+				Result := True
+			end
+		end
+
+feature {NONE} -- Factory (element to be tested)
+
+	rational_number_to_be_tested: RATIONAL_NUMBER
+			-- Rational number meant to be under tests
+		deferred
+		end
+
+note
+	copyright: "Copyright (c) 2012-2026, Rosivaldo F Alves"
+	license: "[
+		Eiffel Forum License v2
+		(see https://www.eiffel.com/licensing/forum.txt)
+		]"
+	source: "https://github.com/rosivaldo-fa/set_theory"
+end

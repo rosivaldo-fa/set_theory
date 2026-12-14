@@ -1,0 +1,267 @@
+﻿note
+	description: "[
+					Real number in the form p/q, where p and q are integer numbers and q /= 0.
+
+					This specification does not try to offer a high-grade numeric class. Its intent is just to introduce examples of how several numeric types
+					and sets may receive a set-theoretic treatment.
+
+					Notice that this specification also does not impose a canonical representation, e.g. gcd (p, q) = 1 or q > 0. Hence the implementation is
+					free to impose, or not, such restrictions or whatever more is deemed necessary.
+
+					I'm glad to thank the guys at Boost.org, whose Rational library (https://www.boost.org/doc/libs/1_77_0/libs/rational/) provided me with
+					great insights about rational number comparison.
+		]"
+	author: "Rosivaldo F Alves"
+	date: "$Date$"
+	revision: "$Revision$"
+
+deferred class
+	RATIONAL_NUMBER
+
+inherit
+	ELEMENT
+		rename
+			is_in as element_is_in,
+			is_not_in as element_is_not_in
+		end
+
+feature -- Primitive
+
+feature -- Membership
+
+	is_in alias "∈" (s: SET [RATIONAL_NUMBER]): BOOLEAN
+			-- Does `s` have current rational number?
+		do
+			Result := s ∋ Current
+		ensure
+			definition: Result = s ∋ Current
+		end
+
+	is_not_in alias "∉" (s: SET [RATIONAL_NUMBER]): BOOLEAN
+			-- Is not current rational number in `s'?
+		do
+			Result := not (Current ∈ s)
+		ensure
+			definition: Result = not (Current ∈ s)
+		end
+
+feature -- Access
+
+	sign: like integer_anchor
+			-- Sign of current rational number as a rational value (0, -1 or 1)
+		do
+			Result := Current ⋚ zero
+		ensure
+			three_way: Result ≍ (Current ⋚ zero)
+		end
+
+	zero: like rational_anchor
+			-- The rational number 0
+		deferred
+		ensure
+--			zero: Result.value = 0
+		end
+
+	one: like rational_anchor
+			-- The rational number 1
+		deferred
+		ensure
+--			one: Result.value = 1
+		end
+
+feature -- Quality
+
+	is_natural: BOOLEAN
+			-- Does current rational number represent a natural number?
+		do
+			Result := zero ≤ Current
+		ensure
+			definition: Result = (zero ≤ Current)
+		end
+
+feature -- Comparison
+
+	equals alias "≍" (pq: RATIONAL_NUMBER): BOOLEAN
+			-- Do current rational number and `pq' have the same numeric value?
+		do
+--			Result := value = pq.value
+		ensure
+--			definition: Result = (value = pq.value)
+		end
+
+	unequals alias "≭" (pq: RATIONAL_NUMBER): BOOLEAN
+			-- Does not current rational number equal `pq'?
+		do
+			Result := not (Current ≍ pq)
+		ensure
+			definition: Result = not (Current ≍ pq)
+		end
+
+	is_less alias "<" (pq: RATIONAL_NUMBER): BOOLEAN
+			-- Is current rational number less than `pq'?
+		do
+--			Result := value < pq.value
+		ensure
+--			definition: Result = (value < pq.value)
+		end
+
+	is_less_equal alias "<=" alias "≤" alias "⩽" alias "≦" (pq: RATIONAL_NUMBER): BOOLEAN
+			-- Is current rational number less than or equal to `pq'?
+		do
+			Result := Current < pq or Current ≍ pq
+		ensure
+			definition: Result = (Current < pq or Current ≍ pq)
+		end
+
+	is_greater alias ">" (pq: RATIONAL_NUMBER): BOOLEAN
+			-- Is current rational number greater than `pq'?
+		do
+			Result := pq < Current
+		ensure
+			definition: Result = (pq < Current)
+		end
+
+	is_greater_equal alias ">=" alias "≥" alias "⩾" alias "≧" (pq: RATIONAL_NUMBER): BOOLEAN
+			-- Is current rational number greater than or equal to `pq'?
+		do
+			Result := pq ≤ Current
+		ensure
+			definition: Result = (pq ≤ Current)
+		end
+
+	three_way_comparison alias "⋚" (pq: RATIONAL_NUMBER): like integer_anchor
+			-- If current rational number equal to `pq', 0; if smaller, -1; if greater, 1.
+		deferred
+		ensure
+			equal_zero: (zero ≍ Result) = (Current ≍ pq)
+			smaller_negative: (- one ≍ Result) = (Current < pq)
+			greater_positive: (one ≍ Result) = (Current > pq)
+		end
+
+	min alias "∧" (pq: RATIONAL_NUMBER): like rational_anchor
+			-- The smaller of current rational number and `pq'
+		do
+			if Current ≤ pq then
+				Result := Current
+			else
+				Result := pq
+			end
+		ensure
+			current_if_not_greater: Current ≤ pq ⇒ Result ≍ Current
+			other_if_greater: Current > pq ⇒ Result ≍ pq
+		end
+
+	max alias "∨" (pq: RATIONAL_NUMBER): like rational_anchor
+			-- The greater of current rational number and `pq'
+		do
+			if Current ≥ pq then
+				Result := Current
+			else
+				Result := pq
+			end
+		ensure
+			current_if_not_smaller: Current ≥ pq ⇒ Result ≍ Current
+			other_if_smaller: Current < pq ⇒ Result ≍ pq
+		end
+
+feature -- Relationship
+
+	divisible (pq: RATIONAL_NUMBER): BOOLEAN
+			-- May current rational number be divided by `pq`?
+		do
+--			Result := value.divisible (pq.value) -- TODO: Segmentation violation!
+--			Result := pq.value /= 0
+		ensure
+--			definition: Result = value.divisible (pq.value) -- TODO: Segmentation violation!
+--			definition: Result = (pq.value /= 0)
+		end
+
+feature -- Operation
+
+	modulus,
+	abs: like rational_anchor
+			-- Absolute value of current rational
+			--| Notice that this feature is not inherited. {REAL_NUMBER}.abs always yields a non-negative number (or a NaN). If `Current' is represented
+			--| by a two's-complement rational and and its value is the minimum possible value in such a representation, `abs' may yield an unexpected
+			--| value, most possibly the same (still negative) value.
+		deferred
+		ensure
+--			definition: Result.value = adjusted_value (value.abs)
+		end
+
+	plus alias "+" (pq: RATIONAL_NUMBER): like rational_anchor
+			-- Sum of current rational number with `pq`
+		deferred
+		ensure
+--			definition: Result.value = adjusted_value (value + pq.value)
+		end
+
+	identity alias "+": like Current
+			-- Unary plus; current rational number itself.
+		do
+			Result := Current
+		ensure then
+			definition: Result ≍ Current
+		end
+
+	minus alias "-" alias "−" (pq: RATIONAL_NUMBER): like rational_anchor
+			-- Result of subtracting `pq` from current rational number
+		deferred
+		ensure
+--			definition: Result.value = adjusted_value (value - pq.value)
+		end
+
+	opposite alias "-" alias "−": like rational_anchor
+			-- Opposite value of current rational number relative to `+' operation, pq.e. `Current' + (- `Current') = 0.
+			--| Notice that this feature is not inherited. If `Current' is represented by a two's-complement rational and and its value is the minimum possible
+			--| value in such a representation, `opposite' may yield an unexpected value, most possibly the same (still negative) value, departing from
+			--| `real_opposite' result.
+		deferred
+		ensure
+--			definition: Result.value = adjusted_value (- value)
+		end
+
+	product alias "*" alias "×" alias "⋅" (pq: RATIONAL_NUMBER): like rational_anchor
+			-- Current rational number multiplied by `pq`
+		deferred
+		ensure
+--			definition: Result.value = adjusted_value (value * pq.value)
+		end
+
+feature -- Conversion
+
+	to_natural_number: like natural_anchor
+			-- Current rational number converted to a natural number
+		require
+			is_natural: is_natural
+		deferred
+		ensure
+--			definition: Result.value.as_rational_32 = value -- TODO: Make it more general.
+		end
+
+feature -- Anchor
+
+	rational_anchor: RATIONAL_NUMBER
+			-- Anchor for rational numbers
+		deferred
+		end
+
+	integer_anchor: INTEGER_NUMBER
+			-- Anchor for integer numbers
+		deferred
+		end
+
+	natural_anchor: NATURAL_NUMBER
+			-- Anchor for natural numbers
+		deferred
+		end
+
+note
+	copyright: "Copyright (c) 2012-2026, Rosivaldo F Alves"
+	license: "[
+		Eiffel Forum License v2
+		(see https://www.eiffel.com/licensing/forum.txt)
+		]"
+	source: "https://github.com/rosivaldo-fa/set_theory"
+
+end

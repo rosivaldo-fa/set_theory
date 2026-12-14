@@ -201,16 +201,16 @@ feature -- Test routines (Output)
 		note
 			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.out"
 		local
-			n: like Integer_number_to_be_tested
+			i: like Integer_number_to_be_tested
 		do
-			n := 0
-			assert ("0", n.debug_output ~ "0")
+			i := 0
+			assert ("0", i.debug_output ~ "0")
 
-			n := 1
-			assert ("0", n.debug_output ~ "1")
+			i := 1
+			assert ("0", i.debug_output ~ "1")
 
-			n := 35
-			assert ("0", n.debug_output ~ "35")
+			i := 35
+			assert ("0", i.debug_output ~ "35")
 		end
 
 feature -- Test routines (Status report)
@@ -220,16 +220,16 @@ feature -- Test routines (Status report)
 		note
 			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.debug_output"
 		local
-			n: like Integer_number_to_be_tested
+			i: like Integer_number_to_be_tested
 		do
-			n := 0
-			assert ("0", n.debug_output ~ "0")
+			i := 0
+			assert ("0", i.debug_output ~ "0")
 
-			n := 1
-			assert ("0", n.debug_output ~ "1")
+			i := 1
+			assert ("0", i.debug_output ~ "1")
 
-			n := 35
-			assert ("0", n.debug_output ~ "35")
+			i := 35
+			assert ("0", i.debug_output ~ "35")
 		end
 
 feature -- Test routines (Comparison)

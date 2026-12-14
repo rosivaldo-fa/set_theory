@@ -1,0 +1,422 @@
+﻿note
+	description: "Test suite for {EFFECTIVE_RATIONAL_NUMBER}"
+	author: "Rosivaldo F Alves"
+	date: "$Date$"
+	revision: "$Revision$"
+	testing: "type/manual"
+
+class
+	EFFECTIVE_RATIONAL_NUMBER_TESTS
+
+inherit
+	RATIONAL_NUMBER_TESTS
+		redefine
+			test_all,
+			test_is_in,
+			test_is_not_in,
+			test_sign,
+			test_zero,
+			test_one,
+			test_is_natural,
+			test_equals,
+			test_unequals,
+			test_is_less,
+			test_is_less_equal,
+			test_is_greater,
+			test_is_greater_equal,
+			test_three_way_comparison,
+			test_min,
+			test_max,
+			test_divisible,
+			test_modulus,
+			test_abs,
+			test_plus,
+			test_identity,
+			test_minus,
+			test_opposite,
+			test_product,
+			test_to_natural_number
+		end
+
+feature -- Access
+
+	zero: EFFECTIVE_RATIONAL_NUMBER
+			-- <Precursor>
+		once
+		ensure then
+			class
+		end
+
+	one: EFFECTIVE_RATIONAL_NUMBER
+			-- <Precursor>
+		once
+--			Result := 1
+		ensure then
+			class
+		end
+
+feature -- Test routines (All)
+
+	test_all
+			-- Test every routine of {EFFECTIVE_RATIONAL_NUMBER}.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+			test_default_create
+			test_make
+			test_make_from_reference
+			test_min_value
+			test_max_value
+			test_out
+			test_debug_output
+		end
+
+feature -- Test routines (Initialization)
+
+	test_default_create
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.default_create.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.default_create"
+		do
+			assert ("default_create", attached (create {like rational_number_to_be_tested}))
+		end
+
+	test_make
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.make.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.make"
+		do
+--			assert ("make", attached (create {like rational_number_to_be_tested}.make (1)))
+--			assert ("rational_number_from_native", attached rational_number_from_native (1))
+		end
+
+	test_make_from_reference
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.make_from_reference.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.make_from_reference"
+		do
+--			assert ("make_from_reference", attached (create {like rational_number_to_be_tested}.make_from_reference (create {EFFECTIVE_RATIONAL_NUMBER}.make (1))))
+--			assert ("rational_number_from_reference", attached rational_number_from_reference (create {EFFECTIVE_RATIONAL_NUMBER}.make (1)))
+		end
+
+feature -- Test routines (Primitive)
+
+feature -- Test routines (Membership)
+
+	test_is_in
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.is_in.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_in"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.is_in"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_is_not_in
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.is_not_in.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_not_in"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.is_not_in"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+feature -- Test routines (Access)
+
+	test_sign
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.sign.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.sign"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.sign"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_zero
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.zero.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.zero"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_one
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.one.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.one"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_min_value
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.min_value.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.min_value"
+		do
+			assert ("min_value", attached rational_number_to_be_tested.min_value)
+			assert ("class min_value", attached {EFFECTIVE_RATIONAL_NUMBER}.min_value)
+		end
+
+	test_max_value
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.max_value.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.max_value"
+		do
+			assert ("max_value", attached rational_number_to_be_tested.Max_value)
+			assert ("class max_value", attached {EFFECTIVE_RATIONAL_NUMBER}.Max_value)
+		end
+
+feature -- Test routines (Quality)
+
+	test_is_natural
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.is_natural.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_natural"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.is_natural"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+feature -- Test routines (Output)
+
+	test_out
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.out.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.out"
+		local
+			pq: like Rational_number_to_be_tested
+		do
+--			pq := 0
+--			assert ("0", pq.debug_output ~ "0")
+
+--			pq := 1
+--			assert ("0", pq.debug_output ~ "1")
+
+--			pq := 35
+--			assert ("0", pq.debug_output ~ "35")
+		end
+
+feature -- Test routines (Status report)
+
+	test_debug_output
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.debug_output.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.debug_output"
+		local
+--			pq: like Rational_number_to_be_tested
+		do
+--			pq := 0
+--			assert ("0", pq.debug_output ~ "0")
+
+--			pq := 1
+--			assert ("0", pq.debug_output ~ "1")
+
+--			pq := 35
+--			assert ("0", pq.debug_output ~ "35")
+		end
+
+feature -- Test routines (Comparison)
+
+	test_equals
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.equals.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.equals"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.equals"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_unequals
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.unequals.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.unequals"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.unequals"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_is_less
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.is_less.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_less"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.is_less"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_is_less_equal
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.is_less_equal.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_less_equal"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.is_less_equal"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_is_greater
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.is_greater.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_greater"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.is_greater"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_is_greater_equal
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.is_greater_equal.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_greater_equal"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.is_greater_equal"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_three_way_comparison
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.three_way_comparison.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.three_way_comparison"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.three_way_comparison"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_min
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.min.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.min"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_max
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.max.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.max"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+feature -- Test routines (Relationship)
+
+	test_divisible
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.divisible.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.divisible"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.divisible"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+feature -- Test routines (Operation)
+
+	test_modulus
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.modulus.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.modulus"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_abs
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.abs.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.abs"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_plus
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.plus.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.plus"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_identity
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.identity.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.identity"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.identity"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_minus
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.minus.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.minus"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_opposite
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.opposite.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.opposite"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_product
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.product.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.product"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+feature -- Test routines (Conversion)
+
+	test_to_natural_number
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.to_natural_number.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.to_natural_number"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+feature -- Factory (element to be tested)
+
+	rational_number_to_be_tested: EFFECTIVE_RATIONAL_NUMBER
+			-- Rational number meant to be under tests
+		once
+			create Result
+		ensure then
+			class
+		end
+
+feature -- Conversion
+
+	rational_number_from_reference (i: RATIONAL_NUMBER): like rational_number_to_be_tested
+			-- `i' converted to a rational number like `rational_number_to_be_tested'
+		do
+			Result := i
+		ensure
+			class
+			same_rational_number: Result ≍ i
+		end
+
+note
+	copyright: "Copyright (c) 2012-2026, Rosivaldo F Alves"
+	license: "[
+		Eiffel Forum License v2
+		(see https://www.eiffel.com/licensing/forum.txt)
+		]"
+	source: "https://github.com/rosivaldo-fa/set_theory"
+
+end

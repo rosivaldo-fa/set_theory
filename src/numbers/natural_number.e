@@ -24,10 +24,13 @@ inherit
 			max as integer_max,
 			divisible as integer_divisible,
 			divides as integer_divides,
+			rational_modulus as identity alias "+",
 			modulus as identity alias "+",
+			rational_abs as identity alias "+",
 			abs as identity alias "+",
 			plus as integer_plus,
 			minus as integer_minus,
+			rational_opposite as opposite alias "-" alias "−",
 			product as integer_product,
 			integer_quotient as integer_quotient,
 			integer_remainder as integer_remainder,
@@ -217,6 +220,11 @@ feature -- Operation
 		deferred
 		ensure
 			definition: Result.value = adjusted_value (value - n.value)
+		end
+
+	opposite alias "-" alias "−": like integer_anchor
+			-- <Precursor>
+		deferred
 		end
 
 	product alias "*" alias "×" alias "⋅" (n: NATURAL_NUMBER): like natural_anchor

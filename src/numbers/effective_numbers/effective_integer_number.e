@@ -12,6 +12,8 @@ inherit
 		redefine
 			default_create,
 			out,
+			rational_min,
+			rational_max,
 			min,
 			max
 		end
@@ -125,6 +127,36 @@ feature -- Status report
 
 feature -- Comparison
 
+	rational_min (pq: RATIONAL_NUMBER): like rational_anchor
+			-- <Precursor>
+		do
+			if pq ≥ Current then
+			else
+				Result := pq
+			end
+		end
+
+	rational_max (pq: RATIONAL_NUMBER): like rational_anchor
+			-- <Precursor>
+		do
+			if pq ≤ Current then
+			else
+				Result := pq
+			end
+		end
+
+	rational_three_way_comparison (pq: RATIONAL_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			if pq > Current then
+				Result := - one
+			elseif pq < Current then
+				Result := one
+			else
+				Result := zero
+			end
+		end
+
 	min alias "∧" (n: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>
 		do
@@ -138,6 +170,32 @@ feature -- Comparison
 		end
 
 feature -- Operation
+
+	rational_modulus,
+	rational_abs: like rational_anchor
+			-- <Precursor>
+		do
+		end
+
+	rational_plus (pq: RATIONAL_NUMBER): like rational_anchor
+			-- <Precursor>
+		do
+		end
+
+	rational_minus (pq: RATIONAL_NUMBER): like rational_anchor
+			-- <Precursor>
+		do
+		end
+
+	rational_opposite: like rational_anchor
+			-- <Precursor>
+		do
+		end
+
+	rational_product (pq: RATIONAL_NUMBER): like rational_anchor
+			-- <Precursor>
+		do
+		end
 
 	modulus,
 	abs: like integer_anchor
@@ -210,6 +268,13 @@ feature -- Implementation
 		end
 
 feature -- Anchor
+
+	rational_anchor: EFFECTIVE_RATIONAL_NUMBER
+			-- <Precursor>
+		once
+		ensure then
+			class
+		end
 
 	integer_anchor: EFFECTIVE_INTEGER_NUMBER
 			-- <Precursor>

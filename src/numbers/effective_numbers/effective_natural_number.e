@@ -13,6 +13,8 @@ inherit
 			default_create,
 			is_natural,
 			out,
+			rational_min,
+			rational_max,
 			integer_three_way_comparison,
 			integer_min,
 			integer_max,
@@ -131,6 +133,36 @@ feature -- Status report
 
 feature -- Comparison
 
+	rational_three_way_comparison (pq: RATIONAL_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			if rational_is_less (pq) then
+				Result := - one
+			elseif pq < Current then
+				Result := one
+			else
+				Result := zero
+			end
+		end
+
+	rational_min (pq: RATIONAL_NUMBER): like rational_anchor
+			-- <Precursor>
+		do
+			if rational_is_less_equal (pq) then
+			else
+				Result := pq
+			end
+		end
+
+	rational_max (pq: RATIONAL_NUMBER): like rational_anchor
+			-- <Precursor>
+		do
+			if pq ≤ Current then
+			else
+				Result := pq
+			end
+		end
+
 	integer_three_way_comparison (i: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>
 		do
@@ -168,6 +200,21 @@ feature -- Comparison
 		end
 
 feature -- Operation
+
+	rational_plus (pq: RATIONAL_NUMBER): like rational_anchor
+			-- <Precursor>
+		do
+		end
+
+	rational_minus (pq: RATIONAL_NUMBER): like rational_anchor
+			-- <Precursor>
+		do
+		end
+
+	rational_product (pq: RATIONAL_NUMBER): like rational_anchor
+			-- <Precursor>
+		do
+		end
 
 	integer_plus (i: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>
@@ -280,6 +327,13 @@ feature -- Implementation
 		end
 
 feature -- Anchor
+
+	rational_anchor: EFFECTIVE_RATIONAL_NUMBER
+			-- <Precursor>
+		once
+		ensure then
+			class
+		end
 
 	integer_anchor: EFFECTIVE_INTEGER_NUMBER
 			-- <Precursor>
