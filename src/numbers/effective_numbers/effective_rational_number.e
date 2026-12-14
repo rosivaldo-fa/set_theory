@@ -147,8 +147,14 @@ feature -- Output
 	out: STRING
 			-- <Precursor>
 		do
-			Result := ""
+			Result := p.out
+			Result.append_character ('/')
+				check
+					argument_not_void: q.out /= Void -- {INTEGER_NUMBER}.out definition
+				end
+			Result.append (q.out)
 		ensure then
+			definition: Result ~ p.out + "/" + q.out
 		end
 
 feature -- Status report

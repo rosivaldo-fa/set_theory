@@ -187,17 +187,8 @@ feature -- Test routines (Output)
 			-- Test {EFFECTIVE_RATIONAL_NUMBER}.out.
 		note
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.out"
-		local
-			pq: like Rational_number_to_be_tested
 		do
---			pq := 0
---			assert ("0", pq.debug_output ~ "0")
-
---			pq := 1
---			assert ("0", pq.debug_output ~ "1")
-
---			pq := 35
---			assert ("0", pq.debug_output ~ "35")
+			assert ("out", attached rational_number_to_be_tested.out)
 		end
 
 feature -- Test routines (Status report)
