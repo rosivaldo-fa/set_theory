@@ -68,17 +68,17 @@ feature -- Access
 		end
 
 	zero: like rational_anchor
-			-- The rational number 0
+			-- The rational number 1/1
 		deferred
 		ensure
---			zero: Result.value = 0
+			zero: Result.p ≍ Result.p.zero
 		end
 
 	one: like rational_anchor
-			-- The rational number 1
+			-- The rational number 1/1
 		deferred
 		ensure
---			one: Result.value = 1
+			one: Result.p ≍ Result.q
 		end
 
 feature -- Quality
@@ -146,11 +146,49 @@ feature -- Comparison
 		end
 
 	is_less alias "<" (pq: RATIONAL_NUMBER): BOOLEAN
-			-- Is current rational number less than `pq'?
+			-- Is current rational number less than `pq`?
 		do
---			Result := value < pq.value
+			check
+					-- Class invariant: q /= 0 and pq.q /= 0
+				good_divisor: p.divisible (q)
+				pq_good_divisor: pq.p.divisible (pq.q)
+			end
+			if is_integer then
+				if pq.is_integer then
+					Result := div (p, q) < div (pq.p, pq.q)
+				else
+					Result := div (p, q) ≤ div (pq.p, pq.q)
+				end
+			else
+				if pq.is_integer then
+					Result := div (p, q) < div (pq.p, pq.q)
+				else
+					check
+							-- (not is_integer ⇒ rem (p, q) /= 0) and (not pq.is_integer ⇒ rem (pq.p, pq.q) /= 0)
+						q_divisible_p_rem_q: q.divisible (rem (p, q))
+						pq_p_divisible_pq_p_rem_pq_q: pq.q.divisible (rem (pq.p, pq.q))
+					end
+					Result := div (p, q) < div (pq.p, pq.q) or div (p, q) ≍ div (pq.p, pq.q) and ((pq.q / rem (pq.p, pq.q)) < (q / rem (p, q)))
+				end
+			end
 		ensure
---			definition: Result = (value < pq.value)
+				-- Class invariant: q /= 0 and pq.q /= 0
+			good_divisor: p.divisible (q)
+			pq_good_divisor: pq.p.divisible (pq.q)
+
+				-- (not is_integer ⇒ rem (p, q) /= 0) and (not pq.is_integer ⇒ rem (pq.p, pq.q) /= 0)
+			q_divisible_p_rem_q: not is_integer ⇒ q.divisible (rem (p, q))
+			pq_q_divisible_pq_p_rem_pq_q: not pq.is_integer ⇒ pq.q.divisible (rem (pq.p, pq.q))
+
+			when_both_integer: is_integer and pq.is_integer ⇒ Result = (div (p, q) < div (pq.p, pq.q))
+			when_integer_by_fractional: is_integer and not pq.is_integer ⇒
+					-- ∞ = q / rem (p, q)) > pq.q / rem (pq.p, pq.q)
+				Result = div (p, q) ≤ div (pq.p, pq.q)
+			when_fractional_by_integer: not is_integer and pq.is_integer ⇒
+					-- ratio (q, rem (p, q)) < ratio (pq.q, rem (pq.p, pq.q)) = ∞
+				Result = (div (p, q) < div (pq.p, pq.q))
+			when_both_fractional: not is_integer and not pq.is_integer ⇒
+				Result = (div (p, q) < div (pq.p, pq.q) or div (p, q) ≍ div (pq.p, pq.q) and ((pq.q / rem (pq.p, pq.q)) < (q / rem (p, q))))
 		end
 
 	is_less_equal alias "<=" alias "≤" alias "⩽" alias "≦" (pq: RATIONAL_NUMBER): BOOLEAN
@@ -260,13 +298,13 @@ feature -- Operation
 		end
 
 	opposite alias "-" alias "−": like rational_anchor
-			-- Opposite value of current rational number relative to `+' operation, pq.e. `Current' + (- `Current') = 0.
-			--| Notice that this feature is not inherited. If `Current' is represented by a two's-complement rational and and its value is the minimum possible
-			--| value in such a representation, `opposite' may yield an unexpected value, most possibly the same (still negative) value, departing from
-			--| `real_opposite' result.
+			-- Opposite value of current number relative to addition, i.e. `Current' + (- `Current') = 0.
+			--| It departs from {REAL_NUMBER}.opposite in order to allow the latter to produce "negative" zeros without obliging current class to do the same.
+			-- TODO: properties, tests
 		deferred
 		ensure
---			definition: Result.value = adjusted_value (- value)
+			sign: Result.sign ≍ - sign
+			abs_value: Result.abs ≍ abs
 		end
 
 	product alias "*" alias "×" alias "⋅" (pq: RATIONAL_NUMBER): like rational_anchor

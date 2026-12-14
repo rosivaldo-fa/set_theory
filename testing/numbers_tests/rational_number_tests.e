@@ -31,10 +31,10 @@ feature -- Access
 		end
 
 	one: like rational_number_to_be_tested
-			-- The rational number 1
+			-- The rational number 1/1
 		deferred
 		ensure
---			one: Result.value = 1
+			one: Result ≍ Result.one
 		end
 
 feature -- Test routines (All)
@@ -46,6 +46,8 @@ feature -- Test routines (All)
 		do
 			Precursor {ELEMENT_TESTS}
 			test_p
+			test_numerator
+			test_q
 			test_is_in
 			test_is_not_in
 			test_sign
@@ -96,6 +98,17 @@ feature -- Test routines (Primitive)
 			assert ("numerator", attached pq.numerator)
 		end
 
+	test_q
+			-- Test {RATIONAL_NUMBER}.q.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.q"
+		local
+			pq: like rational_number_to_be_tested
+		do
+			pq := rational_number_to_be_tested
+			assert ("q", attached pq.q)
+		end
+
 feature -- Test routines (Membership)
 
 	test_is_in
@@ -142,15 +155,15 @@ feature -- Test routines (Access)
 		local
 			pq: like rational_number_to_be_tested
 		do
---			pq := rational_number_from_native (-5)
---			assert ("negative", pq.sign ≍ - one)
+			pq := rational_number_from_pair (-5, 13)
+			assert ("negative", - one ≍ pq.sign)
 
 			pq := Zero
---			assert ("unchanged zero", (- pq).sign ≍ zero)
---			assert ("just zero", pq.sign ≍ zero)
+			assert ("unchanged zero", zero ≍ (- pq).sign)
+			assert ("just zero", zero ≍ pq.sign)
 
---			pq := rational_number_from_native (23)
---			assert ("positive", pq.sign ≍ one)
+			pq := rational_number_from_pair (-23, -12)
+			assert ("positive", one ≍ pq.sign)
 
 			assert ("sign", attached rational_number_to_be_tested.sign)
 		end
@@ -792,6 +805,33 @@ feature {NONE} -- Factory (element to be tested)
 
 	rational_number_to_be_tested: RATIONAL_NUMBER
 			-- Rational number meant to be under tests
+		deferred
+		end
+
+feature -- Conversion
+
+	rational_number_from_pair (p, q: like native_integer_anchor): RATIONAL_NUMBER
+			-- The rational number `p'/`q'
+		require
+			non_zero_denominator: q /= 0
+		deferred
+		ensure
+			p: Result.p ≍ integer_number_from_native (p)
+			q: Result.q ≍ integer_number_from_native (q)
+		end
+
+	integer_number_from_native (v: like native_integer_anchor): INTEGER_NUMBER
+			-- Integer number whose value is adjusted from `v'
+		deferred
+		ensure
+			adjusted_value: Result.value = Result.adjusted_value (v)
+		end
+
+feature -- Anchor
+
+	native_integer_anchor: INTEGER
+			-- Anchor for the native representation of the value of an integer number
+			--| TODO: Make it target dependant.
 		deferred
 		end
 

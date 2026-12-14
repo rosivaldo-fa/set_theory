@@ -11,10 +11,12 @@ class
 inherit
 	RATIONAL_NUMBER_TESTS
 		rename
-			test_p as test_numerator
+			test_p as test_numerator,
+			test_q as test_denominator
 		redefine
 			test_all,
 			test_numerator,
+			test_denominator,
 			test_is_in,
 			test_is_not_in,
 			test_sign,
@@ -53,9 +55,11 @@ feature -- Access
 	one: EFFECTIVE_RATIONAL_NUMBER
 			-- <Precursor>
 		once
---			Result := 1
+			Result := {EFFECTIVE_RATIONAL_NUMBER}.One
 		ensure then
 			class
+			numerator: Result.p ≍ {EFFECTIVE_INTEGER_NUMBER}.One
+			denominator: Result.q ≍ {EFFECTIVE_INTEGER_NUMBER}.One
 		end
 
 feature -- Test routines (All)
@@ -113,6 +117,17 @@ feature -- Test routines (Primitive)
 		do
 			pq := rational_number_to_be_tested
 			assert ("numerator", attached pq.numerator)
+		end
+
+	test_denominator
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.denominator.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.denominator"
+		local
+			pq: like rational_number_to_be_tested
+		do
+			pq := rational_number_to_be_tested
+			assert ("denominator", attached pq.denominator)
 		end
 
 feature -- Test routines (Membership)
@@ -414,6 +429,22 @@ feature -- Conversion
 		ensure
 			class
 			same_rational_number: Result ≍ pq
+		end
+
+	rational_number_from_pair (p, q: like native_integer_anchor): like rational_number_to_be_tested
+			-- <Precursor>
+		do
+			create Result.make (integer_number_from_native (p), integer_number_from_native (q))
+		end
+
+feature -- Anchor
+
+	native_integer_anchor: INTEGER
+			-- Anchor for the native representation of the value of an integer number
+			--| TODO: Make it target dependant.
+		do
+		ensure then
+			class
 		end
 
 note

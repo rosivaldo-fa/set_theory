@@ -121,8 +121,11 @@ feature -- Access
 	One: EFFECTIVE_RATIONAL_NUMBER
 			-- <Precursor>
 		once
+			create Result.make ({EFFECTIVE_INTEGER_NUMBER}.One, {EFFECTIVE_INTEGER_NUMBER}.One)
 		ensure then
 			class
+			numerator: Result.p ≍ {EFFECTIVE_INTEGER_NUMBER}.One
+			denominator: Result.q ≍ {EFFECTIVE_INTEGER_NUMBER}.One
 		end
 
 	Min_value: EFFECTIVE_RATIONAL_NUMBER
@@ -213,6 +216,40 @@ feature -- Operation
 	opposite alias "-" alias "−": like rational_anchor
 			-- <Precursor>
 		do
+
+			if q > q.Zero then
+				if p ≭ {EFFECTIVE_INTEGER_NUMBER}.Min_value then
+					check
+						(- p).sign ≍ - p.sign
+						minus_p_divisible_q: (- p).divisible (q) -- q > 0
+					end
+					create Result.make (- p, q)
+				else
+					check
+						(- q).sign ≍ - q.sign -- q ≭ {INTEGER_NUMBER}.Min_value ⇐ q > 0
+						p_divisible_minus_q: p.divisible (- q) -- - q < 0 ⇐ q > 0
+					end
+					create Result.make (p, - q)
+				end
+			else
+				if p ≭ {EFFECTIVE_INTEGER_NUMBER}.Min_value then
+					check
+						(- p).sign ≍ - p.sign
+						minus_p_divisible_q: (- p).divisible (q) -- Class invariant: q /= 0
+					end
+					create Result.make (- p, q)
+				elseif q ≭ {EFFECTIVE_INTEGER_NUMBER}.Min_value then
+
+					check
+						(- q).sign ≍ - q.sign
+						p_divisible_minus_q: p.divisible (- q) -- - q /= 0 ⇐ Class invariant: q /= 0
+					end
+					create Result.make (p, - q)
+				else
+						-- p / q = {EFFECTIVE_INTEGER_NUMBER}.Min_value / {EFFECTIVE_INTEGER_NUMBER}.Min_value
+					create Result.make (- p.One, q.One)
+				end
+			end
 		end
 
 	product alias "*" alias "×" alias "⋅" (n: RATIONAL_NUMBER): like rational_anchor
