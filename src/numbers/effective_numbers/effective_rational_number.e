@@ -24,6 +24,7 @@ inherit
 
 create
 	default_create,
+	make,
 	make_from_reference
 
 convert
@@ -39,6 +40,18 @@ feature {NONE} -- Initialization
 		ensure then
 			numerator: p ≍ {EFFECTIVE_INTEGER_NUMBER}.Zero
 			denominator: q ≍ {EFFECTIVE_INTEGER_NUMBER}.One
+		end
+
+	make (num, den: INTEGER_NUMBER)
+			-- Create a rational number whose value `p' / `q' equals `num' / `den'
+		require
+			non_zero_denominator: den ≭ {EFFECTIVE_INTEGER_NUMBER}.Zero
+		do
+			p := num.value
+			q := den.value
+		ensure
+			numerator: p ≍ num
+			denominator: q ≍ den
 		end
 
 	make_from_reference (pq: RATIONAL_NUMBER)
