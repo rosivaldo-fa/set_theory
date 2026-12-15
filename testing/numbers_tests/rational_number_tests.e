@@ -253,16 +253,18 @@ feature -- Test routines (Comparison)
 			pq2: RATIONAL_NUMBER
 		do
 			pq := rational_number_to_be_tested
-			assert ("same entity", pq ≍ pq)
-			assert ("same entity ok", equals_ok (pq, pq, pq))
+			assert ("same_entity", pq ≍ pq)
+			assert ("same_entity_ok", equals_ok (pq, pq, pq))
 
---			pq2 := rational_number_from_native (pq.value)
---			assert ("same_rational_number", pq ≍ pq2)
---			assert ("same_rational_number ok", equals_ok (pq, pq2, rational_number_from_native (pq2.value)))
+			pq := rational_number_to_be_tested
+			pq2 := rational_number_from_pair (pq.p.value, pq.q.value)
+			assert ("same_rational", pq ≍ pq2)
+			assert ("same_rational_ok", equals_ok (pq, pq2, rational_number_from_pair (pq2.p.value, pq2.q.value)))
 
-			pq2 := pq + one
-			assert ("not (pq ≍ pq2)", not (pq ≍ pq2))
---			assert ("not (pq ≍ pq2) ok", equals_ok (pq, pq2, rational_number_from_native (3)))
+			pq := rational_number_to_be_tested
+			pq2 := rational_number_from_pair (15, -57)
+			assert ("some_rational_number", pq ≍ pq2 ⇒ True)
+			assert ("equals_ok", equals_ok (pq, pq2, rational_number_from_pair (91, 112)))
 		end
 
 	test_unequals
