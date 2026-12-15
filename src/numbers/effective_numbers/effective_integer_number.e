@@ -11,6 +11,7 @@ inherit
 	INTEGER_NUMBER
 		redefine
 			default_create,
+			is_integer,
 			out,
 			rational_min,
 			rational_max,
@@ -106,6 +107,10 @@ feature -- Access
 			class
 			definition: Result.value = {like stored_value}.Max_value // 2
 		end
+
+feature -- Quality
+
+	is_integer: BOOLEAN = True
 
 feature -- Output
 

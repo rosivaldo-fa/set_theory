@@ -300,6 +300,9 @@ feature -- Anchor
 		deferred
 		end
 
+invariant
+	is_integer: is_integer
+	
 note
 	copyright: "Copyright (c) 2012-2026, Rosivaldo F Alves"
 	license: "[

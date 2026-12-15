@@ -22,6 +22,7 @@ inherit
 			test_sign,
 			test_zero,
 			test_one,
+			test_is_integer,
 			test_is_natural,
 			test_equals,
 			test_unequals,
@@ -197,6 +198,16 @@ feature -- Test routines (Access)
 		end
 
 feature -- Test routines (Quality)
+
+	test_is_integer
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.is_integer.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_integer"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.is_integer"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
 
 	test_is_natural
 			-- <Precursor>

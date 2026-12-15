@@ -53,6 +53,7 @@ feature -- Test routines (All)
 			test_sign
 			test_zero
 			test_one
+			test_is_integer
 			test_is_natural
 			test_equals
 			test_unequals
@@ -185,6 +186,23 @@ feature -- Test routines (Access)
 		end
 
 feature -- Test routines (Quality)
+
+	test_is_integer
+			-- Test {RATIONAL_NUMBER}.is_integer.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_integer"
+		local
+			pq: like rational_number_to_be_tested
+		do
+			pq := rational_number_from_pair (120, 30)
+			assert ("pq.is_integer", pq.is_integer)
+
+			pq := rational_number_from_pair (120, 119)
+			assert ("not pq.is_integer", not pq.is_integer)
+
+			pq := rational_number_to_be_tested
+			assert ("is_integer", pq.is_integer ⇒ True)
+		end
 
 	test_is_natural
 			-- Test {RATIONAL_NUMBER}.is_natural.
