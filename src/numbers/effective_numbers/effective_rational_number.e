@@ -118,14 +118,12 @@ feature -- Access
 			class
 		end
 
-	One: EFFECTIVE_RATIONAL_NUMBER
+	One: EFFECTIVE_NATURAL_NUMBER
 			-- <Precursor>
 		once
-			create Result.make ({EFFECTIVE_INTEGER_NUMBER}.One, {EFFECTIVE_INTEGER_NUMBER}.One)
+			Result := {NATURAL} 1
 		ensure then
 			class
-			numerator: Result.p ≍ {EFFECTIVE_INTEGER_NUMBER}.One
-			denominator: Result.q ≍ {EFFECTIVE_INTEGER_NUMBER}.One
 		end
 
 	Min_value: EFFECTIVE_RATIONAL_NUMBER

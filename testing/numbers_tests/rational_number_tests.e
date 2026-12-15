@@ -23,18 +23,18 @@ inherit
 
 feature -- Access
 
-	zero: like rational_number_to_be_tested
-			-- The rational number 0
+	zero: like natural_anchor
+			-- The natural number 0
 		deferred
 		ensure
---			zero: Result.value = 0
+			definition: Result.value = 0
 		end
 
-	one: like rational_number_to_be_tested
-			-- The rational number 1/1
+	one: like natural_anchor
+			-- The natural number 1
 		deferred
 		ensure
-			one: Result ≍ Result.one
+			definition: Result.value = 1
 		end
 
 feature -- Test routines (All)
@@ -159,11 +159,11 @@ feature -- Test routines (Access)
 			assert ("negative", - one ≍ pq.sign)
 
 			pq := Zero
-			assert ("unchanged zero", zero ≍ (- pq).sign)
-			assert ("just zero", zero ≍ pq.sign)
+			assert ("unchanged zero", (- pq).sign ≍ zero)
+			assert ("just zero", pq.sign ≍ zero)
 
 			pq := rational_number_from_pair (-23, -12)
-			assert ("positive", one ≍ pq.sign)
+			assert ("positive", pq.sign ≍ one)
 
 			assert ("sign", attached rational_number_to_be_tested.sign)
 		end
@@ -736,7 +736,7 @@ feature -- Properties (Operation)
 			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.plus?
 		do
 			check
-				neutral_left_term: (zero + pq) ≍ pq
+				neutral_left_term: zero.rational_plus (pq) ≍ pq
 				neutral_right_term: (pq + zero) ≍ pq
 				commutative: (pq + pq2) ≍ (pq2 + pq)
 				associative: ((pq + pq2) + pq3) ≍ (pq + (pq2 + pq3))
@@ -751,7 +751,7 @@ feature -- Properties (Operation)
 			check
 				stable: + + pq ≍ pq
 				as_left_term: + pq ≍ (pq + zero)
-				as_right_term: + pq ≍ (zero + pq)
+				as_right_term: + pq ≍ (zero.rational_plus (pq))
 			then
 				Result := True
 			end
@@ -761,7 +761,7 @@ feature -- Properties (Operation)
 			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.minus?
 		do
 			check
-				zero_small_enough: zero ≤ pq -- By definition.
+				zero_small_enough: zero.rational_is_less_equal (pq) -- By definition.
 				neutral_subtrahend: (pq - zero) ≍ pq
 				oppositely_homomorphic: pq2 ≤ pq and pq3 ≤ pq ⇒ (pq3 ≤ pq2 ⇒ (pq - pq3) ≥ (pq - pq2))
 				oppositely_isomorphic: pq2 ≤ pq and pq3 ≤ pq ⇒ (pq3 < pq2 ⇒ pq - pq3 > pq - pq2)
@@ -776,9 +776,9 @@ feature -- Properties (Operation)
 			check
 				opposite_left_term: ((- pq) + pq) ≍ zero
 				opposite_right_term: (pq + (- pq)) ≍ zero
-				as_subtrahend: - pq ≍ (zero - pq)
+				as_subtrahend: - pq ≍ (zero.rational_minus (pq))
 				as_left_factor: - pq ≍ (pq ⋅ (- one))
-				as_right_factor: - pq ≍ ((- one) ⋅ pq)
+				as_right_factor: - pq ≍ (- one).rational_product (pq)
 				divisible: pq.divisible (- one) -- (- one).is_invertible
 --				as_quotient: - pq ≍ (pq // (- one))
 			then
@@ -790,9 +790,9 @@ feature -- Properties (Operation)
 			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.product?
 		do
 			check
-				neutral_left_factor: one ⋅ pq ≍ pq
+				neutral_left_factor: one.rational_product (pq) ≍ pq
 				neutral_right_factor: pq ⋅ one ≍ pq
-				absorbing_left_factor: zero ⋅ pq ≍ zero
+				absorbing_left_factor: zero.rational_product (pq) ≍ zero
 				absorbing_right_factor: pq ⋅ zero ≍ zero
 				commutative: (pq ⋅ pq2) ≍ (pq2 ⋅ pq)
 				associative: ((pq ⋅ pq2) ⋅ pq3) ≍ (pq ⋅ (pq2 ⋅ pq3))
@@ -832,6 +832,11 @@ feature -- Anchor
 	native_integer_anchor: INTEGER
 			-- Anchor for the native representation of the value of an integer number
 			--| TODO: Make it target dependant.
+		deferred
+		end
+
+	natural_anchor: NATURAL_NUMBER
+			-- Anchor for natural numbers
 		deferred
 		end
 

@@ -45,21 +45,19 @@ inherit
 
 feature -- Access
 
-	zero: EFFECTIVE_RATIONAL_NUMBER
+	zero: EFFECTIVE_NATURAL_NUMBER
 			-- <Precursor>
 		once
 		ensure then
 			class
 		end
 
-	one: EFFECTIVE_RATIONAL_NUMBER
+	one: EFFECTIVE_NATURAL_NUMBER
 			-- <Precursor>
 		once
-			Result := {EFFECTIVE_RATIONAL_NUMBER}.One
+			Result := {NATURAL} 1
 		ensure then
 			class
-			numerator: Result.p ≍ {EFFECTIVE_INTEGER_NUMBER}.One
-			denominator: Result.q ≍ {EFFECTIVE_INTEGER_NUMBER}.One
 		end
 
 feature -- Test routines (All)
@@ -443,6 +441,13 @@ feature -- Anchor
 			-- Anchor for the native representation of the value of an integer number
 			--| TODO: Make it target dependant.
 		do
+		ensure then
+			class
+		end
+
+	natural_anchor: EFFECTIVE_NATURAL_NUMBER
+			-- <Precursor>
+		once
 		ensure then
 			class
 		end

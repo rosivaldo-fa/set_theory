@@ -74,11 +74,11 @@ feature -- Access
 			definition: Result.value = 0
 		end
 
-	one: like rational_anchor
-			-- The rational number 1/1
+	one: like natural_anchor
+			-- The natural number 1
 		deferred
 		ensure
-			one: Result.p ≍ Result.q
+			definition: Result.value = 1
 		end
 
 feature -- Quality
@@ -221,7 +221,7 @@ feature -- Comparison
 		ensure
 			equal_zero: (Result ≍ zero) = (Current ≍ pq)
 			smaller_negative: (- one ≍ Result) = (Current < pq)
-			greater_positive: (one ≍ Result) = (Current > pq)
+			greater_positive: (Result ≍ one) = (Current > pq)
 		end
 
 	min alias "∧" (pq: RATIONAL_NUMBER): like rational_anchor

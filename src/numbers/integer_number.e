@@ -65,11 +65,9 @@ feature -- Membership
 
 feature -- Access
 
-	one: like integer_anchor
-			-- The integer number 1
+	one: like natural_anchor
+			-- <Precursor>
 		deferred
-		ensure then
-			one: Result.value = 1
 		end
 
 feature -- Comparison

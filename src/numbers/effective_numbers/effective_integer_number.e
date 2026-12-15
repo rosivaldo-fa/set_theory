@@ -78,10 +78,10 @@ feature -- Access
 			class
 		end
 
-	One: EFFECTIVE_INTEGER_NUMBER
+	One: EFFECTIVE_NATURAL_NUMBER
 			-- <Precursor>
 		once
-			create Result.make (1)
+			Result := {NATURAL} 1
 		ensure then
 			class
 		end
