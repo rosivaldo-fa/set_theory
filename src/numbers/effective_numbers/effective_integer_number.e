@@ -14,6 +14,7 @@ inherit
 			out,
 			rational_min,
 			rational_max,
+			three_way_comparison,
 			min,
 			max,
 			converted_integer
@@ -70,7 +71,7 @@ feature -- Primitive
 
 feature -- Access
 
-	Zero: EFFECTIVE_INTEGER_NUMBER
+	Zero: EFFECTIVE_NATURAL_NUMBER
 			-- <Precursor>
 		once
 		ensure then
@@ -155,6 +156,18 @@ feature -- Comparison
 				Result := one
 			else
 				Result := zero
+			end
+		end
+
+	three_way_comparison alias "⋚" (i: INTEGER_NUMBER): like Integer_anchor
+			-- <Precursor>
+		do
+			if Current < i then
+				Result := - One
+			elseif i < Current then
+				Result := One
+			else
+				Result := Zero
 			end
 		end
 

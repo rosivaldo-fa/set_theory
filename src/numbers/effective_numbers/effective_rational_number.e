@@ -111,7 +111,7 @@ feature -- Primitive
 
 feature -- Access
 
-	Zero: EFFECTIVE_RATIONAL_NUMBER
+	Zero: EFFECTIVE_NATURAL_NUMBER
 			-- <Precursor>
 		once
 		ensure then

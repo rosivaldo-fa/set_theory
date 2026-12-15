@@ -67,11 +67,11 @@ feature -- Access
 			three_way: Result ≍ (Current ⋚ zero)
 		end
 
-	zero: like rational_anchor
-			-- The rational number 1/1
+	zero: like natural_anchor
+			-- The natural number 0
 		deferred
 		ensure
-			zero: Result.p ≍ Result.p.zero
+			definition: Result.value = 0
 		end
 
 	one: like rational_anchor
@@ -95,9 +95,9 @@ feature -- Quality
 	is_natural: BOOLEAN
 			-- Does current rational number represent a natural number?
 		do
-			Result := zero ≤ Current
+			Result := Current ≥ zero
 		ensure
-			definition: Result = (zero ≤ Current)
+			definition: Result = (Current ≥ zero)
 		end
 
 feature -- Comparison
@@ -219,7 +219,7 @@ feature -- Comparison
 			-- If current rational number equal to `pq', 0; if smaller, -1; if greater, 1.
 		deferred
 		ensure
-			equal_zero: (zero ≍ Result) = (Current ≍ pq)
+			equal_zero: (Result ≍ zero) = (Current ≍ pq)
 			smaller_negative: (- one ≍ Result) = (Current < pq)
 			greater_positive: (one ≍ Result) = (Current > pq)
 		end

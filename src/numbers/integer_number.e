@@ -65,13 +65,6 @@ feature -- Membership
 
 feature -- Access
 
-	zero: like integer_anchor
-			-- The integer number 0
-		deferred
-		ensure then
-			zero: Result.value = 0
-		end
-
 	one: like integer_anchor
 			-- The integer number 1
 		deferred
