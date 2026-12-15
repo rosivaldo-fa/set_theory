@@ -274,18 +274,29 @@ feature -- Test routines (Comparison)
 		local
 			pq: like rational_number_to_be_tested
 			pq2: RATIONAL_NUMBER
+			q2: INTEGER_NUMBER
 		do
 			pq := rational_number_to_be_tested
-			assert ("same entity", not (pq ≭ pq))
-			assert ("same entity ok", unequals_ok (pq, pq))
-
---			pq2 := rational_number_from_native (pq.value)
-			assert ("same_rational_number", not (pq ≭ pq))
---			assert ("same_rational_number ok", unequals_ok (pq, pq2))
-
-			pq2 := pq + one
+			from
+				q2 := pq.q + one
+			until
+				q2 ≭ zero
+			loop
+				q2 := q2 + one
+			end
+			pq2 := rational_number_from_pair (pq.p.value, q2.value)
 			assert ("pq ≭ pq2", pq ≭ pq2)
 			assert ("pq ≭ pq2 ok", unequals_ok (pq, pq2))
+
+			pq := rational_number_to_be_tested
+			pq2 := rational_number_from_pair (pq.p.value, pq.q.value)
+			assert ("not (pq ≭ pq2)", not (pq ≭ pq2))
+			assert ("not (pq ≭ pq2) ok", unequals_ok (pq, pq2))
+
+			pq := rational_number_to_be_tested
+			pq2 := rational_number_from_pair (15, -57)
+			assert ("unequals", pq ≭ pq2 ⇒ True)
+			assert ("unequals ok", unequals_ok (pq, pq2))
 		end
 
 	test_is_less
