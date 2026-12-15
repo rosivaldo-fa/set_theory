@@ -100,11 +100,18 @@ feature -- Quality
 			definition: Result = (is_integer and Current ≥ zero)
 		end
 
+	is_invertible: BOOLEAN
+			-- Does current rational number have a multiplicative inverse (AKA reciprocal)?
+		do
+			Result := p ≭ zero
+		ensure
+			definition: Result = p ≭ zero
+		end
+
 feature -- Comparison
 
 	equals alias "≍" (pq: RATIONAL_NUMBER): BOOLEAN
 			-- Do current rational number and `pq' have the same numeric value?
-			-- Do current rational number and `pq' have the same numerical value?
 		do
 			check
 					-- Class invariant: q /= 0 and pq.q /= 0

@@ -55,6 +55,7 @@ feature -- Test routines (All)
 			test_one
 			test_is_integer
 			test_is_natural
+			test_is_invertible
 			test_equals
 			test_unequals
 			test_is_less
@@ -222,6 +223,23 @@ feature -- Test routines (Quality)
 
 			pq := rational_number_to_be_tested
 			assert ("is_natural", pq.is_natural ⇒ True)
+		end
+
+	test_is_invertible
+			-- Test {RATIONAL_NUMBER}.is_invertible.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_invertible"
+		local
+			pq: like rational_number_to_be_tested
+		do
+			pq := rational_number_from_pair (120, 30)
+			assert ("pq.is_invertible", pq.is_invertible)
+
+			pq := rational_number_from_pair (0, 30)
+			assert ("not pq.is_invertible", not pq.is_invertible)
+
+			pq := rational_number_to_be_tested
+			assert ("is_invertible", pq.is_invertible ⇒ True)
 		end
 
 feature -- Test routines (Comparison)

@@ -24,6 +24,7 @@ inherit
 			test_one,
 			test_is_integer,
 			test_is_natural,
+			test_is_invertible,
 			test_equals,
 			test_unequals,
 			test_is_less,
@@ -215,6 +216,16 @@ feature -- Test routines (Quality)
 		note
 			testing: "covers/{RATIONAL_NUMBER}.is_natural"
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.is_natural"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_is_invertible
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.is_invertible.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_invertible"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.is_invertible"
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}
 		end
