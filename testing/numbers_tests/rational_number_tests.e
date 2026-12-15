@@ -194,7 +194,7 @@ feature -- Test routines (Quality)
 		local
 			pq: like rational_number_to_be_tested
 		do
-			pq := rational_number_from_pair (120, 30)
+			pq := rational_number_from_pair (120, -30)
 			assert ("pq.is_integer", pq.is_integer)
 
 			pq := rational_number_from_pair (120, 119)
@@ -211,11 +211,14 @@ feature -- Test routines (Quality)
 		local
 			pq: like rational_number_to_be_tested
 		do
---			pq := rational_number_from_native (-30)
---			assert ("not pq.is_natural", not pq.is_natural)
+			pq := rational_number_from_pair (120, -30)
+			assert ("negative", not pq.is_natural)
 
---			pq := rational_number_from_native (43)
---			assert ("pq.is_natural", pq.is_natural)
+			pq := rational_number_from_pair (120, 119)
+			assert ("not even integer", not pq.is_natural)
+
+			pq := rational_number_from_pair (120, 30)
+			assert ("natural", pq.is_natural)
 
 			pq := rational_number_to_be_tested
 			assert ("is_natural", pq.is_natural ⇒ True)

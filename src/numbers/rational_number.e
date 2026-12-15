@@ -95,9 +95,9 @@ feature -- Quality
 	is_natural: BOOLEAN
 			-- Does current rational number represent a natural number?
 		do
-			Result := Current ≥ zero
+			Result := is_integer and Current ≥ zero
 		ensure
-			definition: Result = (Current ≥ zero)
+			definition: Result = (is_integer and Current ≥ zero)
 		end
 
 feature -- Comparison
