@@ -313,10 +313,8 @@ feature -- Test routines (Comparison)
 		end
 
 	test_three_way_comparison
-			-- <Precursor>
 			-- Test {EFFECTIVE_RATIONAL_NUMBER}.three_way_comparison.
 		note
-			testing: "covers/{RATIONAL_NUMBER}.three_way_comparison"
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.three_way_comparison"
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}

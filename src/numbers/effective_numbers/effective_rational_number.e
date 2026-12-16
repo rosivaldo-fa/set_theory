@@ -199,6 +199,29 @@ feature -- Operation
 	abs: like rational_anchor
 			-- <Precursor>
 		do
+			if p.sign ⋅ q.sign ≥ q.Zero then
+				Result := Current
+			elseif p ≍ {EFFECTIVE_INTEGER_NUMBER}.Min_value then
+				if q ≍ {EFFECTIVE_INTEGER_NUMBER}.Min_value then
+						-- Current = One
+					Result := Current
+				else
+					check
+						good_divisor: p.divisible (- q) -- Class invariant: q /= 0
+					end
+					Result := p / - q
+				end
+			elseif q ≍ {EFFECTIVE_INTEGER_NUMBER}.Min_value then
+				check
+					good_divisor: (- p).divisible (q) -- q ≍ {INTEGER_NUMBER}.Min_value /= 0
+				end
+				Result := - p / q
+			else
+				check
+					good_divisor: (- p).divisible (q) -- Class invariant: q /= 0
+				end
+				Result := - p / q
+			end
 		end
 
 	plus alias "+" (n: RATIONAL_NUMBER): like rational_anchor

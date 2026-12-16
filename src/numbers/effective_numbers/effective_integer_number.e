@@ -194,6 +194,9 @@ feature -- Operation
 	rational_abs: like rational_anchor
 			-- <Precursor>
 		do
+--			TODO: Result := as_rational_number.abs
+			create Result.make (Current, One)
+			Result := Result.abs
 		end
 
 	rational_plus (pq: RATIONAL_NUMBER): like rational_anchor
