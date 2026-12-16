@@ -362,26 +362,25 @@ feature -- Test routines (Comparison)
 			pq: like rational_number_to_be_tested
 			pq2: RATIONAL_NUMBER
 		do
-			pq := rational_number_to_be_tested
-			pq2 := pq - one
---			if pq.value ≤ pq2.value then -- An overflow may cause this comparison to succeed
---				pq := pq + one
---				pq2 := pq - one
---			end
+			pq := rational_number_from_pair (24, 15)
+			pq2 := rational_number_from_pair (24, 16)
 			assert ("pq > pq2", pq > pq2)
---			assert ("pq > pq2 ok", is_greater_ok (pq, pq2, rational_number_from_native (3)))
+			assert ("pq > pq2 ok", is_greater_ok (pq, pq2, rational_number_from_pair (63, -14)))
 
---			pq2 := rational_number_from_native (pq.value)
-			assert ("equal: not (pq > pq2)", not (pq > pq2))
---			assert ("equal: not (pq > pq2) ok", is_greater_ok (pq, pq2, rational_number_from_native (3)))
+			pq := rational_number_from_pair (74, 26)
+			pq2 := rational_number_from_pair (37, 13)
+			assert ("same_rational", not (pq > pq2))
+			assert ("same_rational ok", is_greater_ok (pq, pq2, rational_number_from_pair (36, -41)))
 
-			pq2 := pq + one
---			if pq.value ≥ pq2.value then -- An overflow may cause this comparison to succeed
---				pq := pq - one
---				pq2 := pq + one
---			end
-			assert ("less: not (pq > pq2)", not (pq > pq2))
---			assert ("again: not (pq > pq2) ok", is_greater_ok (pq, pq2, rational_number_from_native (3)))
+			pq := rational_number_from_pair (33, 94)
+			pq2 := rational_number_from_pair (34, 94)
+			assert ("pq > pq2", not (pq > pq2))
+			assert ("pq > pq2 ok", is_greater_ok (pq, pq2, rational_number_from_pair (54, 15)))
+
+			pq := rational_number_to_be_tested
+			pq2 := rational_number_from_pair (15, -57)
+			assert ("is_greater", pq > pq2 ⇒ True)
+			assert ("is_greater ok", is_greater_ok (pq, pq2, rational_number_from_pair (-15, 90)))
 		end
 
 	test_is_greater_equal
