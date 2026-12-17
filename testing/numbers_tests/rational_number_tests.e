@@ -540,12 +540,27 @@ feature -- Test routines (Relationship)
 			pq: like rational_number_to_be_tested
 			pq2: RATIONAL_NUMBER
 		do
-			pq := rational_number_to_be_tested
---			pq2 := rational_number_from_native (5)
---			assert ("pq.divisible (pq2)", pq.divisible (pq2))
+			pq := rational_number_from_pair (7, 12) -- Hope our implementation does not overflow here.
+			pq2 := rational_number_from_pair (3, 5)
+			check
+				good_divisor: pq.q.divisible (gcd (pq2.q, pq.q)) -- pq.q, pq2.q /= 0
+				good_divisor2: pq2 ≭ zero ⇒ pq2.p.divisible (gcd (pq.p, pq2.p)) -- pq2.p /= 0 ⇐ pq2 ≭ zero
+			end
+			assert (
+					"when does not overflow",
+					pq2 ≭ zero and then not pq.integer_product_overflows (pq.q // gcd (pq2.q, pq.q), pq2.p // gcd (pq.p, pq2.p)) ⇒
+					pq.divisible (pq2)
+				)
 
---			pq2 := pq2.zero
---			assert ("not pq.divisible (pq2)", not pq.divisible (pq2))
+			if pq.p.min_value_exists then
+				pq := rational_number_from_pair (7, pq.p.min_value.value) -- Our implementation must overflow here.
+			end
+			pq2 := rational_number_from_pair (2, 5)
+			assert (
+					"when is not divisible",
+					not pq.divisible (pq2) ⇒
+					pq2 ≍ zero or else pq.integer_product_overflows (pq.q // gcd (pq2.q, pq.q), pq2.p // gcd (pq.p, pq2.p))
+				)
 		end
 
 feature -- Test routines (Operation)

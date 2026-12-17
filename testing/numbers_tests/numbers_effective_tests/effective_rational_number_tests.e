@@ -43,7 +43,8 @@ inherit
 			test_minus,
 			test_opposite,
 			test_product,
-			test_to_natural_number
+			test_to_natural_number,
+			multipliable_ok
 		end
 
 feature -- Access
@@ -369,8 +370,24 @@ feature -- Test routines (Relationship)
 		note
 			testing: "covers/{RATIONAL_NUMBER}.divisible"
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.divisible"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}
+			pq := rational_number_from_pair (7, 127)
+			pq2 := rational_number_from_pair (3, 5)
+			check
+				good_divisor: pq.q.divisible (gcd (pq2.q, pq.q)) -- pq.q, pq2.q /= 0
+				good_divisor2: pq2 ≭ zero ⇒ pq2.p.divisible (gcd (pq.p, pq2.p)) -- pq2.p /= 0 ⇐ pq2 ≭ zero
+			end
+			assert (
+					"even when overflows",
+					pq2 ≭ zero and then pq.integer_product_overflows (pq.q // gcd (pq2.q, pq.q), pq2.p // gcd (pq.p, pq2.p)) and
+					(pq.q // gcd (pq2.q, pq.q)) ⋅ (pq2.p // gcd (pq.p, pq2.p)) ≭ Zero ⇒
+					pq.divisible (pq2)
+				)
+			assert ("even when overflows ok", divisible_ok (pq, pq2))
 		end
 
 feature -- Test routines (Operation)
@@ -441,6 +458,39 @@ feature -- Test routines (Conversion)
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.to_natural_number"
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+feature -- Properties (Relationship)
+
+	multipliable_ok (pq, pq2: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {STI_RATIONAL_NUMBER}.multipliable?
+		do
+			if Precursor {RATIONAL_NUMBER_TESTS} (pq, pq2) then
+				check
+					gcd1: attached gcd (pq2.p, pq.q) as gcd1
+					gcd2: attached gcd (pq.p, pq2.q) as gcd2
+					good_divisor: pq.q.divisible (gcd1) -- gcd /= 0 ⇐ pq.q /= 0
+					good_divisor2: pq2.q.divisible (gcd2) -- gcd2 /= 0 ⇐ pq2.q /= 0
+					accepted_overflow:
+						{EFFECTIVE_RATIONAL_NUMBER}.integer_product_overflows (pq.q // gcd1, pq2.q // gcd2) and (pq.q // gcd1) ⋅ (pq2.q // gcd2) ≭ Zero ⇒
+						pq.multipliable (pq2)
+				then
+					Result := True
+				end
+			end
+		end
+
+	divisible_ok (pq: EFFECTIVE_RATIONAL_NUMBER; pq2: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {STI_RATIONAL_NUMBER}.divisible?
+		do
+			check
+				good_divisor: pq.q.divisible (gcd (pq2.q, pq.q)) -- pq2.q, pq.q /= 0
+				good_divisor2: pq2.p ≭ Zero ⇒ pq2.p.divisible (gcd (pq.p, pq2.p))
+				when_divisible: pq.divisible (pq2) ⇒
+					pq2.p ≭ Zero and then ((pq.q // gcd (pq2.q, pq.q)) ⋅ (pq2.p // gcd (pq.p, pq2.p))) ≭ Zero
+			then
+				Result := True
+			end
 		end
 
 feature -- Factory (element to be tested)

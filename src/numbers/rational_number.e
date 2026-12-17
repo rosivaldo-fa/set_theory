@@ -482,6 +482,7 @@ feature -- Predicate
 				i > i.zero and j < - i.one and i.min_value_exists and then i > i.min_value // j or
 				i > i.zero and j > i.zero and i.max_value_exists and then i > i.max_value // j
 		ensure
+			class
 			definition: Result = (
 						i < i.zero and j < i.zero and i.max_value_exists and then i < i.max_value // j or
 						i < i.zero and j > i.zero and i.min_value_exists and then i < i.min_value // j or
