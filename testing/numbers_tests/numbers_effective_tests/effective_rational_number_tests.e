@@ -34,6 +34,7 @@ inherit
 			test_three_way_comparison,
 			test_min,
 			test_max,
+			test_multipliable,
 			test_divisible,
 			test_modulus,
 			test_abs,
@@ -337,6 +338,30 @@ feature -- Test routines (Comparison)
 		end
 
 feature -- Test routines (Relationship)
+
+	test_multipliable
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.multipliable.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.multipliable"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+			pq := rational_number_from_pair (7, 127)
+			pq2 := rational_number_from_pair (5, 3)
+			check
+				good_divisor: pq.q.divisible (gcd (pq2.p, pq.q)) -- pq.q /= 0
+				good_divisor2: pq2.q.divisible (gcd (pq.p, pq2.q)) -- pq2.q /= 0
+			end
+			assert (
+					"even when overflows",
+					pq.integer_product_overflows (pq.q // gcd (pq2.p, pq.q), pq2.q // gcd (pq.p, pq2.q)) and
+					(pq.q // gcd (pq2.p, pq.q)) ⋅ (pq2.q // gcd (pq.p, pq2.q)) ≭ Zero ⇒
+					pq.multipliable (pq2)
+				)
+			assert ("even when overflows ok", multipliable_ok (pq, pq2))
+		end
 
 	test_divisible
 			-- <Precursor>

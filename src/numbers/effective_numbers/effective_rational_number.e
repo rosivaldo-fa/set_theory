@@ -32,6 +32,7 @@ inherit
 			out,
 			min,
 			max,
+			multipliable,
 			converted_integer
 		end
 
@@ -201,6 +202,29 @@ feature -- Comparison
 			else
 				Result := pq
 			end
+		end
+
+feature -- Relationship
+
+	multipliable (pq: RATIONAL_NUMBER): BOOLEAN
+			-- <Precursor>
+			--| NOTICE: This refinement assumes that a product overflow that occasionly unequals zero will *consistently* produce a non-zero result.
+		local
+			l_gcd1, l_gcd2: like gcd
+		do
+			l_gcd1 := gcd (pq.p, q)
+			l_gcd2 := gcd (p, pq.q)
+			check
+				good_divisor1: q.divisible (l_gcd1) -- l_gcd1 /= 0 ⇐ q /= 0
+				good_divisor2: pq.q.divisible (l_gcd2) -- l_gcd2 /= 0 ⇐ pq.q /= 0
+			end
+			Result := (q // l_gcd1) ⋅ (pq.q // l_gcd2) ≭ Zero
+		ensure then
+			gcd1: attached gcd (pq.p, q) as gcd1
+			gcd2: attached gcd (p, pq.q) as gcd2
+			good_divisor1: q.divisible (gcd1)
+			good_divisor2: pq.q.divisible (gcd2)
+			definition: Result = (q // gcd1) ⋅ (pq.q // gcd2) ≭ Zero
 		end
 
 feature -- Operation

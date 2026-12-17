@@ -97,6 +97,28 @@ feature -- Access
 			class
 		end
 
+	Integer_min_value: EFFECTIVE_INTEGER_NUMBER
+			-- Minimum integer value representable by this implementation of natural numbers
+		require else
+			Min_value_exists: True
+		once
+			Result := {EFFECTIVE_INTEGER_NUMBER}.Min_value
+		ensure then
+			class
+			definition: Result ≍ {EFFECTIVE_INTEGER_NUMBER}.Min_value
+		end
+
+	Integer_max_value: EFFECTIVE_INTEGER_NUMBER
+			-- Maximum integer value representable by this implementation of natural numbers
+		require else
+			Max_value_exists: True
+		once
+			Result := {EFFECTIVE_INTEGER_NUMBER}.Max_value
+		ensure then
+			class
+			definition: Result.value = {EFFECTIVE_INTEGER_NUMBER}.Max_value
+		end
+
 	Max_value: EFFECTIVE_NATURAL_NUMBER
 			-- Maximum value representable by this implementation of natural numbers
 			--| NOTICE: Every natural number must be an integer number, hence the need for the quotient {like stored_value}.Max_value \\ 2.
@@ -110,6 +132,12 @@ feature -- Access
 feature -- Quality
 
 	is_natural: BOOLEAN = True
+			-- <Precursor>
+
+	Integer_min_value_exists: BOOLEAN = True
+			-- <Precursor>
+
+	Integer_max_value_exists: BOOLEAN = True
 			-- <Precursor>
 
 feature -- Output

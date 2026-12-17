@@ -100,7 +100,7 @@ feature -- Access
 
 	Max_value: EFFECTIVE_INTEGER_NUMBER
 			-- Maximum value representable by this implementation of integer numbers
-			--| NOTICE: Every integer number must be an integer number, hence the need for the quotient {like stored_value}.Max_value \\ 2.
+			--| NOTICE: Every integer number must be an integer number, hence the need for the quotient {like stored_value}.Max_value // 2.
 		once
 			Result := {like stored_value}.Max_value.as_integer_32
 		ensure then
@@ -111,6 +111,12 @@ feature -- Access
 feature -- Quality
 
 	is_integer: BOOLEAN = True
+
+	min_value_exists: BOOLEAN = True
+			-- <Precursor>
+
+	max_value_exists: BOOLEAN = True
+			-- <Precursor>
 
 feature -- Output
 
@@ -226,16 +232,16 @@ feature -- Operation
 			create Result.make (stored_value.abs)
 		end
 
-	plus alias "+" (n: INTEGER_NUMBER): like integer_anchor
+	plus alias "+" (i: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>
 		do
-			create Result.make (stored_value + n.value)
+			create Result.make (stored_value + i.value)
 		end
 
-	minus alias "-" alias "−" (n: INTEGER_NUMBER): like integer_anchor
+	minus alias "-" alias "−" (i: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>
 		do
-			create Result.make (stored_value - n.value)
+			create Result.make (stored_value - i.value)
 		end
 
 	opposite alias "-" alias "−": like integer_anchor
@@ -244,10 +250,10 @@ feature -- Operation
 			create Result.make (- stored_value)
 		end
 
-	product alias "*" alias "×" alias "⋅" (n: INTEGER_NUMBER): like integer_anchor
+	product alias "*" alias "×" alias "⋅" (i: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>
 		do
-			create Result.make (stored_value * n.value)
+			create Result.make (stored_value * i.value)
 		end
 
 	quotient alias "/" alias "÷" (i: INTEGER_NUMBER): like rational_anchor
@@ -256,24 +262,24 @@ feature -- Operation
 			create Result.make (Current, i)
 		end
 
-	integer_quotient alias "//" (n: INTEGER_NUMBER): like integer_anchor
+	integer_quotient alias "//" (i: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>
 		do
 			check
---					good_divisor: stored_value.to_integer_32.divisible (n.value) -- n.value /= 0 ⇐ divisible (n) -- TODO: Segmentation violation.
-				good_divisor: n.value /= 0
+--					good_divisor: stored_value.to_integer_32.divisible (i.value) -- i.value /= 0 ⇐ divisible (i) -- TODO: Segmentation violation.
+				good_divisor: i.value /= 0
 			end
-			create Result.make (stored_value // n.value)
+			create Result.make (stored_value // i.value)
 		end
 
-	integer_remainder alias "\\" (n: INTEGER_NUMBER): like integer_anchor
+	integer_remainder alias "\\" (i: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>
 		do
 			check
---					good_divisor: stored_value.to_integer_32.divisible (n.value) -- n.value /= 0 ⇐ divisible (n) -- TODO: Segmentation violation.
-				good_divisor: n.value /= 0
+--					good_divisor: stored_value.to_integer_32.divisible (i.value) -- i.value /= 0 ⇐ divisible (i) -- TODO: Segmentation violation.
+				good_divisor: i.value /= 0
 			end
-			create Result.make (stored_value \\ n.value)
+			create Result.make (stored_value \\ i.value)
 		end
 
 feature -- Conversion

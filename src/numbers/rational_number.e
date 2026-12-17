@@ -259,14 +259,37 @@ feature -- Comparison
 
 feature -- Relationship
 
+	multipliable (pq: RATIONAL_NUMBER): BOOLEAN
+			-- May current rational number be multiplied by `pq`?
+			--| As explained at `product' header, an occasional overflow when multiplying denominators (both unequal to `zero' by definition) may produce an
+			--| unexpected product equal to `zero'. Hence the need for this predicate.
+		local
+			l_gcd1, l_gcd2: like gcd
+		do
+			l_gcd1 := gcd (pq.p, q)
+			l_gcd2 := gcd (p, pq.q)
+			check
+				good_divisor1: q.divisible (l_gcd1) -- l_gcd1 /= 0 ⇐ q /= 0
+				good_divisor2: pq.q.divisible (l_gcd2) -- l_gcd2 /= 0 ⇐ pq.q /= 0
+			end
+			Result := not integer_product_overflows (q // l_gcd1, pq.q // l_gcd2)
+		ensure
+				-- TODO: Debugger gets scrambled!
+--			gcd1: attached {like integer_anchor} gcd (pq.p, q) as gcd1
+--			gcd2: attached {like integer_anchor} gcd (p, pq.q) as gcd2
+			gcd1: attached {INTEGER_NUMBER} gcd (pq.p, q) as gcd1
+			gcd2: attached {INTEGER_NUMBER} gcd (p, pq.q) as gcd2
+			good_divisor1: q.divisible (gcd1) -- gcd1 /= 0 ⇐ q /= 0
+			good_divisor2: pq.q.divisible (gcd2) -- gcd2 /= 0 ⇐ pq.q /= 0
+			good_factors: not integer_product_overflows (q // gcd1, pq.q // gcd2) ⇒ Result -- Otherwise we might get a denominator unexpectedly equal to zero.
+		end
+
 	divisible (pq: RATIONAL_NUMBER): BOOLEAN
 			-- May current rational number be divided by `pq`?
 		do
---			Result := value.divisible (pq.value) -- TODO: Segmentation violation!
---			Result := pq.value /= 0
+			Result := pq.is_invertible and then multipliable (pq.inverse)
 		ensure
---			definition: Result = value.divisible (pq.value) -- TODO: Segmentation violation!
---			definition: Result = (pq.value /= 0)
+			definition: Result = (pq.is_invertible and then multipliable (pq.inverse))
 		end
 
 feature -- Operation
@@ -321,6 +344,22 @@ feature -- Operation
 --			definition: Result.value = adjusted_value (value * pq.value)
 		end
 
+	reciprocal,
+	inverse: like rational_anchor
+			-- Reciprocal (AKA inverse) value of current rational number relative to multiplication, i.e. `Current' ⋅ `reciprocal' = `Current' ⋅ `inverse' = 1.
+		require
+			is_invertible: is_invertible
+		do
+			check
+				good_divisor: q.divisible (p) -- p /= 0 ⇐ is_invertible
+			end
+			Result := q / p
+		ensure
+			good_divisor: q.divisible (p) -- p /= 0 ⇐ is_invertible
+			numerator: Result.p ≍ (q / p).p
+			denominator: Result.q ≍ (q / p).q
+		end
+
 feature -- Conversion
 
 	converted_integer (i: INTEGER_NUMBER): like integer_anchor
@@ -341,6 +380,23 @@ feature -- Conversion
 		end
 
 feature -- Math
+
+	gcd (i, j: INTEGER_NUMBER): like integer_anchor
+			-- Greatest common divisor of `i' and `j'
+		do
+			if j ≍ i.zero then
+				Result := converted_integer (i.abs)
+			else
+				check
+					good_divisor: i.divisible (j) -- j /= 0
+				end
+				Result := gcd (j, i \\ j)
+			end
+		ensure
+			base: j ≍ i.zero implies Result ≍ i.abs
+			good_divisor: j ≭ i.zero implies i.divisible (j)
+			induction: j ≭ i.zero implies Result ≍ gcd (j, i \\ j)
+		end
 
 	div (i, j: INTEGER_NUMBER): like integer_anchor
 			-- The quotient `i'/`j' rounded towards negative infinity, i.e. ⌊`i'/`j'⌋.
@@ -414,6 +470,25 @@ feature -- Math
 			when_negative_by_positive: (i \\ j) ≭ i.zero and i < i.zero and j > i.zero ⇒ Result ≍ (i \\ j + j)
 			when_positive_by_negative: (i \\ j) ≭ i.zero and i > i.zero and j < i.zero ⇒ Result ≍ (i \\ j + j)
 			when_both_positive: (i \\ j) ≭ i.zero and i > i.zero and j > i.zero ⇒ Result ≍ (i \\ j)
+		end
+
+feature -- Predicate
+
+	integer_product_overflows (i, j: INTEGER_NUMBER): BOOLEAN
+			-- Does the product `i' ⋅ `j' overflow?
+		do
+			Result := i < i.zero and j < i.zero and i.max_value_exists and then i < i.max_value // j or
+				i < i.zero and j > i.zero and i.min_value_exists and then i < i.min_value // j or
+				i > i.zero and j < - i.one and i.min_value_exists and then i > i.min_value // j or
+				i > i.zero and j > i.zero and i.max_value_exists and then i > i.max_value // j
+		ensure
+			definition: Result = (
+						i < i.zero and j < i.zero and i.max_value_exists and then i < i.max_value // j or
+						i < i.zero and j > i.zero and i.min_value_exists and then i < i.min_value // j or
+						i > i.zero and j < - i.one and i.min_value_exists and then -- TODO: It assumes a two's-complement implementation, where
+						i > i.min_value // j or -- i.min_value // - 1 overflows.
+						i > i.zero and j > i.zero and i.max_value_exists and then i > i.max_value // j
+					)
 		end
 
 feature -- Anchor

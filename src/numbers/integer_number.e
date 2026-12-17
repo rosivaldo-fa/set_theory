@@ -70,6 +70,32 @@ feature -- Access
 		deferred
 		end
 
+	min_value: like integer_anchor
+			-- Minimum value representable by an implementation of integer numbers
+		require
+			min_value_exists: min_value_exists
+		deferred
+		end
+
+	max_value: like integer_anchor
+			-- Maximum value representable by an implementation of integer numbers
+		require
+			max_value_exists: max_value_exists
+		deferred
+		end
+
+feature -- Quality
+
+	min_value_exists: BOOLEAN
+			-- Is there a minimum value for current representation of integer numbers?
+		deferred
+		end
+
+	max_value_exists: BOOLEAN
+			-- Is there a maximum value for current representation of integer numbers?
+		deferred
+		end
+
 feature -- Comparison
 
 	equals alias "≍" (i: INTEGER_NUMBER): BOOLEAN
@@ -302,7 +328,7 @@ feature -- Anchor
 
 invariant
 	is_integer: is_integer
-	
+
 note
 	copyright: "Copyright (c) 2012-2026, Rosivaldo F Alves"
 	license: "[

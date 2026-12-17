@@ -65,6 +65,7 @@ feature -- Test routines (All)
 			test_three_way_comparison
 			test_min
 			test_max
+			test_multipliable
 			test_divisible
 			test_modulus
 			test_abs
@@ -497,6 +498,40 @@ feature -- Test routines (Comparison)
 
 feature -- Test routines (Relationship)
 
+	test_multipliable
+			-- Test {RATIONAL_NUMBER}.multipliable.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.multipliable"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_from_pair (7, 12) -- Hope our implementation does not overflow here.
+			pq2 := rational_number_from_pair (5, 3)
+			check
+				good_divisor: pq.q.divisible (gcd (pq2.p, pq.q)) -- pq.q /= 0
+				good_divisor2: pq2.q.divisible (gcd (pq.p, pq2.q)) -- pq2.q /= 0
+			end
+			assert (
+					"when does not overflow",
+					not pq.integer_product_overflows (pq.q // gcd (pq2.p, pq.q), pq2.q // gcd (pq.p, pq2.q)) ⇒ pq.multipliable (pq2)
+				)
+
+			if pq.p.min_value_exists then
+				pq := rational_number_from_pair (7, pq.p.min_value.value) -- Our implementation must overflow here.
+			end
+			pq2 := rational_number_from_pair (5, 2)
+			check
+				good_divisor: pq.q.divisible (gcd (pq2.p, pq.q)) -- pq.q /= 0
+				good_divisor2: pq2.q.divisible (gcd (pq.p, pq2.q)) -- pq2.q /= 0
+			end
+			assert (
+					"when is not multipliable",
+					not pq.multipliable (pq2) ⇒ pq.integer_product_overflows (pq.q // gcd (pq2.p, pq.q), pq2.q // gcd (pq.p, pq2.q))
+				)
+			assert ("multipliable ok", multipliable_ok (pq, pq2))
+		end
+
 	test_divisible
 			-- Test {RATIONAL_NUMBER}.divisible.
 		note
@@ -744,6 +779,23 @@ feature -- Properties (Comparison)
 			end
 		end
 
+feature -- Properties (Relationship)
+
+	multipliable_ok (pq, pq2: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {STS_RATIONAL_NUMBER}.multipliable?
+		do
+			check
+				gcd1: attached gcd (pq2.p, pq.q) as gcd1
+				gcd2: attached gcd (pq.p, pq2.q) as gcd2
+				good_divisor: pq.q.divisible (gcd1) -- gcd /= 0 ⇐ pq.q /= 0
+				good_divisor2: pq2.q.divisible (gcd2) -- gcd2 /= 0 ⇐ pq2.q /= 0
+				unexpected_zero_product: -- Which is possible only upon an overflow.
+					(pq.q // gcd1) ⋅ (pq2.q // gcd2) ≍ zero ⇒ not pq.multipliable (pq2)
+			then
+				Result := True
+			end
+		end
+
 feature -- Properties (Operation)
 
 	modulus_ok (pq: RATIONAL_NUMBER): BOOLEAN
@@ -861,6 +913,26 @@ feature -- Conversion
 		deferred
 		ensure
 			adjusted_value: Result.value = Result.adjusted_value (v)
+		end
+
+feature -- Math
+
+	gcd (i, j: INTEGER_NUMBER): INTEGER_NUMBER
+			-- Greatest common divisor of `i' and `j'
+			-- TODO: DRY!
+		do
+			if j ≍ zero then
+				Result := i.abs
+			else
+				check
+					good_divisor: i.divisible (j) -- j /= 0
+				end
+				Result := gcd (j, i \\ j)
+			end
+		ensure
+			base: j ≍ zero implies Result ≍ i.abs
+			good_divisor: j ≭ zero implies i.divisible (j)
+			induction: j ≭ zero implies Result ≍ gcd (j, i \\ j)
 		end
 
 feature -- Anchor
