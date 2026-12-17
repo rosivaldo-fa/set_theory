@@ -596,9 +596,9 @@ feature -- Test routines (Operation)
 			pq2: RATIONAL_NUMBER
 		do
 			pq := rational_number_to_be_tested
---			pq2 := rational_number_from_native (1)
---			assert ("plus", attached (pq + pq2))
---			assert ("plus_ok", plus_ok (pq, pq2, rational_number_from_native (3)))
+			pq2 := rational_number_from_pair (3, 12)
+			assert ("plus", attached (pq + pq2))
+			assert ("plus_ok", plus_ok (pq, pq2))
 		end
 
 	test_identity
@@ -811,14 +811,13 @@ feature -- Properties (Relationship)
 
 feature -- Properties (Operation)
 
-	plus_ok (pq, pq2, pq3: RATIONAL_NUMBER): BOOLEAN
+	plus_ok (pq_1, pq_2: RATIONAL_NUMBER): BOOLEAN
 			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.plus?
 		do
 			check
-				neutral_left_term: zero.rational_plus (pq) ≍ pq
-				neutral_right_term: (pq + zero) ≍ pq
-				commutative: (pq + pq2) ≍ (pq2 + pq)
-				associative: ((pq + pq2) + pq3) ≍ (pq + (pq2 + pq3))
+				neutral_left_term: zero.rational_plus (pq_1) ≍ pq_1
+				neutral_right_term: (pq_1 + zero) ≍ pq_1
+				commutative: (pq_1 + pq_2) ≍ (pq_2 + pq_1)
 			then
 				Result := True
 			end

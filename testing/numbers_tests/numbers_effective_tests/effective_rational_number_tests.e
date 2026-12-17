@@ -409,8 +409,10 @@ feature -- Test routines (Operation)
 		end
 
 	test_plus
+			-- <Precursor>
 			-- Test {EFFECTIVE_RATIONAL_NUMBER}.plus.
 		note
+			testing: "covers/{RATIONAL_NUMBER}.plus"
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.plus"
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}

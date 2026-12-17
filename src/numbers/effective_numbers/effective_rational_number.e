@@ -260,11 +260,6 @@ feature -- Operation
 			end
 		end
 
-	plus alias "+" (n: RATIONAL_NUMBER): like rational_anchor
-			-- <Precursor>
-		do
-		end
-
 	minus alias "-" alias "−" (n: RATIONAL_NUMBER): like rational_anchor
 			-- <Precursor>
 		do
