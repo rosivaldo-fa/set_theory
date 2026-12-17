@@ -193,9 +193,14 @@ feature -- Comparison
 			end
 		end
 
-	max alias "∨" (n: RATIONAL_NUMBER): like rational_anchor
+	max alias "∨" (pq: RATIONAL_NUMBER): like rational_anchor
 			-- <Precursor>
 		do
+			if Current ≥ pq then
+				Result := Current
+			else
+				Result := pq
+			end
 		end
 
 feature -- Operation
