@@ -18,6 +18,8 @@ inherit
 			three_way_comparison,
 			min,
 			max,
+			rational_modulus,
+			rational_abs,
 			converted_integer
 		end
 

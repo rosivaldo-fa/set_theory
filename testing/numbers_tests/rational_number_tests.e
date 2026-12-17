@@ -574,7 +574,6 @@ feature -- Test routines (Operation)
 		do
 			pq := rational_number_to_be_tested
 			assert ("modulus", attached pq.modulus)
-			assert ("modulus_ok", modulus_ok (pq))
 		end
 
 	test_abs
@@ -586,7 +585,6 @@ feature -- Test routines (Operation)
 		do
 			pq := rational_number_to_be_tested
 			assert ("abs", attached pq.abs)
-			assert ("abs_ok", abs_ok (pq))
 		end
 
 	test_plus
@@ -812,28 +810,6 @@ feature -- Properties (Relationship)
 		end
 
 feature -- Properties (Operation)
-
-	modulus_ok (pq: RATIONAL_NUMBER): BOOLEAN
-			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.modulus?
-		do
-			check
-				when_negative: pq < zero implies pq.modulus ≍ - pq
-				when_non_negative: pq ≥ zero implies pq.modulus ≍ pq
-			then
-				Result := True
-			end
-		end
-
-	abs_ok (pq: RATIONAL_NUMBER): BOOLEAN
-			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.abs?
-		do
-			check
-				when_negative: pq < zero implies pq.abs ≍ - pq
-				when_non_negative: pq ≥ zero implies pq.abs ≍ pq
-			then
-				Result := True
-			end
-		end
 
 	plus_ok (pq, pq2, pq3: RATIONAL_NUMBER): BOOLEAN
 			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.plus?

@@ -296,13 +296,16 @@ feature -- Operation
 
 	modulus,
 	abs: like rational_anchor
-			-- Absolute value of current rational
-			--| Notice that this feature is not inherited. {REAL_NUMBER}.abs always yields a non-negative number (or a NaN). If `Current' is represented
-			--| by a two's-complement rational and and its value is the minimum possible value in such a representation, `abs' may yield an unexpected
-			--| value, most possibly the same (still negative) value.
-		deferred
-		ensure
---			definition: Result.value = adjusted_value (value.abs)
+			-- Distance from current rational number to the origin of the real number line
+		do
+			if Current < zero then
+				Result := - Current
+			else
+				Result := Current
+			end
+		ensure then
+			when_negative: Current < zero ⇒ Result ≍ (- Current)
+			when_non_negative: Current ≥ zero ⇒ Result ≍ Current
 		end
 
 	plus alias "+" (pq: RATIONAL_NUMBER): like rational_anchor

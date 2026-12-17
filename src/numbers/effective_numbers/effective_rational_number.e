@@ -33,6 +33,8 @@ inherit
 			min,
 			max,
 			multipliable,
+			modulus,
+			abs,
 			converted_integer
 		end
 

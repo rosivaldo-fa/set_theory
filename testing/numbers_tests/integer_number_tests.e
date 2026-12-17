@@ -756,8 +756,8 @@ feature -- Properties (Operation)
 			-- Do the properties verified within number theory hold for {INTEGER_NUMBER}.modulus?
 		do
 			check
-				when_negative: i < zero implies i.modulus ≍ - i
-				when_non_negative: i ≥ zero implies i.modulus ≍ i
+				when_negative: i < zero ⇒ i.modulus ≍ - i
+				when_non_negative: i ≥ zero ⇒ i.modulus ≍ i
 			then
 				Result := True
 			end
@@ -767,8 +767,8 @@ feature -- Properties (Operation)
 			-- Do the properties verified within number theory hold for {INTEGER_NUMBER}.abs?
 		do
 			check
-				when_negative: i < zero implies i.abs ≍ - i
-				when_non_negative: i ≥ zero implies i.abs ≍ i
+				when_negative: i < zero ⇒ i.abs ≍ - i
+				when_non_negative: i ≥ zero ⇒ i.abs ≍ i
 			then
 				Result := True
 			end
