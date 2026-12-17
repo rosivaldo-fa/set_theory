@@ -183,9 +183,14 @@ feature -- Comparison
 			end
 		end
 
-	min alias "∧" (n: RATIONAL_NUMBER): like rational_anchor
+	min alias "∧" (pq: RATIONAL_NUMBER): like rational_anchor
 			-- <Precursor>
 		do
+			if Current ≤ pq then
+				Result := Current
+			else
+				Result := pq
+			end
 		end
 
 	max alias "∨" (n: RATIONAL_NUMBER): like rational_anchor

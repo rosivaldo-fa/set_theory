@@ -176,16 +176,16 @@ feature -- Comparison
 			end
 		end
 
-	min alias "∧" (n: INTEGER_NUMBER): like integer_anchor
+	min alias "∧" (i: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>
 		do
-			create Result.make (stored_value ∧ n.value)
+			create Result.make (stored_value ∧ i.value)
 		end
 
-	max alias "∨" (n: INTEGER_NUMBER): like integer_anchor
+	max alias "∨" (i: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>
 		do
-			create Result.make (stored_value ∨ n.value)
+			create Result.make (stored_value ∨ i.value)
 		end
 
 feature -- Operation
