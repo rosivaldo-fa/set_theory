@@ -447,8 +447,10 @@ feature -- Test routines (Operation)
 		end
 
 	test_product
+			-- <Precursor>
 			-- Test {EFFECTIVE_RATIONAL_NUMBER}.product.
 		note
+			testing: "covers/{RATIONAL_NUMBER}.product"
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.product"
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}

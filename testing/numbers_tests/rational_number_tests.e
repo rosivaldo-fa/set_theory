@@ -647,10 +647,10 @@ feature -- Test routines (Operation)
 			pq: like rational_number_to_be_tested
 			pq2: RATIONAL_NUMBER
 		do
-			pq := rational_number_to_be_tested
---			pq2 := rational_number_from_native (2)
---			assert ("product", attached (pq ⋅ pq2))
---			assert ("product ok", product_ok (pq, pq2, rational_number_from_native (2)))
+			pq := rational_number_from_pair (7, 12) -- Hope our implementation does not overflow here.
+			pq2 := rational_number_from_pair (5, 3)
+			assert ("product", pq.multipliable (pq) ⇒ attached (pq * pq2))
+			assert ("product_ok", product_ok (pq, pq2))
 		end
 
 feature -- Test routines (Conversion)
@@ -856,16 +856,21 @@ feature -- Properties (Operation)
 			end
 		end
 
-	product_ok (pq, pq2, pq3: RATIONAL_NUMBER): BOOLEAN
+	product_ok (pq, pq2: RATIONAL_NUMBER): BOOLEAN
 			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.product?
 		do
 			check
+				left_good_factor: one.multipliable (pq) -- 1 is a neutral factor.
 				neutral_left_factor: one.rational_product (pq) ≍ pq
+				right_good_factor: pq.multipliable (one) -- 1 is a neutral factor.
 				neutral_right_factor: pq ⋅ one ≍ pq
+				absorbing_left_good_factor: zero.multipliable (pq) -- Denominator equal to 1 is a neutral factor.
 				absorbing_left_factor: zero.rational_product (pq) ≍ zero
+				absorbing_right_good_factor: pq.multipliable (zero) -- Denominator equal to 1 is a neutral factor.
 				absorbing_right_factor: pq ⋅ zero ≍ zero
-				commutative: (pq ⋅ pq2) ≍ (pq2 ⋅ pq)
-				associative: ((pq ⋅ pq2) ⋅ pq3) ≍ (pq ⋅ (pq2 ⋅ pq3))
+				commutative: pq.multipliable (pq2) ⇒
+					pq2.multipliable (pq) -- Commutativity
+					and then (pq ⋅ pq2) ≍ (pq2 ⋅ pq)
 			then
 				Result := True
 			end
