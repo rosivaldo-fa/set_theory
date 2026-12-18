@@ -299,11 +299,6 @@ feature -- Operation
 			end
 		end
 
-	product alias "*" alias "×" alias "⋅" (n: RATIONAL_NUMBER): like rational_anchor
-			-- <Precursor>
-		do
-		end
-
 feature -- Conversion
 
 	converted_integer (i: INTEGER_NUMBER): like integer_anchor

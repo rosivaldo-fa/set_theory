@@ -212,11 +212,6 @@ feature -- Operation
 		do
 		end
 
-	rational_product (pq: RATIONAL_NUMBER): like rational_anchor
-			-- <Precursor>
-		do
-		end
-
 	modulus,
 	abs: like integer_anchor
 			-- <Precursor>

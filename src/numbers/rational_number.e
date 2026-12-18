@@ -379,9 +379,33 @@ feature -- Operation
 
 	product alias "*" alias "×" alias "⋅" (pq: RATIONAL_NUMBER): like rational_anchor
 			-- Current rational number multiplied by `pq`
-		deferred
+			--| NOTICE: There is a precondition! If the implementation of {INTEGER_NUMBER}.product produces overflows, we may get a denominator unexpectedly
+			--| equal to `zero'. Since we can't assume that a particular overflow will consistently produce a value unequal to `zero', we better to avoid
+			--| overflows altogether.
+			--| Notice also that an occasional overflow on calculating the numerator, even if it yields a zero, does not produce an invalid rational number.
+		require
+			good_factor: multipliable (pq)
+		local
+			l_gcd1, l_gcd2: like gcd
+		do
+			l_gcd1 := gcd (p, pq.q)
+			l_gcd2 := gcd (pq.p, q)
+			check
+				non_zero_gcd1: l_gcd1 ≭ zero -- pq.q /= 0
+				non_zero_gcd2: l_gcd2 ≭ zero -- q /= 0
+				good_divisor: ((p // l_gcd1) * (pq.p // l_gcd2)).divisible ((q // l_gcd2) * (pq.q // l_gcd1)) -- q /= 0 and pq.q /= 0
+			end
+			Result := ((p // l_gcd1) * (pq.p // l_gcd2)) / ((q // l_gcd2) * (pq.q // l_gcd1))
 		ensure
---			definition: Result.value = adjusted_value (value * pq.value)
+			gcd1: attached gcd (p, pq.q) as gcd1
+			gcd2: attached gcd (pq.p, q) as gcd2
+			non_zero_gcd1: gcd1 ≭ zero -- pq.q /= 0
+			non_zero_gcd2: gcd2 ≭ zero -- q /= 0
+			good_divisor: ((p // gcd1) * (pq.p // gcd2)).divisible ((q // gcd2) * (pq.q // gcd1)) -- q /= 0 and pq.q /= 0
+			el_ratio: attached (((p // gcd1) * (pq.p // gcd2)) / ((q // gcd2) * (pq.q // gcd1))) as el_ratio
+
+			numerator: Result.p ≍ el_ratio.p
+			denominator: Result.q ≍ el_ratio.q
 		end
 
 	reciprocal,

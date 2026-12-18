@@ -230,11 +230,6 @@ feature -- Comparison
 
 feature -- Operation
 
-	rational_product (pq: RATIONAL_NUMBER): like rational_anchor
-			-- <Precursor>
-		do
-		end
-
 	integer_plus (i: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>
 		do
