@@ -429,8 +429,10 @@ feature -- Test routines (Operation)
 		end
 
 	test_minus
+			-- <Precursor>
 			-- Test {EFFECTIVE_RATIONAL_NUMBER}.minus.
 		note
+			testing: "covers/{RATIONAL_NUMBER}.minus"
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.minus"
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}

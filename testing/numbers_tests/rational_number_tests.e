@@ -622,16 +622,9 @@ feature -- Test routines (Operation)
 			pq2: RATIONAL_NUMBER
 		do
 			pq := rational_number_to_be_tested
-			pq2 := pq - one
---			if pq2.value > pq.value then -- An overflow may cause this comparison to succeed
---				pq := pq + one
---				pq2 := pq - one
---			end
-			check
-				small_enough: pq2 ≤ pq -- pq2 = pq - 1
-			end
+			pq2 := rational_number_from_pair (3, 12)
 			assert ("minus", attached (pq - pq2))
---			assert ("minus ok", minus_ok (pq, pq2, rational_number_from_native (3)))
+			assert ("minus_ok", minus_ok (pq, pq2))
 		end
 
 	test_opposite
@@ -795,7 +788,7 @@ feature -- Properties (Comparison)
 feature -- Properties (Relationship)
 
 	multipliable_ok (pq, pq2: RATIONAL_NUMBER): BOOLEAN
-			-- Do the properties verified within number theory hold for {STS_RATIONAL_NUMBER}.multipliable?
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.multipliable?
 		do
 			check
 				gcd1: attached gcd (pq2.p, pq.q) as gcd1
@@ -811,13 +804,13 @@ feature -- Properties (Relationship)
 
 feature -- Properties (Operation)
 
-	plus_ok (pq_1, pq_2: RATIONAL_NUMBER): BOOLEAN
+	plus_ok (pq, pq2: RATIONAL_NUMBER): BOOLEAN
 			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.plus?
 		do
 			check
-				neutral_left_term: zero.rational_plus (pq_1) ≍ pq_1
-				neutral_right_term: (pq_1 + zero) ≍ pq_1
-				commutative: (pq_1 + pq_2) ≍ (pq_2 + pq_1)
+				neutral_left_term: zero.rational_plus (pq) ≍ pq
+				neutral_right_term: (pq + zero) ≍ pq
+				commutative: (pq + pq2) ≍ (pq2 + pq)
 			then
 				Result := True
 			end
@@ -835,14 +828,13 @@ feature -- Properties (Operation)
 			end
 		end
 
-	minus_ok (pq, pq2, pq3: RATIONAL_NUMBER): BOOLEAN
+	minus_ok (pq, pq2: RATIONAL_NUMBER): BOOLEAN
 			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.minus?
 		do
 			check
-				zero_small_enough: zero.rational_is_less_equal (pq) -- By definition.
+				quasi_neutral_minuend: zero.rational_minus (pq) ≍ - pq
 				neutral_subtrahend: (pq - zero) ≍ pq
-				oppositely_homomorphic: pq2 ≤ pq and pq3 ≤ pq ⇒ (pq3 ≤ pq2 ⇒ (pq - pq3) ≥ (pq - pq2))
-				oppositely_isomorphic: pq2 ≤ pq and pq3 ≤ pq ⇒ (pq3 < pq2 ⇒ pq - pq3 > pq - pq2)
+				quasi_commutative: (pq - pq2).abs ≍ (pq2 - pq).abs
 			then
 				Result := True
 			end

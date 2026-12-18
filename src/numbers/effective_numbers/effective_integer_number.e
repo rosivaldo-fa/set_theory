@@ -207,11 +207,6 @@ feature -- Operation
 			Result := Result.abs
 		end
 
-	rational_minus (pq: RATIONAL_NUMBER): like rational_anchor
-			-- <Precursor>
-		do
-		end
-
 	rational_opposite: like rational_anchor
 			-- <Precursor>
 		do
