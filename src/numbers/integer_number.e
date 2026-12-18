@@ -31,7 +31,8 @@ inherit
 			plus as rational_plus,
 			minus as rational_minus,
 			opposite as rational_opposite,
-			product as rational_product
+			product as rational_product,
+			quotient as rational_quotient
 		redefine
 			identity
 		end

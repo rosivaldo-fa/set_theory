@@ -43,6 +43,7 @@ inherit
 			test_minus,
 			test_opposite,
 			test_product,
+			test_quotient,
 			test_to_natural_number,
 			multipliable_ok
 		end
@@ -452,6 +453,16 @@ feature -- Test routines (Operation)
 		note
 			testing: "covers/{RATIONAL_NUMBER}.product"
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.product"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_quotient
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.quotient.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.quotient"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.quotient"
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}
 		end

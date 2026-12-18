@@ -653,6 +653,23 @@ feature -- Test routines (Operation)
 			assert ("product_ok", product_ok (pq, pq2))
 		end
 
+	test_quotient
+			-- Test {RATIONAL_NUMBER}.quotient.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.quotient"
+		local
+			pq: like rational_number_to_be_tested
+			pq2: RATIONAL_NUMBER
+		do
+			pq := rational_number_from_pair (7, 12) -- Hope our implementation does not overflow here.
+			pq2 := rational_number_from_pair (3, 5)
+			check
+				good_divisor: pq.divisible (pq2) -- pq2.is_invertible and then multipliable (pq2.inverse)) -- Please see `test_divisible'.
+			end
+			assert ("quotient", attached (pq / pq2))
+			assert ("quotient_ok", quotient_ok (pq))
+		end
+
 feature -- Test routines (Conversion)
 
 	test_to_natural_number
@@ -871,6 +888,18 @@ feature -- Properties (Operation)
 				commutative: pq.multipliable (pq2) ⇒
 					pq2.multipliable (pq) -- Commutativity
 					and then (pq ⋅ pq2) ≍ (pq2 ⋅ pq)
+			then
+				Result := True
+			end
+		end
+
+	quotient_ok (pq: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.quotient?
+		do
+			check
+				absorbing_dividend: zero.rational_divisible (pq) ⇒ zero.rational_quotient (pq) ≍ zero
+					good_divisor: pq.divisible (one) -- 1 is an invertible, neutral factor.
+				neutral_divisor: (pq / one) ≍ pq
 			then
 				Result := True
 			end
