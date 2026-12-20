@@ -74,6 +74,7 @@ feature -- Test routines (All)
 			test_max_value
 			test_out
 			test_debug_output
+			test_as_rational_number
 		end
 
 feature -- Test routines (Initialization)
@@ -420,12 +421,37 @@ feature -- Test routines (Operation)
 
 feature -- Test routines (Conversion)
 
+	test_as_rational_number
+			-- Test {EFFECTIVE_INTEGER_NUMBER}.as_rational_number.
+		note
+			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.as_rational_number"
+		local
+			i: like integer_number_to_be_tested
+		do
+			i := integer_number_to_be_tested
+			assert ("as_rational_number", attached i.as_rational_number)
+			assert ("integer_as_rational", attached integer_as_rational (i))
+			assert ("as_rational_number_ok", as_rational_number_ok (i))
+		end
+
 	test_to_natural_number
 			-- Test {EFFECTIVE_INTEGER_NUMBER}.to_natural_number.
 		note
 			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.to_natural_number"
 		do
 			Precursor {INTEGER_NUMBER_TESTS}
+		end
+
+feature -- Properties (Conversion)
+
+	as_rational_number_ok (i: EFFECTIVE_INTEGER_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {EFFECTIVE_INTEGER_NUMBER}.as_rational?
+		do
+			check
+				is_integer: i.as_rational_number.is_integer
+			then
+				Result := True
+			end
 		end
 
 feature -- Factory (element to be tested)
@@ -456,6 +482,14 @@ feature -- Conversion
 		ensure
 			class
 			same_integer_number: Result ≍ i
+		end
+
+	integer_as_rational (i: EFFECTIVE_INTEGER_NUMBER): EFFECTIVE_RATIONAL_NUMBER
+			-- `i' converted to an {RATIONAL_NUMBER}
+		do
+			Result := i
+		ensure
+			definition: Result ≍ i
 		end
 
 feature -- Anchor

@@ -36,7 +36,8 @@ create
 
 convert
 	make ({INTEGER}),
-	make_from_reference ({INTEGER_NUMBER})
+	make_from_reference ({INTEGER_NUMBER}),
+	as_rational_number: {EFFECTIVE_RATIONAL_NUMBER}
 
 feature {NONE} -- Initialization
 
@@ -144,10 +145,7 @@ feature -- Comparison
 	rational_min (pq: RATIONAL_NUMBER): like rational_anchor
 			-- <Precursor>
 		do
-			if pq ≥ Current then
-			else
-				Result := pq
-			end
+			Result := as_rational_number ∧ pq
 		end
 
 	rational_max (pq: RATIONAL_NUMBER): like rational_anchor
@@ -269,6 +267,15 @@ feature -- Operation
 		end
 
 feature -- Conversion
+
+	as_rational_number: like Rational_anchor
+			-- Current integer number represented as a rational number
+		do
+			create Result.make (Current, One)
+		ensure
+			numerator: Result.p ≍ Current
+			denominator: Result.q ≍ One
+		end
 
 	to_natural_number: like Natural_anchor
 			-- <Precursor>
