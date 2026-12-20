@@ -81,6 +81,7 @@ feature -- Test routines (All)
 			test_converted_integer
 			test_gcd
 			test_div
+			test_rem
 		end
 
 feature -- Test routines (Primitive)
@@ -763,6 +764,21 @@ feature -- Test routines (Math)
 			assert ("div", rational_number_to_be_tested.div (i, j) ≍ integer_number_from_native (2))
 		end
 
+	test_rem
+			-- Test {RATIONAL_NUMBER}.rem.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.rem"
+		local
+			pq: like rational_number_to_be_tested
+			i, j: INTEGER_NUMBER
+		do
+			pq := rational_number_to_be_tested
+			i := integer_number_from_native (112)
+			j := integer_number_from_native (39)
+			assert ("rem", rational_number_to_be_tested.rem (i, j) ≍ integer_number_from_native (34))
+			assert ("div ok", rem_ok (pq, i, j))
+		end
+
 feature -- Properties (Membership)
 
 	is_not_in_ok (pq: RATIONAL_NUMBER; s: SET [RATIONAL_NUMBER]): BOOLEAN
@@ -1013,6 +1029,19 @@ feature -- Properties (Math)
 			then
 				Result := True
 			end
+		end
+
+	rem_ok (pq: RATIONAL_NUMBER; i, j: INTEGER_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.rem?
+		do
+			if i.divisible (j) then
+				check
+					consistent: (pq.div (i, j) ⋅ j + pq.rem (i, j)) ≍ i
+					identity: pq.rem (pq.rem (i, j), j) ≍ pq.rem (i, j)
+				then
+				end
+			end
+			Result := True
 		end
 
 feature {NONE} -- Factory (element to be tested)

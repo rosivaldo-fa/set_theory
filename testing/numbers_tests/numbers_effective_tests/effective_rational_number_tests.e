@@ -51,6 +51,7 @@ inherit
 			test_converted_integer,
 			test_gcd,
 			test_div,
+			test_rem,
 			multipliable_ok
 		end
 
@@ -543,6 +544,16 @@ feature -- Test routines (Math)
 		note
 			testing: "covers/{RATIONAL_NUMBER}.div"
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.div"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_rem
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.rem.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.rem"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.rem"
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}
 		end
