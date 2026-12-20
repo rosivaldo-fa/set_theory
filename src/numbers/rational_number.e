@@ -441,12 +441,17 @@ feature -- Operation
 
 feature -- Conversion
 
-	converted_integer (i: INTEGER_NUMBER): like integer_anchor
-			-- `i' converted to a integer number like `integer_anchor'
+	to_integer_number: like integer_anchor
+			-- Current rational number converted to an integer number
+		require
+			is_integer: is_integer
 		do
-			Result := i
+			check
+				good_divisor: p.divisible (q) -- Class invariant
+			end
+			Result := p // q
 		ensure
-			definition: Result.value = integer_anchor.adjusted_value (i.value)
+			definition: Result ≍ (p // q)
 		end
 
 	to_natural_number: like natural_anchor
@@ -456,6 +461,14 @@ feature -- Conversion
 		deferred
 		ensure
 --			definition: Result.value.as_rational_32 = value -- TODO: Make it more general.
+		end
+
+	converted_integer (i: INTEGER_NUMBER): like integer_anchor
+			-- `i' converted to a integer number like `integer_anchor'
+		do
+			Result := i
+		ensure
+			definition: Result.value = integer_anchor.adjusted_value (i.value)
 		end
 
 feature -- Math

@@ -76,6 +76,7 @@ feature -- Test routines (All)
 			test_product
 			test_reciprocal
 			test_inverse
+			test_to_integer_number
 			test_to_natural_number
 		end
 
@@ -697,6 +698,17 @@ feature -- Test routines (Operation)
 		end
 
 feature -- Test routines (Conversion)
+
+	test_to_integer_number
+			-- Test {RATIONAL_NUMBER}.to_integer_number.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.to_integer_number"
+		local
+			pq: like rational_number_to_be_tested
+		do
+			pq := rational_number_to_be_tested
+			assert ("to_integer_number", pq.is_integer ⇒ attached pq.to_integer_number)
+		end
 
 	test_to_natural_number
 			-- Test {RATIONAL_NUMBER}.to_natural_number.
