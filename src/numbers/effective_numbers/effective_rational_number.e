@@ -299,7 +299,7 @@ feature -- Operation
 			end
 		end
 
-feature -- Conversion
+feature -- Factory
 
 	converted_integer (i: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>

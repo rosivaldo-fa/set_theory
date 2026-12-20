@@ -78,6 +78,7 @@ feature -- Test routines (All)
 			test_inverse
 			test_to_integer_number
 			test_to_natural_number
+			test_converted_integer
 		end
 
 feature -- Test routines (Primitive)
@@ -719,6 +720,16 @@ feature -- Test routines (Conversion)
 		do
 			pq := rational_number_from_pair (36, 12)
 			assert ("to_natural_number", pq.is_integer ⇒ attached pq.to_natural_number)
+		end
+
+feature -- Test routines (Factory)
+
+	test_converted_integer
+			-- Test {RATIONAL_NUMBER}.converted_integer.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.converted_integer"
+		do
+			assert ("converted_integer", attached rational_number_to_be_tested.converted_integer (integer_number_from_native (92)))
 		end
 
 feature -- Properties (Membership)

@@ -470,6 +470,8 @@ feature -- Conversion
 			definition: Result ≍ (p // q).to_natural_number
 		end
 
+feature -- Factory
+
 	converted_integer (i: INTEGER_NUMBER): like integer_anchor
 			-- `i' converted to a integer number like `integer_anchor'
 		do

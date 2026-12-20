@@ -48,6 +48,7 @@ inherit
 			test_inverse,
 			test_to_integer_number,
 			test_to_natural_number,
+			test_converted_integer,
 			multipliable_ok
 		end
 
@@ -508,6 +509,16 @@ feature -- Test routines (Conversion)
 		note
 			testing: "covers/{RATIONAL_NUMBER}.to_natural_number"
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.to_natural_number"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+feature -- Test routines (Factory)
+
+	test_converted_integer
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.converted_integer.
+		note
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.converted_integer"
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}
 		end
