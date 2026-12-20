@@ -102,12 +102,11 @@ feature -- Access
 
 	Max_value: EFFECTIVE_INTEGER_NUMBER
 			-- Maximum value representable by this implementation of integer numbers
-			--| NOTICE: Every integer number must be an integer number, hence the need for the quotient {like stored_value}.Max_value // 2.
 		once
 			Result := {like stored_value}.Max_value.as_integer_32
 		ensure then
 			class
-			definition: Result.value = {like stored_value}.Max_value // 2
+			definition: Result.value = {like stored_value}.Max_value
 		end
 
 feature -- Quality

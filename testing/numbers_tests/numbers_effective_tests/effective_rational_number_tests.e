@@ -84,8 +84,6 @@ feature -- Test routines (All)
 			test_default_create
 			test_make
 			test_make_from_reference
-			test_min_value
-			test_max_value
 			test_out
 			test_debug_output
 		end
@@ -189,24 +187,6 @@ feature -- Test routines (Access)
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.one"
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}
-		end
-
-	test_min_value
-			-- Test {EFFECTIVE_RATIONAL_NUMBER}.min_value.
-		note
-			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.min_value"
-		do
-			assert ("min_value", attached rational_number_to_be_tested.min_value)
-			assert ("class min_value", attached {EFFECTIVE_RATIONAL_NUMBER}.min_value)
-		end
-
-	test_max_value
-			-- Test {EFFECTIVE_RATIONAL_NUMBER}.max_value.
-		note
-			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.max_value"
-		do
-			assert ("max_value", attached rational_number_to_be_tested.Max_value)
-			assert ("class max_value", attached {EFFECTIVE_RATIONAL_NUMBER}.Max_value)
 		end
 
 feature -- Test routines (Quality)

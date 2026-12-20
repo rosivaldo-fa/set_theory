@@ -129,24 +129,6 @@ feature -- Access
 			class
 		end
 
-	Min_value: EFFECTIVE_RATIONAL_NUMBER
-			-- Minimum value representable by this implementation of rational numbers
-		require else
-			Min_value_exists: True
-		once
-		ensure then
-			class
-			definition: Result ≍ (- Max_value - One)
-		end
-
-	Max_value: EFFECTIVE_RATIONAL_NUMBER
-			-- Maximum value representable by this implementation of rational numbers
-			--| NOTICE: Every rational number must be a rational number, hence the need for the quotient {like stored_value}.Max_value \\ 2.
-		once
-		ensure then
-			class
-		end
-
 feature -- Output
 
 	out: STRING
