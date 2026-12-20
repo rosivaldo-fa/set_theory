@@ -706,7 +706,7 @@ feature -- Test routines (Conversion)
 		local
 			pq: like rational_number_to_be_tested
 		do
-			pq := rational_number_from_pair (36, 12)
+			pq := rational_number_from_pair (-36, 12)
 			assert ("to_integer_number", pq.is_integer ⇒ attached pq.to_integer_number)
 		end
 
@@ -717,12 +717,8 @@ feature -- Test routines (Conversion)
 		local
 			pq: like rational_number_to_be_tested
 		do
---			pq := rational_number_from_native (43)
---			assert ("pq.is_natural", pq.is_natural)
---			assert ("pq.to_natural_number", attached pq.to_natural_number)
-
-			pq := rational_number_to_be_tested
-			assert ("to_natural_number", pq.is_natural ⇒ attached pq.to_natural_number)
+			pq := rational_number_from_pair (36, 12)
+			assert ("to_natural_number", pq.is_integer ⇒ attached pq.to_natural_number)
 		end
 
 feature -- Properties (Membership)

@@ -503,8 +503,10 @@ feature -- Test routines (Conversion)
 		end
 
 	test_to_natural_number
+			-- <Precursor>
 			-- Test {EFFECTIVE_RATIONAL_NUMBER}.to_natural_number.
 		note
+			testing: "covers/{RATIONAL_NUMBER}.to_natural_number"
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.to_natural_number"
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}
