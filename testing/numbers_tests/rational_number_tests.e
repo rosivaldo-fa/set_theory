@@ -746,9 +746,17 @@ feature -- Test routines (Math)
 			i := integer_number_from_native (15)
 			j := integer_number_from_native (48)
 			pq := rational_number_to_be_tested
-			assert ("gcd", attached pq.gcd (i, j))
+			assert ("gcd", pq.gcd (i, j) ≍ integer_number_from_native (3))
 			assert ("gcd_ok", gcd_ok (pq, i, j, integer_number_from_native (39)))
 		end
+
+--	test_div
+--			-- Test {RATIONAL_NUMBER}.div.
+--		note
+--			testing: "covers/{RATIONAL_NUMBER}.div"
+--		do
+--			assert ("div", attached rational_number_to_be_tested.div (i, j))
+--		end
 
 feature -- Properties (Membership)
 
