@@ -52,6 +52,7 @@ inherit
 			test_gcd,
 			test_div,
 			test_rem,
+			test_integer_product_overflows,
 			multipliable_ok
 		end
 
@@ -554,6 +555,18 @@ feature -- Test routines (Math)
 		note
 			testing: "covers/{RATIONAL_NUMBER}.rem"
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.rem"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+feature -- Test routines (Predicate)
+
+	test_integer_product_overflows
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.integer_product_overflows.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.integer_product_overflows"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.integer_product_overflows"
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}
 		end

@@ -82,6 +82,7 @@ feature -- Test routines (All)
 			test_gcd
 			test_div
 			test_rem
+			test_integer_product_overflows
 		end
 
 feature -- Test routines (Primitive)
@@ -779,6 +780,124 @@ feature -- Test routines (Math)
 			assert ("div ok", rem_ok (pq, i, j))
 		end
 
+feature -- Test routines (Predicate)
+
+	test_integer_product_overflows
+			-- Test {RATIONAL_NUMBER}.integer_product_overflows.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.integer_product_overflows"
+		local
+			pq: like rational_number_to_be_tested
+			i, j: INTEGER_NUMBER
+		do
+			pq := rational_number_to_be_tested
+			i := integer_number_from_native (-60)
+			j := integer_number_from_native (-3)
+			if i.max_value_exists then
+				check
+					good_divisor1: i.max_value.divisible (j) -- j < 0
+				end
+				i := i ∧ i.max_value // j - one
+				assert ("i, j < 0; overflow", pq.integer_product_overflows (i, j))
+				assert ("i, j < 0; overflow ok", integer_product_overflows_ok (pq, i, j))
+			end
+
+			j := integer_number_from_native (3)
+			if i.min_value_exists then
+				check
+					good_divisor2: i.min_value.divisible (j) -- j > 0
+				end
+				i := i ∧ i.min_value // j - one
+				assert ("i < 0 < j; overflow", pq.integer_product_overflows (i, j))
+				assert ("i < 0 < j; overflow ok", integer_product_overflows_ok (pq, i, j))
+			end
+
+			i := integer_number_from_native (60)
+			j := integer_number_from_native (-3)
+			if i.min_value_exists then
+				check
+					good_divisor3: i.min_value.divisible (j) -- j < 0
+				end
+				i := i ∨ i.min_value // j + one
+				assert ("j < - 1 < 0 < i; overflow", pq.integer_product_overflows (i, j))
+				assert ("j < - 1 < 0 < i; overflow ok", integer_product_overflows_ok (pq, i, j))
+			end
+
+			j := integer_number_from_native (3)
+			if i.max_value_exists then
+				check
+					good_divisor4: i.max_value.divisible (j) -- j > 0
+				end
+				i := i ∨ i.max_value // j + one
+				assert ("0 < i, j; overflow", pq.integer_product_overflows (i, j))
+				assert ("0 < i, j; overflow ok", integer_product_overflows_ok (pq, i, j))
+			end
+
+			i := integer_number_from_native (-40)
+			j := integer_number_from_native (-3)
+			if i.max_value_exists then
+				check
+					good_divisor5: i.max_value.divisible (j) -- j < 0
+				end
+				i := i ∨ i.max_value // j
+				assert ("i, j < 0; no overflow", not pq.integer_product_overflows (i, j))
+				assert ("i, j < 0; no overflow ok", integer_product_overflows_ok (pq, i, j))
+			end
+
+			j := zero
+			assert ("i < 0 = j; no overflow", not pq.integer_product_overflows (i, j))
+			assert ("i < 0 = j; no overflow ok", integer_product_overflows_ok (pq, i, j))
+
+			j := integer_number_from_native (3)
+			if i.min_value_exists then
+				check
+					good_divisor6: i.min_value.divisible (j) -- j > 0
+				end
+				i := i ∨ i.min_value // j
+				assert ("i < 0 < j; no overflow", not pq.integer_product_overflows (i, j))
+				assert ("i < 0 < j; no overflow ok", integer_product_overflows_ok (pq, i, j))
+			end
+
+			i := zero
+			assert ("i = 0; no overflow", not pq.integer_product_overflows (i, j))
+			assert ("i = 0; no overflow ok", integer_product_overflows_ok (pq, i, j))
+
+			i := integer_number_from_native (40)
+			j := integer_number_from_native (-3)
+			if i.min_value_exists then
+				check
+					good_divisor: i.min_value.divisible (j) -- j < 0
+				end
+				i := i ∧ i.min_value // j
+				assert ("j < - 1 < 0 < i; no overflow", not pq.integer_product_overflows (i, j))
+				assert ("j < - 1 < 0 < i; no overflow ok", integer_product_overflows_ok (pq, i, j))
+			end
+
+			j := - one
+			assert ("- 1 = j < 0 < i; no overflow", not pq.integer_product_overflows (i, j))
+			assert ("- 1 = j < 0 < i; no overflow ok", integer_product_overflows_ok (pq, i, j))
+
+			j := zero
+			assert ("j = 0 < i; no overflow", not pq.integer_product_overflows (i, j))
+			assert ("j = 0 < i; no overflow ok", integer_product_overflows_ok (pq, i, j))
+
+			j := integer_number_from_native (3)
+			if i.max_value_exists then
+				check
+					good_divisor8: i.max_value.divisible (j) -- j > 0
+				end
+				i := i ∧ i.max_value // j
+				assert ("0 < i, j; no overflow", not pq.integer_product_overflows (i, j))
+				assert ("0 < i, j; no overflow ok", integer_product_overflows_ok (pq, i, j))
+			end
+
+			i := integer_number_from_native (75)
+			j := integer_number_from_native (-13)
+			pq := rational_number_to_be_tested
+			assert ("product_overflows", pq.integer_product_overflows (i, j) ⇒ True)
+			assert ("integer_product_overflows_ok", integer_product_overflows_ok (pq, i, j))
+		end
+
 feature -- Properties (Membership)
 
 	is_not_in_ok (pq: RATIONAL_NUMBER; s: SET [RATIONAL_NUMBER]): BOOLEAN
@@ -1042,6 +1161,18 @@ feature -- Properties (Math)
 				end
 			end
 			Result := True
+		end
+
+feature -- Properties (Predicate)
+
+	integer_product_overflows_ok (pq: RATIONAL_NUMBER; i, j: INTEGER_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.integer_product_overflows?
+		do
+			check
+				unexpected_zero_product: i ≭ i.zero and j ≭ i.zero and i ⋅ j ≍ i.zero ⇒ pq.integer_product_overflows (i, j)
+			then
+				Result := True
+			end
 		end
 
 feature {NONE} -- Factory (element to be tested)
