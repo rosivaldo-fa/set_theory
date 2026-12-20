@@ -44,6 +44,8 @@ inherit
 			test_opposite,
 			test_product,
 			test_quotient,
+			test_reciprocal,
+			test_inverse,
 			test_to_natural_number,
 			multipliable_ok
 		end
@@ -463,6 +465,26 @@ feature -- Test routines (Operation)
 		note
 			testing: "covers/{RATIONAL_NUMBER}.quotient"
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.quotient"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_reciprocal
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.reciprocal.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.reciprocal"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.reciprocal"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+	test_inverse
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.inverse.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.inverse"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.inverse"
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}
 		end

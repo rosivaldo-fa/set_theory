@@ -74,6 +74,8 @@ feature -- Test routines (All)
 			test_minus
 			test_opposite
 			test_product
+			test_reciprocal
+			test_inverse
 			test_to_natural_number
 		end
 
@@ -670,6 +672,30 @@ feature -- Test routines (Operation)
 			assert ("quotient_ok", quotient_ok (pq))
 		end
 
+	test_reciprocal
+			-- Test {RATIONAL_NUMBER}.reciprocal.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.reciprocal"
+		local
+			pq: like rational_number_to_be_tested
+		do
+			pq := rational_number_to_be_tested
+			assert ("reciprocal", pq.is_invertible ⇒ attached pq.reciprocal)
+			assert ("reciprocal ok", reciprocal_ok (pq))
+		end
+
+	test_inverse
+			-- Test {RATIONAL_NUMBER}.inverse.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.inverse"
+		local
+			pq: like rational_number_to_be_tested
+		do
+			pq := rational_number_to_be_tested
+			assert ("inverse", pq.is_invertible ⇒ attached pq.inverse)
+			assert ("inverse ok", inverse_ok (pq))
+		end
+
 feature -- Test routines (Conversion)
 
 	test_to_natural_number
@@ -898,8 +924,28 @@ feature -- Properties (Operation)
 		do
 			check
 				absorbing_dividend: zero.rational_divisible (pq) ⇒ zero.rational_quotient (pq) ≍ zero
-					good_divisor: pq.divisible (one) -- 1 is an invertible, neutral factor.
+				good_divisor: pq.divisible (one) -- 1 is an invertible, neutral factor.
 				neutral_divisor: (pq / one) ≍ pq
+			then
+				Result := True
+			end
+		end
+
+	reciprocal_ok (pq: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.reciprocal?
+		do
+			check
+				neutral_result: pq.is_invertible ⇒ pq ⋅ pq.reciprocal ≍ one
+			then
+				Result := True
+			end
+		end
+
+	inverse_ok (pq: RATIONAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.inverse?
+		do
+			check
+				neutral_result: pq.is_invertible ⇒ pq ⋅ pq.inverse ≍ one
 			then
 				Result := True
 			end
@@ -971,4 +1017,5 @@ note
 		(see https://www.eiffel.com/licensing/forum.txt)
 		]"
 	source: "https://github.com/rosivaldo-fa/set_theory"
+
 end
