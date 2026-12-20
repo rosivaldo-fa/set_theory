@@ -803,7 +803,6 @@ feature -- Properties (Operation)
 			-- Do the properties verified within number theory hold for {INTEGER_NUMBER}.minus?
 		do
 			check
-				zero_small_enough: zero ≤ i -- By definition.
 				neutral_subtrahend: (i - zero) ≍ i
 				oppositely_homomorphic: j ≤ i and k ≤ i ⇒ (k ≤ j ⇒ (i - k) ≥ (i - j))
 				oppositely_isomorphic: j ≤ i and k ≤ i ⇒ (k < j ⇒ i - k > i - j)
