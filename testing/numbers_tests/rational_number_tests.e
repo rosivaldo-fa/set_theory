@@ -706,7 +706,7 @@ feature -- Test routines (Conversion)
 		local
 			pq: like rational_number_to_be_tested
 		do
-			pq := rational_number_to_be_tested
+			pq := rational_number_from_pair (36, 12)
 			assert ("to_integer_number", pq.is_integer ⇒ attached pq.to_integer_number)
 		end
 

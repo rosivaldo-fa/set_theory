@@ -458,9 +458,16 @@ feature -- Conversion
 			-- Current rational number converted to a natural number
 		require
 			is_natural: is_natural
-		deferred
+		do
+			check
+				good_divisor: p.divisible (q) -- Class invariant
+				p_over_q_is_natural: is_natural -- Current.is_natural
+			end
+			Result := (p // q).to_natural_number
 		ensure
---			definition: Result.value.as_rational_32 = value -- TODO: Make it more general.
+			good_divisor: p.divisible (q) -- Class invariant
+			p_over_q_is_natural: is_natural -- Current.is_natural
+			definition: Result ≍ (p // q).to_natural_number
 		end
 
 	converted_integer (i: INTEGER_NUMBER): like integer_anchor

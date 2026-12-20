@@ -313,11 +313,6 @@ feature -- Conversion
 			class
 		end
 
-	to_natural_number: like Natural_anchor
-			-- <Precursor>
-		do
-		end
-
 feature -- Anchor
 
 	rational_anchor: EFFECTIVE_RATIONAL_NUMBER

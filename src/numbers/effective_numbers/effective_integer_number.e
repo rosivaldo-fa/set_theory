@@ -271,18 +271,18 @@ feature -- Operation
 
 feature -- Conversion
 
+	to_natural_number: like Natural_anchor
+			-- <Precursor>
+		do
+			Result := value.as_natural_32 -- TODO: Make it more general.
+		end
+
 	converted_integer (i: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>
 		do
 			Result := {EFFECTIVE_RATIONAL_NUMBER}.converted_integer (i)
 		ensure then
 			class
-		end
-
-	to_natural_number: like Natural_anchor
-			-- <Precursor>
-		do
-			Result := value.as_natural_32 -- TODO: Make it more general.
 		end
 
 feature -- Implementation

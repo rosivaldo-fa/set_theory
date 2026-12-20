@@ -33,6 +33,8 @@ inherit
 			opposite as rational_opposite,
 			product as rational_product,
 			quotient as rational_quotient
+		undefine
+			to_natural_number
 		redefine
 			identity
 		end
