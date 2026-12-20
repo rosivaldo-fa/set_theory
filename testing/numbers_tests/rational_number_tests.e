@@ -80,6 +80,7 @@ feature -- Test routines (All)
 			test_to_natural_number
 			test_converted_integer
 			test_gcd
+			test_div
 		end
 
 feature -- Test routines (Primitive)
@@ -750,13 +751,17 @@ feature -- Test routines (Math)
 			assert ("gcd_ok", gcd_ok (pq, i, j, integer_number_from_native (39)))
 		end
 
---	test_div
---			-- Test {RATIONAL_NUMBER}.div.
---		note
---			testing: "covers/{RATIONAL_NUMBER}.div"
---		do
---			assert ("div", attached rational_number_to_be_tested.div (i, j))
---		end
+	test_div
+			-- Test {RATIONAL_NUMBER}.div.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.div"
+		local
+			i, j: INTEGER_NUMBER
+		do
+			i := integer_number_from_native (112)
+			j := integer_number_from_native (39)
+			assert ("div", rational_number_to_be_tested.div (i, j) ≍ integer_number_from_native (2))
+		end
 
 feature -- Properties (Membership)
 
