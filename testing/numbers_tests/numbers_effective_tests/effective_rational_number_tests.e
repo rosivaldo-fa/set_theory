@@ -49,6 +49,7 @@ inherit
 			test_to_integer_number,
 			test_to_natural_number,
 			test_converted_integer,
+			test_gcd,
 			multipliable_ok
 		end
 
@@ -519,6 +520,18 @@ feature -- Test routines (Factory)
 			-- Test {EFFECTIVE_RATIONAL_NUMBER}.converted_integer.
 		note
 			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.converted_integer"
+		do
+			Precursor {RATIONAL_NUMBER_TESTS}
+		end
+
+feature -- Test routines (Math)
+
+	test_gcd
+			-- <Precursor>
+			-- Test {EFFECTIVE_RATIONAL_NUMBER}.gcd.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.gcd"
+			testing: "covers/{EFFECTIVE_RATIONAL_NUMBER}.gcd"
 		do
 			Precursor {RATIONAL_NUMBER_TESTS}
 		end

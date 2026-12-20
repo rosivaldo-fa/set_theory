@@ -79,6 +79,7 @@ feature -- Test routines (All)
 			test_to_integer_number
 			test_to_natural_number
 			test_converted_integer
+			test_gcd
 		end
 
 feature -- Test routines (Primitive)
@@ -732,6 +733,23 @@ feature -- Test routines (Factory)
 			assert ("converted_integer", attached rational_number_to_be_tested.converted_integer (integer_number_from_native (92)))
 		end
 
+feature -- Test routines (Math)
+
+	test_gcd
+			-- Test {RATIONAL_NUMBER}.gcd.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.gcd"
+		local
+			pq: like rational_number_to_be_tested
+			i, j: INTEGER_NUMBER
+		do
+			i := integer_number_from_native (15)
+			j := integer_number_from_native (48)
+			pq := rational_number_to_be_tested
+			assert ("gcd", attached pq.gcd (i, j))
+			assert ("gcd_ok", gcd_ok (pq, i, j, integer_number_from_native (39)))
+		end
+
 feature -- Properties (Membership)
 
 	is_not_in_ok (pq: RATIONAL_NUMBER; s: SET [RATIONAL_NUMBER]): BOOLEAN
@@ -965,6 +983,20 @@ feature -- Properties (Operation)
 		do
 			check
 				neutral_result: pq.is_invertible ⇒ pq ⋅ pq.inverse ≍ one
+			then
+				Result := True
+			end
+		end
+
+feature -- Properties (Math)
+
+	gcd_ok (pq: RATIONAL_NUMBER; i, j, k: INTEGER_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {RATIONAL_NUMBER}.gcd?
+		do
+			check
+				common_divisor: k | i and k | j ⇒ k | pq.gcd (i, j)
+				commutative: pq.gcd (i, j) ≍ pq.gcd (j, i)
+				associative: pq.gcd (i, pq.gcd (j, k)) ≍ pq.gcd (pq.gcd (i, j), k)
 			then
 				Result := True
 			end
