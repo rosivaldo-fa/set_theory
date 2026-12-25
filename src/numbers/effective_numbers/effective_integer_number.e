@@ -151,10 +151,7 @@ feature -- Comparison
 	rational_max (pq: RATIONAL_NUMBER): like rational_anchor
 			-- <Precursor>
 		do
-			if pq ≤ Current then
-			else
-				Result := pq
-			end
+			Result := as_rational_number ∨ pq
 		end
 
 	rational_three_way_comparison (pq: RATIONAL_NUMBER): like integer_anchor
@@ -199,14 +196,13 @@ feature -- Operation
 	rational_abs: like rational_anchor
 			-- <Precursor>
 		do
---			TODO: Result := as_rational_number.abs
-			create Result.make (Current, One)
-			Result := Result.abs
+			Result := as_rational_number.abs
 		end
 
 	rational_opposite: like rational_anchor
 			-- <Precursor>
 		do
+			Result := - as_rational_number
 		end
 
 	modulus,

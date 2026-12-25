@@ -50,6 +50,15 @@ inherit
 		redefine
 			test_all,
 			test_sign,
+			test_is_invertible,
+			test_is_natural,
+			test_rational_is_less,
+			test_rational_is_less_equal,
+			test_rational_is_greater,
+			test_rational_is_greater_equal,
+			test_rational_three_way_comparison,
+			test_rational_min,
+			test_rational_max,
 			test_integer_is_less,
 			test_integer_is_less_equal,
 			test_integer_is_greater,
@@ -57,9 +66,13 @@ inherit
 			test_integer_three_way_comparison,
 			test_integer_min,
 			test_integer_max,
+			test_rational_divisible,
+			test_multipliable,
 			test_integer_divides,
+			test_quotient,
+			test_rational_product,
+			test_rational_quotient,
 			test_integer_minus,
-			test_is_natural,
 			test_identity
 		end
 
@@ -77,6 +90,13 @@ feature -- Access
 		deferred
 		ensure then
 			one: Result.value = 1
+		end
+
+	two: like natural_number_to_be_tested
+			-- The natural number 2
+		deferred
+		ensure then
+			one: Result.value = 2
 		end
 
 feature -- Test routines (All)
@@ -198,6 +218,26 @@ feature -- Test routines (Access)
 
 feature -- Test routines (Quality)
 
+	test_is_invertible
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.is_invertible.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_invertible"
+			testing: "covers/{INTEGER_NUMBER}.is_invertible"
+			testing: "covers/{NATURAL_NUMBER}.is_invertible"
+		local
+			n: like natural_number_to_be_tested
+		do
+			n := natural_number_from_native (4)
+			assert ("n.is_invertible", n.is_invertible)
+
+			n := natural_number_from_native (0)
+			assert ("not n.is_invertible", not n.is_invertible)
+
+			n := natural_number_to_be_tested
+			assert ("is_invertible", n.is_invertible ⇒ True)
+		end
+
 	test_is_natural
 			-- Test {NATURAL_NUMBER}.is_natural.
 		note
@@ -217,6 +257,226 @@ feature -- Test routines (Quality)
 		end
 
 feature -- Test routines (Comparison)
+
+	test_rational_is_less
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.rational_is_less.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_less"
+			testing: "covers/{INTEGER_NUMBER}.rational_is_less"
+			testing: "covers/{NATURAL_NUMBER}.rational_is_less"
+		local
+			n: like natural_number_to_be_tested
+			pq: RATIONAL_NUMBER
+		do
+			n := natural_number_from_native (2)
+			pq := rational_number_from_pair (24, 8)
+			assert ("n < pq", n.rational_is_less (pq))
+			assert ("n < pq ok", rational_is_less_ok (n, pq, rational_number_from_pair (63, -14)))
+
+			n := natural_number_from_native (4)
+			pq := rational_number_from_pair (24, 6)
+			assert ("same_rational", not n.rational_is_less (pq))
+			assert ("same_rational ok", rational_is_less_ok (n, pq, rational_number_from_pair (36, -41)))
+
+			n := natural_number_from_native (5)
+			pq := rational_number_from_pair (32, 94)
+			assert ("n > pq", not n.rational_is_less (pq))
+			assert ("n > pq ok", rational_is_less_ok (n, pq, rational_number_from_pair (54, 15)))
+
+			n := natural_number_to_be_tested
+			pq := rational_number_from_pair (15, -57)
+			assert ("is_less", n.rational_is_less (pq) ⇒ True)
+			assert ("is_less ok", rational_is_less_ok (n, pq, rational_number_from_pair (-15, 90)))
+		end
+
+	test_rational_is_less_equal
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.rational_is_less_equal.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_less_equal"
+			testing: "covers/{INTEGER_NUMBER}.rational_is_less_equal"
+			testing: "covers/{NATURAL_NUMBER}.rational_is_less_equal"
+		local
+			n: like natural_number_to_be_tested
+			pq: RATIONAL_NUMBER
+		do
+			n := natural_number_from_native (1)
+			pq := rational_number_from_pair (24, 14)
+			assert ("n ≤ pq", n.rational_is_less_equal (pq))
+			assert ("n ≤ pq ok", rational_is_less_equal_ok (n, pq, rational_number_from_pair (63, -14)))
+
+			n := natural_number_from_native (3)
+			pq := rational_number_from_pair (24, 8)
+			assert ("same_rational", n.rational_is_less_equal (pq))
+			assert ("same_rational ok", rational_is_less_equal_ok (n, pq, rational_number_from_pair (36, -41)))
+
+			n := natural_number_from_native (3)
+			pq := rational_number_from_pair (32, 94)
+			assert ("n > pq", not n.rational_is_less_equal (pq))
+			assert ("n > pq ok", rational_is_less_equal_ok (n, pq, rational_number_from_pair (54, 15)))
+
+			n := natural_number_to_be_tested
+			pq := rational_number_from_pair (15, -57)
+			assert ("is_less_equal", n.rational_is_less_equal (pq) ⇒ True)
+			assert ("is_less_equal ok", rational_is_less_equal_ok (n, pq, rational_number_from_pair (-15, 90)))
+		end
+
+	test_rational_is_greater
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.rational_is_greater.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_greater"
+			testing: "covers/{INTEGER_NUMBER}.rational_is_greater"
+			testing: "covers/{NATURAL_NUMBER}.rational_is_greater"
+		local
+			n: like natural_number_to_be_tested
+			pq: RATIONAL_NUMBER
+		do
+			n := natural_number_from_native (5)
+			pq := rational_number_from_pair (24, 6)
+			assert ("n > pq", n.rational_is_greater (pq))
+			assert ("n > pq ok", rational_is_greater_ok (n, pq, rational_number_from_pair (63, -14)))
+
+			n := natural_number_from_native (4)
+			pq := rational_number_from_pair (24, 6)
+			assert ("same_rational", not n.rational_is_greater (pq))
+			assert ("same_rational ok", rational_is_greater_ok (n, pq, rational_number_from_pair (36, -41)))
+
+			n := natural_number_from_native (2)
+			pq := rational_number_from_pair (34, 2)
+			assert ("n < pq", not n.rational_is_greater (pq))
+			assert ("n < pq ok", rational_is_greater_ok (n, pq, rational_number_from_pair (54, 15)))
+
+			n := natural_number_to_be_tested
+			pq := rational_number_from_pair (15, -57)
+			assert ("is_greater", n.rational_is_greater (pq) ⇒ True)
+			assert ("is_greater ok", rational_is_greater_ok (n, pq, rational_number_from_pair (-15, 90)))
+		end
+
+	test_rational_is_greater_equal
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.rational_is_greater_equal.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.is_greater_equal"
+			testing: "covers/{INTEGER_NUMBER}.rational_is_greater_equal"
+			testing: "covers/{NATURAL_NUMBER}.rational_is_greater_equal"
+		local
+			i: like natural_number_to_be_tested
+			pq: RATIONAL_NUMBER
+		do
+			i := natural_number_from_native (5)
+			pq := rational_number_from_pair (24, 6)
+			assert ("i ≥ pq", i.rational_is_greater_equal (pq))
+			assert ("i ≥ pq ok", rational_is_greater_equal_ok (i, pq, rational_number_from_pair (63, -14)))
+
+			i := natural_number_from_native (4)
+			pq := rational_number_from_pair (24, 6)
+			assert ("same_rational", i.rational_is_greater_equal (pq))
+			assert ("same_rational ok", rational_is_greater_equal_ok (i, pq, rational_number_from_pair (36, -41)))
+
+			i := natural_number_from_native (1)
+			pq := rational_number_from_pair (34, 2)
+			assert ("i < pq", not i.rational_is_greater_equal (pq))
+			assert ("i < pq ok", rational_is_greater_equal_ok (i, pq, rational_number_from_pair (54, 15)))
+
+			i := natural_number_to_be_tested
+			pq := rational_number_from_pair (15, -57)
+			assert ("is_greater_equal", i.rational_is_greater_equal (pq) ⇒ True)
+			assert ("is_greater_equal ok", rational_is_greater_equal_ok (i, pq, rational_number_from_pair (-15, 90)))
+		end
+
+	test_rational_three_way_comparison
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.rational_three_way_comparison.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.three_way_comparison"
+			testing: "covers/{INTEGER_NUMBER}.rational_three_way_comparison"
+			testing: "covers/{NATURAL_NUMBER}.rational_three_way_comparison"
+		local
+			n: like natural_number_to_be_tested
+			pq: RATIONAL_NUMBER
+		do
+			n := natural_number_from_native (2)
+			pq := rational_number_from_pair (24, 6)
+			assert ("n < pq", n.rational_three_way_comparison (pq) ≍ - one)
+
+			n := natural_number_from_native (2)
+			pq := rational_number_from_pair (24, 12)
+			assert ("same_rational", n.rational_three_way_comparison (pq) ≍ zero)
+
+			n := natural_number_from_native (1)
+			pq := rational_number_from_pair (32, 94)
+			assert ("n > pq", n.rational_three_way_comparison (pq) ≍ one)
+
+			n := natural_number_to_be_tested
+			pq := rational_number_from_pair (15, -57)
+			assert ("three_way_comparison", attached n.rational_three_way_comparison (pq))
+		end
+
+	test_rational_min
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.rational_min.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.min"
+			testing: "covers/{INTEGER_NUMBER}.rational_min"
+			testing: "covers/{NATURAL_NUMBER}.rational_min"
+		local
+			n: like natural_number_to_be_tested
+			pq: RATIONAL_NUMBER
+		do
+			n := natural_number_from_native (2)
+			pq := rational_number_from_pair (24, 6)
+			assert ("n < pq", n.rational_min (pq) ≍ n)
+			assert ("n < pq ok", rational_min_ok (n, pq, rational_number_from_pair (63, -14)))
+
+			n := natural_number_from_native (2)
+			pq := rational_number_from_pair (24, 12)
+			assert ("same_rational", n.rational_min (pq) ≍ n)
+			assert ("same_rational ok", rational_min_ok (n, pq, rational_number_from_pair (36, -41)))
+
+			n := natural_number_from_native (1)
+			pq := rational_number_from_pair (32, 94)
+			assert ("n > pq", n.rational_min (pq) ≍ pq)
+			assert ("n > pq ok", rational_min_ok (n, pq, rational_number_from_pair (54, 15)))
+
+			n := natural_number_to_be_tested
+			pq := rational_number_from_pair (15, -57)
+			assert ("min", attached n.rational_min (pq))
+			assert ("min ok", rational_min_ok (n, pq, rational_number_from_pair (-15, 90)))
+		end
+
+	test_rational_max
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.rational_max.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.max"
+			testing: "covers/{INTEGER_NUMBER}.rational_max"
+			testing: "covers/{NATURAL_NUMBER}.rational_max"
+		local
+			n: like natural_number_to_be_tested
+			pq: RATIONAL_NUMBER
+		do
+			n := natural_number_from_native (2)
+			pq := rational_number_from_pair (24, 6)
+			assert ("n < pq", n.rational_max (pq) ≍ pq)
+			assert ("n < pq ok", rational_max_ok (n, pq, rational_number_from_pair (63, -14)))
+
+			n := natural_number_from_native (2)
+			pq := rational_number_from_pair (24, 12)
+			assert ("same_rational", n.rational_max (pq) ≍ n)
+			assert ("same_rational ok", rational_max_ok (n, pq, rational_number_from_pair (36, -41)))
+
+			n := natural_number_from_native (1)
+			pq := rational_number_from_pair (32, 94)
+			assert ("n > pq", n.rational_max (pq) ≍ n)
+			assert ("n > pq ok", rational_max_ok (n, pq, rational_number_from_pair (54, 15)))
+
+			n := natural_number_to_be_tested
+			pq := rational_number_from_pair (15, -57)
+			assert ("max", attached n.rational_max (pq))
+			assert ("max ok", rational_max_ok (n, pq, rational_number_from_pair (-15, 90)))
+		end
 
 	test_integer_is_less
 			-- <Precursor>
@@ -716,6 +976,80 @@ feature -- Test routines (Comparison)
 
 feature -- Test routines (Relationship)
 
+	test_multipliable
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.multipliable.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.multipliable"
+			testing: "covers/{INTEGER_NUMBER}.multipliable"
+			testing: "covers/{NATURAL_NUMBER}.multipliable"
+		local
+			n: like natural_number_to_be_tested
+			pq: RATIONAL_NUMBER
+		do
+			n := natural_number_from_native (7) -- Hope our implementation does not overflow here.
+			pq := rational_number_from_pair (5, 3)
+			check
+				good_divisor: one.integer_divisible (gcd (pq.p, one)) -- One /= 0
+				good_divisor2: pq.q.divisible (gcd (n, pq.q)) -- pq2.q /= 0
+			end
+			assert (
+				"when does not overflow", not n.integer_product_overflows (one.integer_quotient (gcd (pq.p, one)), pq.q // gcd (n, pq.q)) ⇒ n.multipliable (pq)
+				)
+			assert ("when does not overflow ok", multipliable_ok (n, pq))
+
+			if n.integer_max_value_exists then
+				check
+					is_natural: (n.integer_min_value // two).abs.is_natural -- (n.integer_min_value // two).abs > 0
+				end
+				n := (n.integer_min_value // two).abs.to_natural_number -- Our implementation must overflow here.
+			end
+			pq := rational_number_from_pair (5, 4)
+			check
+				good_divisor: one.integer_divisible (gcd (pq.p, one)) -- One /= 0
+				good_divisor2: pq.q.divisible (gcd (n, pq.q)) -- pq2.q /= 0
+			end
+			assert (
+				"when is not multipliable", not n.multipliable (pq) ⇒ n.integer_product_overflows (one.integer_quotient (gcd (pq.p, one)), pq.q // gcd (n, pq.q))
+				)
+			assert ("when is not multipliable ok", multipliable_ok (n, pq))
+		end
+
+	test_rational_divisible
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.rational_divisible.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.divisible"
+			testing: "covers/{INTEGER_NUMBER}.rational_divisible"
+			testing: "covers/{NATURAL_NUMBER}.rational_divisible"
+		local
+			n: like natural_number_to_be_tested
+			pq: RATIONAL_NUMBER
+		do
+			n := natural_number_from_native (7) -- Hope our implementation does not overflow here.
+			pq := rational_number_from_pair (3, 5)
+			check
+				good_divisor: one.integer_divisible (gcd (pq.q, one))
+				good_divisor2: pq ≭ zero ⇒ pq.p.divisible (gcd (n, pq.p))
+			end
+			assert (
+				"when does not overflow",
+				pq ≭ zero and then not n.integer_product_overflows (one.integer_quotient (gcd (pq.q, one)), pq.p // gcd (n, pq.p)) ⇒ n.rational_divisible (pq)
+				)
+
+			if n.integer_min_value_exists then
+				check
+					is_natural: (n.integer_min_value // two).abs.is_natural -- (n.integer_min_value / two).abs > 0
+				end
+				n := (n.integer_min_value // two).abs.to_natural_number -- Our implementation must overflow here.
+			end
+			pq := rational_number_from_pair (5, 4)
+			assert (
+				"when overflows",
+				not n.rational_divisible (pq) ⇒ pq ≍ zero or else n.integer_product_overflows (one.integer_quotient (gcd (pq.q, one)), pq.p // gcd (n, pq.p))
+				)
+		end
+
 	test_integer_divides
 			-- <Precursor>
 			-- Test {NATURAL_NUMBER}.integer_divides.
@@ -770,6 +1104,43 @@ feature -- Test routines (Relationship)
 		end
 
 feature -- Test routines (Operation)
+
+	test_rational_product
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.rational_product.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.product"
+			testing: "covers/{INTEGER_NUMBER}.rational_product"
+			testing: "covers/{NATURAL_NUMBER}.rational_product"
+		local
+			n: like natural_number_to_be_tested
+			pq: RATIONAL_NUMBER
+		do
+			n := natural_number_from_native (7)
+			pq := rational_number_from_pair (5, 3)
+			assert ("product", n.multipliable (n) ⇒ n.rational_product (pq) ≍ rational_number_from_pair (35, 3))
+			assert ("product_ok", rational_product_ok (n, pq))
+		end
+
+	test_rational_quotient
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.rational_quotient.
+		note
+			testing: "covers/{RATIONAL_NUMBER}.quotient"
+			testing: "covers/{INTEGER_NUMBER}.rational_quotient"
+			testing: "covers/{NATURAL_NUMBER}.rational_quotient"
+		local
+			n: like natural_number_to_be_tested
+			pq: RATIONAL_NUMBER
+		do
+			n := natural_number_from_native (7)
+			pq := rational_number_from_pair (3, 5)
+			check
+				good_divisor: n.rational_divisible (pq)
+			end
+			assert ("quotient", n.rational_quotient (pq) ≍ rational_number_from_pair (3, 35))
+			assert ("quotient_ok", quotient_ok (n))
+		end
 
 	test_integer_minus
 			-- <Precursor>
@@ -852,6 +1223,25 @@ feature -- Test routines (Operation)
 			m := natural_number_from_native (2)
 			assert ("product", attached (n ⋅ m))
 			assert ("product ok", product_ok (n, m, natural_number_from_native (2)))
+		end
+
+	test_quotient
+			-- <Precursor>
+			-- Test {NATURAL_NUMBER}.quotient.
+		note
+			testing: "covers/{INTEGER_NUMBER}.quotient"
+			testing: "covers/{NATURAL_NUMBER}.quotient"
+		local
+			n: like natural_number_to_be_tested
+			i: INTEGER_NUMBER
+		do
+			n := natural_number_from_native (7)
+			i := integer_number_from_native (94)
+			check
+				good_divisor: n.integer_divisible (i) -- i /= 0
+			end
+			assert ("quotient", (n / i) ≍ rational_number_from_pair (7, 94))
+			assert ("quotient_ok", quotient_ok (n))
 		end
 
 	test_natural_quotient

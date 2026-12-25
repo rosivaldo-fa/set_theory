@@ -32,7 +32,8 @@ inherit
 			minus as rational_minus,
 			opposite as rational_opposite,
 			product as rational_product,
-			quotient as rational_quotient
+			quotient as rational_quotient,
+			to_integer_number as identity alias "+"
 		undefine
 			to_natural_number
 		redefine

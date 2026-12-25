@@ -44,17 +44,17 @@ inherit
 
 feature -- Access
 
-	zero: EFFECTIVE_INTEGER_NUMBER
+	zero: EFFECTIVE_NATURAL_NUMBER
 			-- <Precursor>
 		once
 		ensure then
 			class
 		end
 
-	one: EFFECTIVE_INTEGER_NUMBER
+	one: EFFECTIVE_NATURAL_NUMBER
 			-- <Precursor>
 		once
-			Result := 1
+			Result := {NATURAL} 1
 		ensure then
 			class
 		end
@@ -464,6 +464,14 @@ feature -- Factory (element to be tested)
 			class
 		end
 
+feature -- Factory
+
+	rational_number_from_pair (p, q: like native_integer_anchor): RATIONAL_NUMBER
+			-- <Precursor>
+		do
+			Result := {EFFECTIVE_RATIONAL_NUMBER_TESTS}.rational_number_from_pair (p, q)
+		end
+
 feature -- Conversion
 
 	integer_number_from_native (v: like native_integer_anchor): like integer_number_to_be_tested
@@ -495,6 +503,13 @@ feature -- Conversion
 feature -- Anchor
 
 	native_integer_anchor: INTEGER
+			-- <Precursor>
+		do
+		ensure then
+			class
+		end
+
+	natural_anchor: EFFECTIVE_NATURAL_NUMBER
 			-- <Precursor>
 		do
 		ensure then

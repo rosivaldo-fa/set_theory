@@ -383,8 +383,8 @@ feature -- Test routines (Comparison)
 
 			pq := rational_number_from_pair (33, 94)
 			pq2 := rational_number_from_pair (34, 94)
-			assert ("pq > pq2", not (pq > pq2))
-			assert ("pq > pq2 ok", is_greater_ok (pq, pq2, rational_number_from_pair (54, 15)))
+			assert ("pq < pq2", not (pq > pq2))
+			assert ("pq < pq2 ok", is_greater_ok (pq, pq2, rational_number_from_pair (54, 15)))
 
 			pq := rational_number_to_be_tested
 			pq2 := rational_number_from_pair (15, -57)
@@ -412,8 +412,8 @@ feature -- Test routines (Comparison)
 
 			pq := rational_number_from_pair (33, 94)
 			pq2 := rational_number_from_pair (34, 94)
-			assert ("pq > pq2", not (pq ≥ pq2))
-			assert ("pq > pq2 ok", is_greater_equal_ok (pq, pq2, rational_number_from_pair (54, 15)))
+			assert ("pq < pq2", not (pq ≥ pq2))
+			assert ("pq < pq2 ok", is_greater_equal_ok (pq, pq2, rational_number_from_pair (54, 15)))
 
 			pq := rational_number_to_be_tested
 			pq2 := rational_number_from_pair (15, -57)
@@ -524,6 +524,7 @@ feature -- Test routines (Relationship)
 					"when does not overflow",
 					not pq.integer_product_overflows (pq.q // gcd (pq2.p, pq.q), pq2.q // gcd (pq.p, pq2.q)) ⇒ pq.multipliable (pq2)
 				)
+			assert ("when does not overflow ok", multipliable_ok (pq, pq2))
 
 			if pq.p.min_value_exists then
 				pq := rational_number_from_pair (7, pq.p.min_value.value) -- Our implementation must overflow here.
@@ -537,7 +538,7 @@ feature -- Test routines (Relationship)
 					"when is not multipliable",
 					not pq.multipliable (pq2) ⇒ pq.integer_product_overflows (pq.q // gcd (pq2.p, pq.q), pq2.q // gcd (pq.p, pq2.q))
 				)
-			assert ("multipliable ok", multipliable_ok (pq, pq2))
+			assert ("when is not multipliable ok", multipliable_ok (pq, pq2))
 		end
 
 	test_divisible
@@ -657,7 +658,7 @@ feature -- Test routines (Operation)
 		do
 			pq := rational_number_from_pair (7, 12) -- Hope our implementation does not overflow here.
 			pq2 := rational_number_from_pair (5, 3)
-			assert ("product", pq.multipliable (pq) ⇒ attached (pq * pq2))
+			assert ("product", pq.multipliable (pq) ⇒ pq ⋅ pq2 ≍ rational_number_from_pair (35, 36))
 			assert ("product_ok", product_ok (pq, pq2))
 		end
 
@@ -672,9 +673,9 @@ feature -- Test routines (Operation)
 			pq := rational_number_from_pair (7, 12) -- Hope our implementation does not overflow here.
 			pq2 := rational_number_from_pair (3, 5)
 			check
-				good_divisor: pq.divisible (pq2) -- pq2.is_invertible and then multipliable (pq2.inverse)) -- Please see `test_divisible'.
+				good_divisor: pq.divisible (pq2) -- pq2.is_invertible and then pq.multipliable (pq2.inverse)) -- Please see `test_divisible'.
 			end
-			assert ("quotient", attached (pq / pq2))
+			assert ("quotient", (pq / pq2) ≍ rational_number_from_pair (35, 36))
 			assert ("quotient_ok", quotient_ok (pq))
 		end
 
@@ -712,7 +713,10 @@ feature -- Test routines (Conversion)
 			pq: like rational_number_to_be_tested
 		do
 			pq := rational_number_from_pair (-36, 12)
-			assert ("to_integer_number", pq.is_integer ⇒ attached pq.to_integer_number)
+			check
+				is_integer: pq.is_integer
+			end
+			assert ("to_integer_number", pq.to_integer_number ≍ integer_number_from_native (-3))
 		end
 
 	test_to_natural_number
@@ -1078,7 +1082,7 @@ feature -- Properties (Operation)
 				as_left_factor: - pq ≍ (pq ⋅ (- one))
 				as_right_factor: - pq ≍ (- one).rational_product (pq)
 				divisible: pq.divisible (- one) -- (- one).is_invertible
---				as_quotient: - pq ≍ (pq // (- one))
+				as_quotient: - pq ≍ (pq / (- one))
 			then
 				Result := True
 			end
@@ -1182,7 +1186,7 @@ feature {NONE} -- Factory (element to be tested)
 		deferred
 		end
 
-feature -- Conversion
+feature -- Factory
 
 	rational_number_from_pair (p, q: like native_integer_anchor): RATIONAL_NUMBER
 			-- The rational number `p'/`q'

@@ -53,6 +53,14 @@ feature -- Access
 			class
 		end
 
+	two: EFFECTIVE_NATURAL_NUMBER
+			-- <Precursor>
+		once
+			Result := {NATURAL} 2
+		ensure then
+			class
+		end
+
 feature -- Test routines (All)
 
 	test_all
@@ -389,7 +397,13 @@ feature -- Factory (element to be tested)
 			adjusted_value: Result.value = {EFFECTIVE_INTEGER_NUMBER}.adjusted_value (v)
 		end
 
-feature -- Conversion
+feature -- Factory
+
+	rational_number_from_pair (p, q: like native_integer_anchor): EFFECTIVE_RATIONAL_NUMBER
+			-- <Precursor>
+		do
+			Result := {EFFECTIVE_RATIONAL_NUMBER_TESTS}.rational_number_from_pair (p, q)
+		end
 
 	natural_number_from_native (v: like native_natural_anchor): like natural_number_to_be_tested
 			-- `v' converted to a natural number like `natural_number_to_be_tested'
@@ -408,6 +422,8 @@ feature -- Conversion
 			class
 			same_natural_number: Result ≍ n
 		end
+
+feature -- Conversion
 
 	natural_as_integer (n: EFFECTIVE_NATURAL_NUMBER): EFFECTIVE_INTEGER_NUMBER
 			-- `n' converted to an {EFFECTIVE_INTEGER_NUMBER}
@@ -432,6 +448,13 @@ feature -- Properties (Conversion)
 feature -- Anchor
 
 	native_integer_anchor: INTEGER
+			-- <Precursor>
+		do
+		ensure then
+			class
+		end
+
+	natural_anchor: EFFECTIVE_NATURAL_NUMBER
 			-- <Precursor>
 		do
 		ensure then

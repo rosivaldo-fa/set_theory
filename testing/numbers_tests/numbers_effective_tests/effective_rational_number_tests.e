@@ -619,6 +619,8 @@ feature -- Conversion
 			-- <Precursor>
 		do
 			create Result.make (integer_number_from_native (p), integer_number_from_native (q))
+		ensure then
+			class
 		end
 
 feature -- Anchor
