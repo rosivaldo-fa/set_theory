@@ -11,6 +11,7 @@ inherit
 	INTEGER_NUMBER
 		redefine
 			default_create,
+			sign,
 			is_integer,
 			out,
 			rational_min,
@@ -75,6 +76,12 @@ feature -- Primitive
 
 feature -- Access
 
+	sign: like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (stored_value.sign)
+		end
+
 	Zero: EFFECTIVE_NATURAL_NUMBER
 			-- <Precursor>
 		once
@@ -103,6 +110,8 @@ feature -- Access
 
 	Max_value: EFFECTIVE_INTEGER_NUMBER
 			-- Maximum value representable by this implementation of integer numbers
+		require else
+			Max_value_exists: True
 		once
 			Result := {like stored_value}.Max_value.as_integer_32
 		ensure then
@@ -169,13 +178,7 @@ feature -- Comparison
 	three_way_comparison alias "⋚" (i: INTEGER_NUMBER): like Integer_anchor
 			-- <Precursor>
 		do
-			if Current < i then
-				Result := - One
-			elseif i < Current then
-				Result := One
-			else
-				Result := Zero
-			end
+			create Result.make (value ⋚ i.value)
 		end
 
 	min alias "∧" (i: INTEGER_NUMBER): like integer_anchor
@@ -332,10 +335,6 @@ feature {NONE} -- Implementation
 
 	stored_value: INTEGER_8;
 			-- Bit pattern of the `value' of current integer number
-
-invariant
-	Min_value: Current ≥ Min_value
-	Max_value: Current ≤ Max_value
 
 note
 	copyright: "Copyright (c) 2012-2026, Rosivaldo F Alves"

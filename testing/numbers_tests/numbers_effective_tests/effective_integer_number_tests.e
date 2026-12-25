@@ -140,10 +140,8 @@ feature -- Test routines (Membership)
 feature -- Test routines (Access)
 
 	test_sign
-			-- <Precursor>
 			-- Test {EFFECTIVE_INTEGER_NUMBER}.sign.
 		note
-			testing: "covers/{INTEGER_NUMBER}.sign"
 			testing: "covers/{EFFECTIVE_INTEGER_NUMBER}.sign"
 		do
 			Precursor {INTEGER_NUMBER_TESTS}

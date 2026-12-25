@@ -332,6 +332,8 @@ feature -- Anchor
 
 invariant
 	is_integer: is_integer
+	min_value: min_value_exists ⇒ min_value ≤ Current
+	max_value: max_value_exists ⇒ Current ≤ max_value
 
 note
 	copyright: "Copyright (c) 2012-2026, Rosivaldo F Alves"

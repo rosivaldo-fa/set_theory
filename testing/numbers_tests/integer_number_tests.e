@@ -157,8 +157,10 @@ feature -- Test routines (Membership)
 feature -- Test routines (Access)
 
 	test_sign
+			-- <Precursor>
 			-- Test {INTEGER_NUMBER}.sign.
 		note
+			testing: "covers/{RATIONAL_NUMBER}.sign"
 			testing: "covers/{INTEGER_NUMBER}.sign"
 		local
 			i: like integer_number_to_be_tested
