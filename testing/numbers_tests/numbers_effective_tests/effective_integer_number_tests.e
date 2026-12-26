@@ -443,7 +443,7 @@ feature -- Test routines (Conversion)
 feature -- Properties (Conversion)
 
 	as_rational_number_ok (i: EFFECTIVE_INTEGER_NUMBER): BOOLEAN
-			-- Do the properties verified within number theory hold for {EFFECTIVE_INTEGER_NUMBER}.as_rational?
+			-- Do the properties verified within number theory hold for {EFFECTIVE_INTEGER_NUMBER}.as_rational_number?
 		do
 			check
 				is_integer: i.as_rational_number.is_integer

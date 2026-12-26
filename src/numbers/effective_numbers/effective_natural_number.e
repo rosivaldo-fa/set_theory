@@ -11,6 +11,7 @@ inherit
 	NATURAL_NUMBER
 		redefine
 			default_create,
+			is_integer,
 			is_natural,
 			out,
 			rational_min,
@@ -38,7 +39,8 @@ create
 convert
 	make ({NATURAL}),
 	make_from_reference ({NATURAL_NUMBER}),
-	as_integer_number: {EFFECTIVE_INTEGER_NUMBER}
+	as_integer_number: {EFFECTIVE_INTEGER_NUMBER},
+	as_rational_number: {EFFECTIVE_RATIONAL_NUMBER}
 
 feature {NONE} -- Initialization
 
@@ -121,7 +123,7 @@ feature -- Access
 
 	Max_value: EFFECTIVE_NATURAL_NUMBER
 			-- Maximum value representable by this implementation of natural numbers
-			--| NOTICE: Every natural number must be an integer number, hence the need for the quotient {like stored_value}.Max_value \\ 2.
+			--| NOTICE: Every natural number must be an integer number, hence the need for the quotient {like stored_value}.Max_value // 2.
 		once
 			Result := {like stored_value}.Max_value.as_natural_32 // 2
 		ensure then
@@ -130,6 +132,9 @@ feature -- Access
 		end
 
 feature -- Quality
+
+	is_integer: BOOLEAN = True
+			-- <Precursor>
 
 	is_natural: BOOLEAN = True
 			-- <Precursor>
@@ -177,31 +182,19 @@ feature -- Comparison
 	rational_min (pq: RATIONAL_NUMBER): like rational_anchor
 			-- <Precursor>
 		do
-			if rational_is_less_equal (pq) then
-			else
-				Result := pq
-			end
+			Result := as_rational_number ∧ pq
 		end
 
 	rational_max (pq: RATIONAL_NUMBER): like rational_anchor
 			-- <Precursor>
 		do
-			if pq ≤ Current then
-			else
-				Result := pq
-			end
+			Result := as_rational_number ∨ pq
 		end
 
 	integer_three_way_comparison (i: INTEGER_NUMBER): like integer_anchor
 			-- <Precursor>
 		do
 			create Result.make (integer_value ⋚ i.value)
-		end
-
-	three_way_comparison alias "⋚" (n: NATURAL_NUMBER): like integer_anchor
-			-- <Precursor>
-		do
-			create Result.make (value ⋚ n.value)
 		end
 
 	integer_min (i: INTEGER_NUMBER): like integer_anchor
@@ -214,6 +207,12 @@ feature -- Comparison
 			-- <Precursor>
 		do
 			create Result.make (stored_value ∨ i.value)
+		end
+
+	three_way_comparison alias "⋚" (n: NATURAL_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			create Result.make (value ⋚ n.value)
 		end
 
 	min alias "∧" (n: NATURAL_NUMBER): like natural_anchor
@@ -318,12 +317,13 @@ feature -- Operation
 
 feature -- Conversion
 
-	converted_integer (i: INTEGER_NUMBER): like integer_anchor
-			-- <Precursor>
+	as_rational_number: like Rational_anchor
+			-- Current natural number represented as a rational number
 		do
-			Result := {EFFECTIVE_RATIONAL_NUMBER}.converted_integer (i)
-		ensure then
-			class
+			create Result.make (Current, One)
+		ensure
+			numerator: Result.p ≍ Current
+			denominator: Result.q ≍ One
 		end
 
 	as_integer_number: like Integer_anchor
@@ -332,6 +332,16 @@ feature -- Conversion
 			create Result.make (stored_value)
 		ensure
 			value: Result.value = value.as_integer_32
+		end
+
+feature -- Factory
+
+	converted_integer (i: INTEGER_NUMBER): like integer_anchor
+			-- <Precursor>
+		do
+			Result := {EFFECTIVE_RATIONAL_NUMBER}.converted_integer (i)
+		ensure then
+			class
 		end
 
 feature -- Implementation

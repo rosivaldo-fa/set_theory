@@ -76,6 +76,7 @@ feature -- Test routines (All)
 			test_out
 			test_debug_output
 			test_as_integer_number
+			test_as_rational_number
 		end
 
 feature -- Test routines (Initialization)
@@ -365,6 +366,19 @@ feature -- Test routines (Operation)
 
 feature -- Test routines (Conversion)
 
+	test_as_rational_number
+			-- Test {EFFECTIVE_NATURAL_NUMBER}.as_rational_number.
+		note
+			testing: "covers/{EFFECTIVE_NATURAL_NUMBER}.as_rational_number"
+		local
+			n: like natural_number_to_be_tested
+		do
+			n := natural_number_to_be_tested
+			assert ("as_rational", attached n.as_rational_number)
+			assert ("natural_as_rational", attached natural_as_rational (n))
+			assert ("as_rational_number_ok", as_rational_number_ok (n))
+		end
+
 	test_as_integer_number
 			-- Test {EFFECTIVE_NATURAL_NUMBER}.as_integer_number.
 		note
@@ -425,6 +439,14 @@ feature -- Factory
 
 feature -- Conversion
 
+	natural_as_rational (n: EFFECTIVE_NATURAL_NUMBER): EFFECTIVE_RATIONAL_NUMBER
+			-- `n' converted to an {EFFECTIVE_RATIONAL_NUMBER}
+		do
+			Result := n
+		ensure
+			definition: Result ≍ n
+		end
+
 	natural_as_integer (n: EFFECTIVE_NATURAL_NUMBER): EFFECTIVE_INTEGER_NUMBER
 			-- `n' converted to an {EFFECTIVE_INTEGER_NUMBER}
 		do
@@ -435,8 +457,19 @@ feature -- Conversion
 
 feature -- Properties (Conversion)
 
+	as_rational_number_ok (n: EFFECTIVE_NATURAL_NUMBER): BOOLEAN
+			-- Do the properties verified within number theory hold for {EFFECTIVE_NATURAL_NUMBER}.as_rational_number?
+		do
+			check
+				is_integer: n.as_rational_number.is_integer
+				is_natural: n.as_rational_number.is_natural
+			then
+				Result := True
+			end
+		end
+
 	as_integer_number_ok (n: EFFECTIVE_NATURAL_NUMBER): BOOLEAN
-			-- Do the properties verified within number theory hold for {EFFECTIVE_NATURAL_NUMBER}.as_integer?
+			-- Do the properties verified within number theory hold for {EFFECTIVE_NATURAL_NUMBER}.as_integer_number?
 		do
 			check
 				is_natural: n.as_integer_number.is_natural
