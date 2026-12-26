@@ -243,11 +243,11 @@ feature -- Test routines (Status report)
 
 			s := s & i2
 			s_debug_output := s.debug_output
-			assert ("{i1,i2}", s_debug_output ~ {STRING_32} "{" + i1.out + "," + i2.out + "}")
+			assert ("{i2,i1}", s_debug_output ~ {STRING_32} "{" + i2.out + "," + i1.out + "}")
 
 			s := s & i3
 			s_debug_output := s.debug_output
-			assert ("{i1,i2,i3}", s_debug_output ~ {STRING_32} "{" + i1.out + "," + i2.out + "," + i3.out + "}")
+			assert ("{i3,i2,i1}", s_debug_output ~ {STRING_32} "{" + i3.out + "," + i2.out + "," + i1.out + "}")
 
 			s := set_to_be_tested
 			assert ("debug_output", attached s.debug_output)
