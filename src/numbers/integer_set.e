@@ -23,7 +23,7 @@ feature -- Construction
 		deferred
 		ensure
 			has_i: Result ∋ i
-			by_existence: attached (Result |∃ agent i.equals) as exists ⇒ exists = True
+			by_existence: attached (Result |∃ agent i.equals) as exists ⇒ exists
 		end
 
 feature -- Anchor

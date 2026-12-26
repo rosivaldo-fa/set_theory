@@ -58,7 +58,7 @@ feature -- Construction
 		deferred
 		ensure
 			has_a: Result ∋ a
-			by_existence: attached (Result |∃ agent eq.holds (?, a)) as exists ⇒ exists = True
+			by_existence: attached (Result |∃ agent eq.holds (?, a)) as exists ⇒ exists
 		end
 
 	prunned alias "/" (a: G): like subset_anchor
@@ -82,7 +82,7 @@ feature -- Quality
 			-- Is current set a universe, i.e., does it have every element of type {G}?
 			--| Detachable because it is not always knowable whether a set is a universe of not
 		note
-			EIS: "name=Attached value is considered detached in post-condition", 
+			EIS: "name=Attached value is considered detached in post-condition",
 				"protocol=URI",
 				"src=https://support.eiffel.com/report_detail/20058",
 				"tag=Compiler, void-safety"
