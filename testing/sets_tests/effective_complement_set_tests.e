@@ -31,7 +31,8 @@ feature -- Test routines (All)
 			test_reference_set
 			test_out
 			test_debug_output
-			test_p_holds_outside_reference_set
+			test_x_is_not_in_reference_set_and_p_x
+			test_x_is_not_in_reference_set_implies_p_x
 		end
 
 feature -- Test routines (Initialization)
@@ -196,12 +197,12 @@ feature -- Test routines (Quantifier)
 				)
 		end
 
-	test_p_holds_outside_reference_set
-			-- Test {COMPLEMENT_SET}.p_holds_outside_reference_set.
-			-- Test {EFFECTIVE_COMPLEMENT_SET}.p_holds_outside_reference_set.
+	test_x_is_not_in_reference_set_and_p_x
+			-- Test {COMPLEMENT_SET}.x_is_not_in_reference_set_and_p_x.
+			-- Test {EFFECTIVE_COMPLEMENT_SET}.x_is_not_in_reference_set_and_p_x.
 		note
-			testing: "covers/{COMPLEMENT_SET}.p_holds_outside_reference_set"
-			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.p_holds_outside_reference_set"
+			testing: "covers/{COMPLEMENT_SET}.x_is_not_in_reference_set_and_p_x"
+			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.x_is_not_in_reference_set_and_p_x"
 		local
 			s0: EFFECTIVE_SET [G]
 			s: like set_to_be_tested
@@ -214,13 +215,41 @@ feature -- Test routines (Quantifier)
 			s := s0.u / a
 			assert (
 					"outside",
-					s.p_holds_outside_reference_set (agent (s.reference_set).does_not_have, b)
+					s.x_is_not_in_reference_set_and_p_x (agent (s.reference_set).does_not_have, b)
 				)
 
 			s := s.prunned (b)
 			assert (
 					"inside",
-					not s.p_holds_outside_reference_set (agent (s.reference_set).has, b)
+					not s.x_is_not_in_reference_set_and_p_x (agent (s.reference_set).has, b)
+				)
+		end
+
+	test_x_is_not_in_reference_set_implies_p_x
+			-- Test {COMPLEMENT_SET}.x_is_not_in_reference_set_implies_p_x.
+			-- Test {EFFECTIVE_COMPLEMENT_SET}.x_is_not_in_reference_set_implies_p_x.
+		note
+			testing: "covers/{COMPLEMENT_SET}.x_is_not_in_reference_set_implies_p_x"
+			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.x_is_not_in_reference_set_implies_p_x"
+		local
+			s0: EFFECTIVE_SET [G]
+			s: like set_to_be_tested
+		do
+			create s0
+			s0 := s0.extended (a, create {REFERENCE_EQUALITY [G]})
+			s0 := s0.extended (b, create {REFERENCE_EQUALITY [G]})
+			s0 := s0.extended (c, create {REFERENCE_EQUALITY [G]})
+			s0 := s0.extended (d, create {REFERENCE_EQUALITY [G]})
+			s := s0.u / a
+			assert (
+					"outside",
+					s.x_is_not_in_reference_set_implies_p_x (agent (s.reference_set).does_not_have, b)
+				)
+
+			s := s.prunned (b)
+			assert (
+					"inside",
+					s.x_is_not_in_reference_set_implies_p_x (agent (s.reference_set).has, a)
 				)
 		end
 

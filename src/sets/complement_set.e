@@ -48,26 +48,34 @@ feature -- Quantifier
 	there_exists alias "|∃" (p: PREDICATE [G]): detachable BOOLEAN_REF
 			-- <Precursor>
 		do
-			Result := u |∃ agent p_holds_outside_reference_set (p, ?)
+			Result := u |∃ agent x_is_not_in_reference_set_and_p_x (p, ?)
 		ensure then
-			definition: Result = u |∃ agent p_holds_outside_reference_set (p, ?)
+			definition: Result = u |∃ agent x_is_not_in_reference_set_and_p_x (p, ?)
+		end
+
+	x_is_not_in_reference_set_and_p_x (p: PREDICATE [G]; x: G): BOOLEAN
+			-- `x' ∉ `reference_set' and does `p' (`x') hold?
+		do
+			Result := reference_set ∌ x and p (x)
+		ensure
+			definition: Result = (reference_set ∌ x and p (x))
 		end
 
 	for_all alias "|∀" (p: PREDICATE [G]): detachable BOOLEAN_REF
 			-- <Precursor>
 		do
-			Result := u |∀ agent p_holds_outside_reference_set (p, ?)
+			Result := u |∀ agent x_is_not_in_reference_set_implies_p_x (p, ?)
 		ensure then
-			definition: Result = u |∀ agent p_holds_outside_reference_set (p, ?)
+			definition: Result = u |∀ agent x_is_not_in_reference_set_implies_p_x (p, ?)
 		end
 
-	p_holds_outside_reference_set (p: PREDICATE [G]; x: G): BOOLEAN
+	x_is_not_in_reference_set_implies_p_x (p: PREDICATE [G]; x: G): BOOLEAN
 			-- Does `p' (`x') hold when `x' ∉ `reference_set'?
 		do
-			Result := reference_set ∌ x and p (x)
+			Result := reference_set ∌ x ⇒ p (x)
 		ensure
-			definition: Result = (reference_set ∌ x and p (x))
-		end;
+			definition: Result = (reference_set ∌ x ⇒ p (x))
+		end
 
 note
 	copyright: "Copyright (c) 2012-2026, Rosivaldo F Alves"

@@ -29,7 +29,8 @@ inherit
 			test_debug_output,
 			test_there_exists,
 			test_for_all,
-			test_p_holds_outside_reference_set
+			test_x_is_not_in_reference_set_and_p_x,
+			test_x_is_not_in_reference_set_implies_p_x
 		end
 
 feature -- Test routines (All)
@@ -159,11 +160,20 @@ feature -- Test routines (Quantifier)
 			Precursor {EFFECTIVE_COMPLEMENT_SET_TESTS}
 		end
 
-	test_p_holds_outside_reference_set
+	test_x_is_not_in_reference_set_and_p_x
 			-- <Precursor>
 		note
-			testing: "covers/{COMPLEMENT_SET}.p_holds_outside_reference_set"
-			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.p_holds_outside_reference_set"
+			testing: "covers/{COMPLEMENT_SET}.x_is_not_in_reference_set_and_p_x"
+			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.x_is_not_in_reference_set_and_p_x"
+		do
+			Precursor {EFFECTIVE_COMPLEMENT_SET_TESTS}
+		end
+
+	test_x_is_not_in_reference_set_implies_p_x
+			-- <Precursor>
+		note
+			testing: "covers/{COMPLEMENT_SET}.x_is_not_in_reference_set_implies_p_x"
+			testing: "covers/{EFFECTIVE_COMPLEMENT_SET}.x_is_not_in_reference_set_implies_p_x"
 		do
 			Precursor {EFFECTIVE_COMPLEMENT_SET_TESTS}
 		end
