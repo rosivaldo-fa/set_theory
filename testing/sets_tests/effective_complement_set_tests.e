@@ -220,7 +220,7 @@ feature -- Test routines (Quantifier)
 			s := s.prunned (b)
 			assert (
 					"inside",
-					s.p_holds_outside_reference_set (agent (s.reference_set).has, b)
+					not s.p_holds_outside_reference_set (agent (s.reference_set).has, b)
 				)
 		end
 
