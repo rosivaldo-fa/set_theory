@@ -308,14 +308,54 @@ feature -- Quantifier
 			when_not_found: subset /= Current and then not p (given_element) ⇒ Result = subset |∃ p
 		end
 
-	for_all alias "|∀" (p: PREDICATE [NATURAL_NUMBER]): detachable BOOLEAN_REF
+	for_all alias "|∀" (p: PREDICATE [NATURAL_NUMBER]): BOOLEAN
 			-- <Precursor>
+		local
+			s: like subset_anchor
+			before_s: FUNCTION [like subset, like subset]
+			s_length: FUNCTION [EFFECTIVE_NATURAL_SET, INTEGER]
 		do
-			if subset = Current then
-				Result := True
-			elseif subset |∀ p = True then
-				Result := p (given_element)
+			before_s := agent (ia_s: like subset): like subset
+					local
+						il_s: like subset
+					do
+						from
+							create Result
+							il_s := Current
+						until
+							il_s = ia_s
+						loop
+							Result := Result & il_s.given_element
+							il_s := il_s.subset
+						end
+					end
+
+			s_length := agent (ia_s: EFFECTIVE_NATURAL_SET): INTEGER
+					local
+						il_s: EFFECTIVE_NATURAL_SET
+					do
+						from
+							il_s := ia_s
+						until
+							il_s = il_s.subset
+						loop
+							Result := Result + 1
+							il_s := il_s.subset
+						end
+					end
+
+			from
+				s := Current
+			invariant
+				so_far_so_good: before_s (s) |∀ p
+			until
+				s = s.subset or else not p (s.given_element)
+			loop
+				s := s.subset
+			variant
+				s_length: s_length (s)
 			end
+			Result := s = s.subset
 		ensure then
 			when_empty: subset = Current ⇒ Result = True
 			when_failed: subset /= Current and then not p (given_element) ⇒ Result = False
