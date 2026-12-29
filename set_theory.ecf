@@ -30,6 +30,7 @@
 			<tests name="sets_tests" location=".\testing\sets_tests\" recursive="true"/>
 			<cluster name="exposed_sets" location=".\testing\exposed_sets\" recursive="true"/>
 			<cluster name="numbers_tests" location=".\testing\numbers_tests\" recursive="true"/>
+			<tests name="autotests" location=".\testing\autotests\" recursive="true"/>
 		</cluster>
 	</target>
 </system>
