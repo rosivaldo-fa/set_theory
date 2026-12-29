@@ -13,52 +13,31 @@ feature -- Test routines
 	generated_test_1
 		note
 			testing: "type/generated"
-			testing: "covers/{REFERENCE_EQUALITY}.is_in"
+			testing: "covers/{REFERENCE_EQUALITY}.is_not_in"
 		local
-			v_1: detachable ANY
-			v_2: REFERENCE_EQUALITY [detachable separate ANY]
-			v_3: REFERENCE_EQUALITY [detachable separate ANY]
-			v_4: detachable separate ANY
-			v_5: detachable ANY
-			v_8: EFFECTIVE_SET [ELEMENT]
-			v_9: detachable ANY
+			v_136: REFERENCE_EQUALITY [detachable separate ANY]
+			v_330: EFFECTIVE_SET [ELEMENT]
+			v_331: detachable ANY
 		do
-			v_1 := Void
 			execute_safe (agent: REFERENCE_EQUALITY [detachable separate ANY]
 				do
 					create {REFERENCE_EQUALITY [detachable separate ANY]} Result
 				end)
 			check attached {REFERENCE_EQUALITY [detachable separate ANY]} last_object as l_ot1 then
-				v_2 := l_ot1
+				v_136 := l_ot1
 			end
-			execute_safe (agent: REFERENCE_EQUALITY [detachable separate ANY]
-				do
-					create {REFERENCE_EQUALITY [detachable separate ANY]} Result
-				end)
-			check attached {REFERENCE_EQUALITY [detachable separate ANY]} last_object as l_ot2 then
-				v_3 := l_ot2
-			end
-			execute_safe (agent: detachable separate ANY
-				do
-					create {detachable separate ANY} Result
-				end)
-			if attached {detachable separate ANY} last_object as l_ot3 then
-				v_4 := l_ot3
-			end
-			execute_safe (agent v_3.holds_successively (v_2, v_4, Void))
-			v_5 := last_object
 			execute_safe (agent: EFFECTIVE_SET [ELEMENT]
 				do
 					create {EFFECTIVE_SET [ELEMENT]} Result
 				end)
-			check attached {EFFECTIVE_SET [ELEMENT]} last_object as l_ot4 then
-				v_8 := l_ot4
+			check attached {EFFECTIVE_SET [ELEMENT]} last_object as l_ot2 then
+				v_330 := l_ot2
 			end
 
 				-- Final routine call
 			set_is_recovery_enabled (False)
-			execute_safe (agent v_3.is_in (v_8))
-			v_9 := last_object
+			execute_safe (agent v_136.is_not_in (v_330))
+			v_331 := last_object
 		end
 
 note

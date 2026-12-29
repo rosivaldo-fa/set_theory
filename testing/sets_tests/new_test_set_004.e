@@ -15,29 +15,29 @@ feature -- Test routines
 			testing: "type/generated"
 			testing: "covers/{EFFECTIVE_SET}.element_is_not_in"
 		local
-			v_13: EFFECTIVE_SET [detachable separate ANY]
-			v_16: EFFECTIVE_SET [ELEMENT]
-			v_17: detachable ANY
+			v_19: EFFECTIVE_SET [detachable separate ANY]
+			v_37: EFFECTIVE_SET [ELEMENT]
+			v_38: detachable ANY
 		do
 			execute_safe (agent: EFFECTIVE_SET [detachable separate ANY]
 				do
 					create {EFFECTIVE_SET [detachable separate ANY]} Result
 				end)
 			check attached {EFFECTIVE_SET [detachable separate ANY]} last_object as l_ot1 then
-				v_13 := l_ot1
+				v_19 := l_ot1
 			end
 			execute_safe (agent: EFFECTIVE_SET [ELEMENT]
 				do
 					create {EFFECTIVE_SET [ELEMENT]} Result
 				end)
 			check attached {EFFECTIVE_SET [ELEMENT]} last_object as l_ot2 then
-				v_16 := l_ot2
+				v_37 := l_ot2
 			end
 
 				-- Final routine call
 			set_is_recovery_enabled (False)
-			execute_safe (agent v_13.element_is_not_in (v_16))
-			v_17 := last_object
+			execute_safe (agent v_19.element_is_not_in (v_37))
+			v_38 := last_object
 		end
 
 note
