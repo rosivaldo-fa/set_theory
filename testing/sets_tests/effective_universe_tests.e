@@ -821,7 +821,7 @@ feature -- Test routines (Quantifier)
 									do
 										Result := x /= x
 									end,
-								{MEMORY}.objects_instance_of_type (({G}).type_id)
+								{MEMORY}.memory_map
 							)
 				)
 
@@ -833,7 +833,7 @@ feature -- Test routines (Quantifier)
 								do
 									Result := attached x and then x.out.has ('b')
 								end,
-							{MEMORY}.objects_instance_of_type (({G}).type_id)
+							{MEMORY}.memory_map
 						)
 				)
 

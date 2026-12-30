@@ -90,7 +90,7 @@ feature -- Quantifier
 					-- Pointers are too dangerous to mess with.
 			else
 				{MEMORY}.full_collect -- Get rid of partially collected objects.
-				Result := there_exists_g_instance (p, {MEMORY}.objects_instance_of_type (g_type_id))
+				Result := there_exists_g_instance (p, {MEMORY}.memory_map)
 			end
 		ensure then
 			el_q: attached {PREDICATE [detachable separate ANY]} p as el_q
@@ -124,7 +124,7 @@ feature -- Quantifier
 									Result := True
 								end
 						).item and
-						there_exists_g_instance (p, {MEMORY}.objects_instance_of_type (({G}).type_id))
+						there_exists_g_instance (p, {MEMORY}.memory_map)
 					)
 		end
 
@@ -520,8 +520,10 @@ feature -- Quantifier
 			last_chance: min_pattern = max_pattern ⇒ Result = p (real_64_from_bit_pattern (min_pattern))
 		end
 
-	there_exists_g_instance (p: PREDICATE [G]; g_instances: SPECIAL [ANY]): BOOLEAN
+	there_exists_g_instance (p: PREDICATE [G]; mem_map: HASH_TABLE [ARRAYED_LIST [ANY], INTEGER]): BOOLEAN
 			-- Is there an instance x of {G} such that `p' (x) holds?
+		local
+			type_id: like {TYPE [G]}.type_id
 		do
 			if not ({G}).is_attached then
 				check
@@ -530,13 +532,24 @@ feature -- Quantifier
 				Result := p (({G}).default)
 			end
 			if not Result then
-				Result := ∃ x: g_instances ¦ attached {G} x as a ⇒ p (a)
+				type_id := ({detachable G}).type_id
+				Result := ∃ al: mem_map ¦
+					if {ISE_RUNTIME}.type_conforms_to (@ al.key, type_id) then
+						∃ x: al ¦ if attached {G} x as a then p (a) else False end
+					else
+						False
+					end
 			end
 		ensure
 			class
 			default_case: not ({G}).is_attached and then ({G}).has_default and then p (({G}).default) ⇒ Result
 			general_case: ({G}).is_attached or else not ({G}).has_default or else not p (({G}).default) ⇒
-				Result = ∃ x: g_instances ¦ attached {G} x as a ⇒ p (a)
+				Result = ∃ al: mem_map ¦
+					if {ISE_RUNTIME}.type_conforms_to (@ al.key, ({detachable G}).type_id) then
+						∃ x: al ¦ if attached {G} x as a then p (a) else False end
+					else
+						False
+					end
 		end
 
 	for_all alias "|∀" (p: PREDICATE [G]): detachable BOOLEAN_REF
